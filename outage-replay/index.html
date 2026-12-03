@@ -462,7 +462,43 @@
   /* ---------- the scene: where it hit, what the page said, what was true ---------- */
   .scene{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--pad);padding:10px var(--pad) 16px}
   .wm{margin:0;min-width:0}
-  .wm-box{position:relative}
+  .wm-box{position:relative;touch-action:manipulation}
+  #wmap.near{cursor:pointer}
+  #wmap .hb{fill:var(--bg2);stroke:var(--tx3);stroke-width:.2}
+  #wmap .hb.in{stroke:var(--v-miss);stroke-width:.3}
+  #wmap .hb.knock{stroke:#E9897E;stroke-width:.3}
+  #wmap .hb.hov{fill:var(--tx);stroke:var(--bg2);stroke-width:.3}
+  #wmap .o.hov{stroke:var(--tx);stroke-width:.45}
+  .wm-tip{min-width:190px;max-width:250px}
+  .wm-tip .row span:last-child{text-align:end}
+  .wm-go{position:absolute;inset-inline-start:0;bottom:2%;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 12px;
+    border:1px solid transparent;border-radius:999px;background:var(--tx);color:var(--action-fg);font:inherit;font-size:var(--fs-small);font-weight:500;
+    line-height:1.3;cursor:pointer;box-shadow:0 1px 2px rgba(20,20,19,.12),0 4px 12px rgba(20,20,19,.16);-webkit-tap-highlight-color:transparent}
+  .wm-go svg{width:12px;height:12px;translate:1px 0}
+  .wm-go[hidden],.wm-zoom[hidden]{display:none}
+  @media (hover:hover){ .wm-go:hover{background:var(--action-bg-hover)} }
+  .wm-zoom{position:absolute;top:0;inset-inline-end:0;padding:4px 11px;border:1px solid var(--control-border);border-radius:999px;background:var(--bg2);
+    font:inherit;font-size:var(--fs-caption);line-height:1.4;color:var(--tx2);cursor:pointer}
+  .wm-zoom[aria-pressed="true"]{color:var(--tx);border-color:var(--tx)}
+  @media (hover:hover){ .wm-zoom:hover{color:var(--tx);border-color:var(--control-border-hover)} }
+  .wm-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+  .wm-nav{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wm-nav button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--control-border);border-radius:50%;background:none;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  @media (hover:hover){ .wm-nav button:hover{border-color:var(--control-border-hover)} }
+  .wm-nav svg{width:14px;height:14px}
+  [dir="rtl"] .wm-nav svg{scale:-1 1}
+  .wm-go:focus-visible,.wm-zoom:focus-visible,.wm-nav button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+  @media (prefers-reduced-motion: no-preference){
+    #wmap .hit circle{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,0,0,1) backwards;animation-delay:var(--d,0ms)}
+    .wm-nav button:active,.wm-go:active,.wm-zoom:active{scale:.96}
+    .wm-nav button,.wm-go,.wm-zoom{transition:scale .15s ease-out}
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.2)}}
+  /* on a narrow map the call to action shrinks to a round play button, so it covers less land */
+  @container (max-width:560px){
+    .wm-go{width:36px;height:36px;padding:0;justify-content:center}
+    .wm-go span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  }
   #wmap{display:block;width:100%;height:auto;overflow:visible}
   #wmap .land{fill:none;stroke:var(--line2);stroke-width:.5;stroke-linecap:round}
   #wmap .hit circle{fill:var(--v-miss)}
@@ -470,6 +506,7 @@
   #wmap.st-imp .hit{opacity:1}
   #wmap.st-mit .hit{opacity:.55}
   #wmap.st-done .hit{opacity:.16}
+  #wmap.st-imp .under,#wmap.st-mit .under{opacity:0}
   #wmap.st-mit .hit circle{fill:#E9897E}
   #wmap .o{fill:var(--v-miss);stroke:var(--bg2);stroke-width:.35}
   #wmap .ring{fill:none;stroke:var(--v-miss);stroke-width:.3;opacity:0;transform-box:fill-box;transform-origin:center}
@@ -481,7 +518,7 @@
   @keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(5)}}
   .wm-pin{position:absolute;translate:-50% calc(-100% - 9px);padding:2px 8px;border-radius:999px;background:var(--tx);color:var(--action-fg);
     font-size:var(--fs-micro);line-height:1.5;white-space:nowrap;pointer-events:none}
-  .wm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:8px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.45}
+  .wm figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.45}
   .wm figcaption b{font-weight:500;color:var(--tx)}
   .side{display:grid;align-content:start;align-items:start;gap:10px;min-width:0}
   .card{--ring:oklch(0 0 0 / 0.06);padding:10px 12px 11px;border:1px solid transparent;border-radius:12px;background:var(--bg3);
@@ -723,8 +760,21 @@
       </div>
       <div class="scene">
         <figure class="wm">
-          <div class="wm-box"><svg id="wmap" viewBox="0 0 120 44" role="img" aria-labelledby="wmCap"></svg><div id="wmPins"></div></div>
-          <figcaption id="wmCap"></figcaption>
+          <div class="wm-box" id="wmBox">
+            <svg id="wmap" viewBox="0 0 120 44" role="img" aria-labelledby="wmCap"></svg>
+            <div id="wmPins"></div>
+            <div class="tip wm-tip" id="wmTip" hidden aria-hidden="true"></div>
+            <button class="wm-go" type="button" id="wmGo" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span>Watch it unfold</span></button>
+            <button class="wm-zoom" type="button" id="wmZoom" aria-pressed="false" hidden>Zoom in</button>
+          </div>
+          <figcaption>
+            <span class="wm-cap" id="wmCap"></span>
+            <span class="wm-nav" role="group" aria-label="Flip through incidents">
+              <button type="button" id="wmPrev" aria-label="Previous incident"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3.5 5 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
+              <span id="wmPos"></span>
+              <button type="button" id="wmNext" aria-label="Next incident"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3.5 9 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
+            </span>
+          </figcaption>
         </figure>
         <div class="side">
           <div class="card sp" id="sp">
@@ -1449,18 +1499,20 @@
      Land is Natural Earth (public domain), sampled every 3 degrees into a hex bit grid. */
   var WM = { cols:120, rows:44, step:3, lat0:76, lon0:-170, hex:["0001fdfe07ffe000003c1fff63c000", "1c01ffffc3ffc000e021fffffffc00", "7ffffffdf3ff8007fffffffffffffe", "7ffffffff3f8700fffffffffffffff", "7fffffebe1e0003efffffffffffff9", "7fffffc3f06000beffffffffffff80", "3c0ffff1f800031ffffffffffe0e00", "000ffffffc0007ffffffffffff8c00", "0003fffffc0001ffffffffffff8000", "0001ffffe60001ffffffffffff8000", "0001fffff80002ffffffffffffa000", "0001ffff800007dffffffffff98000", "0001ffff00000797ffbffffff10000", "0000ffff000003f83fffffffbf0000", "00007ffe000007fd8fffffffe80000", "00003ffc000007ffffffffff880000", "00003f8400001fffffffffff800000", "00000f0c00001ffffff9ffffc00000", "080007b3c0001ffffff8fdfc000000", "000003f2c0001ffffff078fcc00000", "0000007808001fffffc07078c00000", "00000019d8001fffffc07078600000", "0000000ff8000fffffc03050600000", "00000001ff0007ffff8010e3200000", "00000003ff00000fff800077100000", "00000007ffc0001ffe000077dc0000", "00000007fff0000ffc00003fc7b000", "00000007fff8000ffc00000e07e800", "00000003fff80007fc000003e1e000", "00000001fff00007fc4000000c8000", "00000001fff0000fffc000003f8000", "020000007ff0000ff98000007fc080", "000000007fe00007f9800003ffe080", "000000007fc00007f9800003fff000", "000000007f800007f0000003fff000", "00000000ff000003e0000001fff000", "00000000fe000003c0000001e7f000", "00000000fc0000000000000003e030", "00000000f800000000000000004010", "00000000e000000000000000004060", "00000001e0000000000000000000c0", "00000001e000000000010000000000", "00000001c000000000000000000000", "00000000e008000000000000000000"] };
   // big interconnection hubs, standing in for "everywhere" when a failure is global
-  var HUBS = [[-74,40.7],[-77.5,39],[-87.6,41.9],[-96.8,32.8],[-118.2,34],[-122.4,37.8],[-122.3,47.6],[-79.4,43.7],[-80.2,25.8],[-99.1,19.4],
-    [-46.6,-23.5],[-58.4,-34.6],[-74.1,4.7],[-70.6,-33.4],[-0.1,51.5],[2.35,48.9],[8.7,50.1],[4.9,52.4],[-3.7,40.4],[18.1,59.3],[21,52.2],[9.2,45.5],
-    [29,41],[55.3,25.3],[28,-26.2],[3.4,6.5],[36.8,-1.3],[72.9,19.1],[77.2,28.6],[103.8,1.35],[114.2,22.3],[139.7,35.7],[127,37.6],[151.2,-33.9],
-    [145,-37.8],[106.8,-6.2],[121,14.6],[121.5,25],[-6.3,53.3],[37.6,55.8]];
+  var HUBS = [[-74,40.7,"New York"],[-77.5,39,"Ashburn"],[-87.6,41.9,"Chicago"],[-96.8,32.8,"Dallas"],[-118.2,34,"Los Angeles"],[-122.4,37.8,"San Francisco"],
+    [-122.3,47.6,"Seattle"],[-79.4,43.7,"Toronto"],[-80.2,25.8,"Miami"],[-99.1,19.4,"Mexico City"],[-46.6,-23.5,"S\u00E3o Paulo"],[-58.4,-34.6,"Buenos Aires"],
+    [-74.1,4.7,"Bogot\u00E1"],[-70.6,-33.4,"Santiago"],[-0.1,51.5,"London"],[2.35,48.9,"Paris"],[8.7,50.1,"Frankfurt"],[4.9,52.4,"Amsterdam"],[-3.7,40.4,"Madrid"],
+    [18.1,59.3,"Stockholm"],[21,52.2,"Warsaw"],[9.2,45.5,"Milan"],[29,41,"Istanbul"],[55.3,25.3,"Dubai"],[28,-26.2,"Johannesburg"],[3.4,6.5,"Lagos"],
+    [36.8,-1.3,"Nairobi"],[72.9,19.1,"Mumbai"],[77.2,28.6,"Delhi"],[103.8,1.35,"Singapore"],[114.2,22.3,"Hong Kong"],[139.7,35.7,"Tokyo"],[127,37.6,"Seoul"],
+    [151.2,-33.9,"Sydney"],[145,-37.8,"Melbourne"],[106.8,-6.2,"Jakarta"],[121,14.6,"Manila"],[121.5,25,"Taipei"],[-6.3,53.3,"Dublin"],[37.6,55.8,"Moscow"]];
   var REACH = { region:"One region", cascade:"One region, felt worldwide", edge:"The global edge, all at once", world:"Worldwide", multi:"Every region at once" };
-  var wmLand = null, sceneId = null;
+  var sceneId = null;
   function wmXY(lon, lat){ if(lon < WM.lon0) lon += 360; return [(lon - WM.lon0) / WM.step, (WM.lat0 - lat) / WM.step]; }
   function isLand(r, c){ var h = WM.hex[r]; return !!h && (parseInt(h.charAt(c >> 2), 16) >> (3 - (c & 3)) & 1) === 1; }
-  function buildMap(){
-    var d = [];
-    for(var r = 0; r < WM.rows; r++) for(var c = 0; c < WM.cols; c++) if(isLand(r, c)) d.push("M" + (c + .5) + " " + (r + .5) + "h0");
-    wmLand = '<path class="land" d="' + d.join("") + '"/>';
+  function buildMap(lit){
+    var d = [], u = [];
+    for(var r = 0; r < WM.rows; r++) for(var c = 0; c < WM.cols; c++) if(isLand(r, c)) (lit[r * WM.cols + c] ? u : d).push("M" + (c + .5) + " " + (r + .5) + "h0");
+    return '<path class="land" d="' + d.join("") + '"/><path class="land under" d="' + u.join("") + '"/>';
   }
   function litCells(g){
     var lit = {};
@@ -1480,31 +1532,148 @@
     if(g.reach === "edge" || g.reach === "world") HUBS.forEach(function(h){ spot(h, g.reach === "world" ? 2.4 : 1.8, .9); });
     return lit;
   }
+  var WORLD = [0, 0, WM.cols, WM.rows], wm = { vb:WORLD.slice(), zoomVB:null, zoom:window.innerWidth < 600, targets:[], hov:null, pinned:false, raf:0 };
+  function nearestHub(p){ var b = null, bd = 1e9; HUBS.forEach(function(h){ var q2 = wmXY(h[0], h[1]), dd = Math.hypot(q2[0] - p[0], q2[1] - p[1]); if(dd < bd){ bd = dd; b = h; } }); return b; }
   function buildScene(x){
-    if(!wmLand) buildMap();
-    var g = x.geo, lit = litCells(g), o = [wmLand, '<g class="hit">'];
-    for(var k in lit){ var r = Math.floor(k / WM.cols), c = k % WM.cols;
-      o.push('<circle cx="' + (c + .5) + '" cy="' + (r + .5) + '" r=".42" opacity="' + lit[k].toFixed(2) + '"/>'); }
+    var g = x.geo, lit = litCells(g), o = [buildMap(lit), '<g class="hit">'], ats = g.at.map(function(a){ return wmXY(a[0], a[1]); });
+    var bb = [1e9, -1e9, 1e9, -1e9];
+    for(var k in lit){
+      var r = Math.floor(k / WM.cols), c = k % WM.cols, dl;
+      if(lit[k] >= .8){ bb[0] = Math.min(bb[0], c); bb[1] = Math.max(bb[1], c); bb[2] = Math.min(bb[2], r); bb[3] = Math.max(bb[3], r); }
+      // the footprint switches on outward from where it started; a global one flickers on everywhere at once
+      if(ats.length){ var dm = 1e9; ats.forEach(function(a){ dm = Math.min(dm, Math.hypot(c + .5 - a[0], r + .5 - a[1])); }); dl = Math.min(900, Math.round(dm * 40)); }
+      else dl = (k * 7919) % 450;
+      o.push('<circle cx="' + (c + .5) + '" cy="' + (r + .5) + '" r=".42" opacity="' + lit[k].toFixed(2) + '" style="--d:' + dl + 'ms"/>');
+    }
+    o.push("</g>");
+    // what you can point at: where it started, and every hub, marked by whether this outage reached it
+    var T2 = [];
+    g.at.forEach(function(a, i){
+      var pp = ats[i];
+      // one origin takes the incident's own place name; several are named for the hub nearest each
+      T2.push({ x:pp[0], y:pp[1], kind:"origin", name:g.at.length === 1 ? g.where.split(",")[0] : "Near " + nearestHub(pp)[2] });
+    });
+    o.push('<g class="hubs">');
+    // hubs only mean something when the failure was at the edge, everywhere, or spilled over; a regional
+    // outage hits whoever used that region, wherever they are, so its map points only at where it started
+    if(g.reach !== "region" && g.reach !== "multi") HUBS.forEach(function(h){
+      var pp = wmXY(h[0], h[1]);
+      if(ats.some(function(a){ return Math.hypot(a[0] - pp[0], a[1] - pp[1]) < 1.6; })) return;
+      var v = lit[Math.floor(pp[1]) * WM.cols + Math.floor(pp[0])] || 0, kind = v >= .8 ? "in" : v > 0 ? "knock" : "out";
+      if(g.reach === "region" && v > 0) kind = "in";
+      T2.push({ x:pp[0], y:pp[1], kind:kind, name:h[2] });
+      o.push('<circle class="hb ' + kind + '" data-i="' + (T2.length - 1) + '" cx="' + pp[0].toFixed(2) + '" cy="' + pp[1].toFixed(2) + '" r=".55"/>');
+    });
     o.push("</g>");
     var pins = "";
-    g.at.forEach(function(a, i){
-      var p = wmXY(a[0], a[1]);
-      o.push('<circle class="ring" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r=".9"/><circle class="o" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r=".9"/>');
-      if(i === 0 && g.at.length === 1) pins = '<span class="wm-pin" style="left:' + (100 * p[0] / WM.cols).toFixed(2) + '%;top:' + (100 * p[1] / WM.rows).toFixed(2) + '%">' + esc(g.where.split(",")[0]) + '</span>';
+    T2.forEach(function(t, i){
+      if(t.kind !== "origin") return;
+      o.push('<circle class="ring" cx="' + t.x.toFixed(2) + '" cy="' + t.y.toFixed(2) + '" r=".9"/><circle class="o" data-i="' + i + '" cx="' + t.x.toFixed(2) + '" cy="' + t.y.toFixed(2) + '" r=".9"/>');
+      if(g.at.length === 1) pins = '<span class="wm-pin" data-x="' + t.x + '" data-y="' + t.y + '">' + esc(t.name) + '</span>';
     });
+    wm.targets = T2; wm.hov = null; wm.pinned = false; $("wmTip").hidden = true;
     $("wmap").innerHTML = o.join("");
     $("wmPins").innerHTML = pins;
     $("wmCap").innerHTML = "<b>" + REACH[g.reach] + "</b><span>" + esc(g.where) + "</span>";
     $("wmap").setAttribute("aria-label", "Map: " + REACH[g.reach] + ". " + g.where + ".");
     $("downL").innerHTML = x.down.map(function(d){ return "<li>" + esc(d) + "</li>"; }).join("");
+    // a footprint small enough to be worth a closer look gets a zoom; a global one does not
+    wm.zoomVB = null;
+    if(g.reach !== "edge" && g.reach !== "world" && bb[0] < 1e9){
+      var pad = 8, w = Math.max(bb[1] - bb[0] + 1 + 2 * pad, 54), h = Math.max(bb[3] - bb[2] + 1 + 2 * pad, w * WM.rows / WM.cols);
+      w = h * WM.cols / WM.rows;
+      if(w < WM.cols * .7){
+        var cx = (bb[0] + bb[1] + 1) / 2, cy = (bb[2] + bb[3] + 1) / 2;
+        wm.zoomVB = [clamp(cx - w / 2, 0, WM.cols - w), clamp(cy - h / 2, 0, WM.rows - h), w, h];
+      }
+    }
+    $("wmZoom").hidden = !wm.zoomVB;
+    $("wmZoom").setAttribute("aria-pressed", wm.zoom ? "true" : "false");
+    $("wmZoom").textContent = wm.zoom ? "Show the world" : "Zoom in";
+    setVB(wm.zoom && wm.zoomVB ? wm.zoomVB : WORLD, true);
+  }
+  function placePins(){
+    var v = wm.vb;
+    document.querySelectorAll("#wmPins .wm-pin").forEach(function(el){
+      var x = +el.getAttribute("data-x"), y = +el.getAttribute("data-y");
+      el.style.left = (100 * (x - v[0]) / v[2]).toFixed(2) + "%"; el.style.top = (100 * (y - v[1]) / v[3]).toFixed(2) + "%";
+    });
+    if(wm.hov !== null && !$("wmTip").hidden) placeTip();
+  }
+  function setVB(to, animate){
+    cancelAnimationFrame(wm.raf);
+    var from = wm.vb.slice(), svg = $("wmap"), t0 = null, D = 480;
+    function put(v){ wm.vb = v; svg.setAttribute("viewBox", v.map(function(n){ return n.toFixed(3); }).join(" ")); placePins(); }
+    if(!animate || reduce.matches || from.join() === to.join()){ put(to.slice()); return; }
+    (function step(ts){
+      if(t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      put(from.map(function(f, i){ return f + (to[i] - f) * e; }));
+      if(k < 1) wm.raf = requestAnimationFrame(step);
+    })(performance.now());
+  }
+  function setZoom(on){
+    wm.zoom = on;
+    $("wmZoom").setAttribute("aria-pressed", on ? "true" : "false");
+    $("wmZoom").textContent = on ? "Show the world" : "Zoom in";
+    setVB(on && wm.zoomVB ? wm.zoomVB : WORLD, true);
+  }
+  /* pointing at the map: the nearest hub or origin within reach of the pointer */
+  function wmHit(ev){
+    var svg = $("wmap"), r = svg.getBoundingClientRect(), v = wm.vb;
+    var px = v[0] + (ev.clientX - r.left) / r.width * v[2], py = v[1] + (ev.clientY - r.top) / r.height * v[3];
+    var reach = 22 * v[2] / r.width, best = null, bd = reach;
+    wm.targets.forEach(function(t, i){ var dd = Math.hypot(t.x - px, t.y - py); if(dd < bd){ bd = dd; best = i; } });
+    return best;
+  }
+  function sceneTime(){ var x = lastR.cur.x; return view.t === null ? Math.max(T(x.t0), T(x.ack) - MIN) : view.t; }
+  function fillTip(){
+    var tip = $("wmTip"), t = wm.targets[wm.hov], x = lastR.cur.x, at = sceneTime(), tr = truthAt(x, at), pg = pageAt(x, at);
+    var hit = t.kind !== "out", into = Math.round((at - T(x.t0)) / MIN);
+    var users = !hit ? "Not hit by this one" : at < T(x.t0) ? "Fine, for now" : at >= T(x.end) ? "Recovered" : tr[0] === "mit" ? "Recovering" : "Failing for " + dur(Math.max(1, into));
+    if(hit && t.kind === "knock" && tr[0] === "imp" && at >= T(x.t0) && at < T(x.end)) users = "Hit by the knock-on";
+    tip.textContent = "";
+    var b = document.createElement("b"); b.textContent = t.name; tip.appendChild(b);
+    function row(a, val){ var d = document.createElement("div"); d.className = "row"; var s1 = document.createElement("span"); s1.textContent = a; var s2 = document.createElement("span"); s2.textContent = val; d.appendChild(s1); d.appendChild(s2); tip.appendChild(d); }
+    var g = x.geo;
+    row("This outage", t.kind === "origin" ? (g.at.length > 1 ? "One of its regions" : "Started here") : t.kind === "knock" ? "Knock-on" : t.kind === "out" ? "Not reached" :
+      g.reach === "edge" ? "Edge site failing" : "Failing here too");
+    row("Users", users);
+    if(hit) row("Status page", pg[0] === "ok" ? "All systems operational" : pg[1]);
+  }
+  function placeTip(){
+    var tip = $("wmTip"), t = wm.targets[wm.hov], box = $("wmBox").getBoundingClientRect(), r = $("wmap").getBoundingClientRect(), v = wm.vb;
+    var sx = r.left - box.left + (t.x - v[0]) / v[2] * r.width, sy = r.top - box.top + (t.y - v[1]) / v[3] * r.height, w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = clamp(sx - w / 2, 0, Math.max(0, box.width - w)) + "px";
+    tip.style.top = (sy - h - 12 < 0 ? sy + 14 : sy - h - 12) + "px";
+  }
+  function showWmTip(i){
+    if(wm.hov === i && !$("wmTip").hidden) return;
+    var old = q(document, "#wmap .hov"); if(old) old.classList.remove("hov");
+    wm.hov = i;
+    if(i === null){ $("wmTip").hidden = true; $("wmap").classList.remove("near"); return; }
+    var el = q(document, '#wmap [data-i="' + i + '"]'); if(el) el.classList.add("hov");
+    $("wmap").classList.add("near");
+    fillTip(); $("wmTip").hidden = false; placeTip();
+  }
+  /* flip through the incidents in the same order as the picker */
+  function incOrder(){ return pool().slice().sort(function(a, b){ return T(b.t0) - T(a.t0); }); }
+  function stepInc(dir){
+    var L = incOrder(), i = 0; L.forEach(function(x, j){ if(x.id === state.inc) i = j; });
+    var n = L[(i + dir + L.length) % L.length]; if(n.id !== state.inc) change(function(){ state.inc = n.id; });
   }
   function renderScene(){
     var x = lastR.cur.x, d = domain(x);
     if(sceneId !== x.id){ sceneId = x.id; buildScene(x); }
     // before anyone has scrubbed, show the moment that matters: the minute before the first post
-    var idle = view.t === null, t = idle ? Math.max(T(x.t0), T(x.ack) - MIN) : view.t;
+    var idle = view.t === null, t = sceneTime();
     var tr = truthAt(x, t), pg = pageAt(x, t), p = pg[2], st = t < T(x.t0) ? "fine" : t >= T(x.end) ? "done" : tr[0];
-    $("wmap").setAttribute("class", "st-" + st);
+    $("wmap").setAttribute("class", "st-" + st + (wm.hov !== null ? " near" : ""));
+    $("wmGo").hidden = !(idle && !playing);
+    var L = incOrder(), pos = 0; L.forEach(function(y, j){ if(y.id === x.id) pos = j + 1; });
+    $("wmPos").textContent = pos + " of " + L.length;
+    $("wmPrev").disabled = $("wmNext").disabled = L.length < 2;
+    if(wm.hov !== null && !$("wmTip").hidden) fillTip();
     $("spT").textContent = hhmm(new Date(t).toISOString()) + " UTC";
     $("spDot").className = "dot " + pg[0];
     $("spS").textContent = pg[0] === "ok" ? "All systems operational" : pg[1];
@@ -1657,7 +1826,7 @@
     q(b, ".pl").textContent = playing ? "Pause" : atEnd ? "Replay" : "Play";
     b.setAttribute("aria-label", playing ? "Pause the replay" : (atEnd ? "Replay" : "Play") + " the incident minute by minute");
   }
-  function stopPlay(){ if(!playing) return; playing = false; cancelAnimationFrame(playRaf); clearTimeout(playT); setPlayBtn(); }
+  function stopPlay(){ if(!playing) return; playing = false; cancelAnimationFrame(playRaf); clearTimeout(playT); setPlayBtn(); if(lastR) renderScene(); }
   function togglePlay(){
     if(playing){ stopPlay(); return; }
     var x = lastR.cur.x, d = domain(x);
@@ -2065,6 +2234,23 @@
     svg.addEventListener("pointercancel", up);
     $("clock").addEventListener("input", function(){ stopPlay(); setView(domain(lastR.cur.x)[0] + (+this.value) * MIN); });
     $("play").addEventListener("click", togglePlay);
+    $("wmGo").addEventListener("click", function(){ togglePlay(); $("play").focus({ preventScroll:true }); });
+    $("wmZoom").addEventListener("click", function(){ setZoom(!wm.zoom); });
+    $("wmPrev").addEventListener("click", function(){ stepInc(-1); });
+    $("wmNext").addEventListener("click", function(){ stepInc(1); });
+    var wmap = $("wmap");
+    wmap.addEventListener("pointermove", function(e){ if(e.pointerType === "mouse" && !wm.pinned) showWmTip(wmHit(e)); });
+    wmap.addEventListener("pointerleave", function(e){ if(e.pointerType === "mouse" && !wm.pinned) showWmTip(null); });
+    // a tap or click pins the readout to a place; tapping empty sea lets it go
+    wmap.addEventListener("click", function(e){ var i = wmHit(e); wm.pinned = i !== null; showWmTip(i); });
+    document.addEventListener("pointerdown", function(e){ if(wm.pinned && !$("wmBox").contains(e.target)){ wm.pinned = false; showWmTip(null); } });
+    q(document, ".wm").addEventListener("keydown", function(e){
+      if(e.key === "Escape" && wm.hov !== null){ wm.pinned = false; showWmTip(null); return; }
+      if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if(e.target.closest("input,select,textarea")) return;
+      var rtl = getComputedStyle(this).direction === "rtl";
+      e.preventDefault(); stepInc((e.key === "ArrowRight") !== rtl ? 1 : -1);
+    });
     $("log").addEventListener("click", function(e){
       var b = e.target.closest(".lt"); if(!b) return;
       stopPlay(); setView(+b.closest(".lr").getAttribute("data-t"));
