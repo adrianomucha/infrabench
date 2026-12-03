@@ -271,6 +271,10 @@
   .ref-hd h2{display:flex;align-items:center;gap:12px;padding-bottom:14px}
   .ref-hd h2 .glyph{width:20px;height:20px}
   .tabs{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+  @media(max-width:400px){.tabs{gap:20px}}
+  /* a tab past the edge fades out, so the row reads as one that scrolls */
+  .tabs.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+  [dir="rtl"] .tabs.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
   .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:inherit;font-size:var(--fs-ui);color:var(--tx2);cursor:pointer;white-space:nowrap}
   .tabs button:hover{color:var(--tx)}
   .tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--tx)}
@@ -317,6 +321,7 @@
 
   .tscroll{overflow-x:auto}
   .tscroll.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+  [dir="rtl"] .tscroll.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent)}
   table.ref-t{width:100%;border-collapse:collapse;font-size:var(--fs-small);min-width:860px}
   .ref-t th{font-weight:400;color:var(--tx3);text-align:start;padding:8px 16px 10px 0;border-bottom:1px solid var(--line2);font-size:var(--fs-caption)}
   .ref-t td,.ref-t tbody th{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:start;font-weight:400;color:var(--tx2)}
@@ -557,6 +562,18 @@
 <section class="wrap dash" id="console" aria-label="Goodput">
   <p class="sr-only" id="srStatus" role="status"></p>
 
+  <!-- the five figures -->
+  <div class="kpiw" id="answer">
+    <dl class="kpis pn" id="kpis">
+      <div class="kpi main" id="k0"><dt>Goodput</dt><dd class="v"><b id="kv0"></b><small>%</small></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
+      <div class="kpi you" id="k1"><dt>Something breaks every</dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd><dd class="s" id="ks1"></dd></div>
+      <div class="kpi" id="k2"><dt>Checkpoint every</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd><dd class="s" id="ks2"></dd></div>
+      <div class="kpi" id="k3"><dt>GPU-hours lost a day</dt><dd class="v"><b id="kv3"></b></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
+      <div class="kpi" id="k4"><dt>Spare nodes to hold</dt><dd class="v"><b id="kv4"></b><small>nodes</small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
+    </dl>
+    <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
+  </div>
+
   <!-- inputs -->
   <div class="rail pn" role="group" aria-label="Your job">
     <div class="grp">
@@ -628,18 +645,6 @@
         <button type="button" data-try="reset">Start over</button>
       </div>
     </div>
-  </div>
-
-  <!-- the five figures -->
-  <div class="kpiw" id="answer">
-    <dl class="kpis pn" id="kpis">
-      <div class="kpi main" id="k0"><dt>Goodput</dt><dd class="v"><b id="kv0"></b><small>%</small></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
-      <div class="kpi you" id="k1"><dt>Something breaks every</dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd><dd class="s" id="ks1"></dd></div>
-      <div class="kpi" id="k2"><dt>Checkpoint every</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd><dd class="s" id="ks2"></dd></div>
-      <div class="kpi" id="k3"><dt>GPU-hours lost a day</dt><dd class="v"><b id="kv3"></b></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
-      <div class="kpi" id="k4"><dt>Spare nodes to hold</dt><dd class="v"><b id="kv4"></b><small>nodes</small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
-    </dl>
-    <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
   </div>
 
   <!-- the day, and the curve -->
@@ -1198,7 +1203,9 @@
     var mx = X(16384), my = Y(0.9);
     o.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="5" fill="none" stroke="' + K.tx + '" stroke-width="1.5"/>');
     var rl = mx + 130 > G.W;
-    o.push(txt(rl ? mx - 9 : mx + 9, my - 7, "over 90%, reported", rl ? "end" : "start", K.tx2));
+    // in a narrow chart it sits left of the mark, over the curves, so it gets a halo of the panel
+    o.push(txt(rl ? mx - 9 : mx + 9, my - 7, "over 90%, reported", rl ? "end" : "start", K.tx2,
+      ' stroke="' + K.surf + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke"'));
     // you
     var cx = X(clamp(state.g, GMIN, GMAX)), cy = Y(lastR.E), lab = f1(lastR.E * 100) + "% at " + fmt(state.g);
     o.push('<line x1="' + cx.toFixed(1) + '" y1="' + G.T + '" x2="' + cx.toFixed(1) + '" y2="' + (G.T + ph) + '" stroke="' + K.tx + '" stroke-width="1.5" stroke-dasharray="4 4"/>');
@@ -1586,6 +1593,7 @@
     render();
     cue(document.querySelector(".rail"), "more-below", true);
     document.querySelectorAll(".tscroll").forEach(function(el){ cue(el, "more-end", false); });
+    cue(document.querySelector(".tabs"), "more-end", false);
     document.querySelectorAll("details.more").forEach(function(d){ d.addEventListener("toggle", recue); });
 
     var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ drawDay(); drawCurve(); recue(); }, 120); });
