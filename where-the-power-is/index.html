@@ -254,6 +254,9 @@
   .rg .dot{width:7px;height:7px}
   .rg .tn{font-weight:500}
   .rg .yr{color:var(--tx2);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  /* a region bridged with on-site gas says so in its label */
+  .rg .gas{margin-inline-start:-1px;padding:0 6px;border-radius:999px;background:var(--bg2);color:var(--tx2);font-family:var(--mono);font-size:var(--fs-micro);line-height:1.5}
+  .rg .gas[hidden]{display:none}
   .rg:hover,.rg.lit{border-color:var(--tx)}
   .rg.lit .yr{color:var(--tx)}
   .map.hov .rg:not(.lit){opacity:.55}
@@ -270,7 +273,7 @@
   .rg .s{display:none}
   @container map (max-width:440px){
     .rg{gap:4px;padding:1px 6px 2px 5px;font-size:var(--fs-micro)} .rg .dot{width:6px;height:6px}
-    .rg .l,.rg .yr{display:none} .rg .s{display:inline}
+    .rg .l,.rg .yr{display:none} .rg .s{display:inline} .rg .gas{padding:0 4px;font-size:10px}
   }
   @media(max-width:400px){ .viz > figure:first-of-type{padding-inline:10px} }
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
@@ -976,7 +979,7 @@
   var MAPW = 82, MAPH = DOTS.length;
   // where each label sits: column and row on the grid, then which end of the label is
   // pinned there (1 its start, 0 its middle, -1 its end), so the coastal ones stay inside
-  var LBL = { nw:[1,5,1], caiso:[0,22,1], dsw:[18,31,0], spp:[35,24,0], ercot:[33,39,0], miso:[44,13,0], pjm:[64,22,0], se:[58,33,0], ny:[60,7,0], ne:[82,0,-1] };
+  var LBL = { nw:[1,5,1], caiso:[0,22,1], dsw:[18,31,0], spp:[35,24,0], ercot:[33,40,0], miso:[44,13,0], pjm:[64,22,0], se:[61,32,0], ny:[60,7,0], ne:[82,0,-1] };
   var VWORD = { make:"Makes", slip:"Could slip", miss:"Misses" };
   var ABBR = { ercot:"ERCOT", se:"SE", spp:"SPP", dsw:"DSW", miso:"MISO", pjm:"PJM", ny:"NY", nw:"PNW", ne:"NE", caiso:"CAISO" };
   var BRIDGEABLE = REGIONS.filter(function(g){ return g.bridge; }).length;
@@ -1111,7 +1114,7 @@
     $("map").innerHTML = svg + REGIONS.map(function(g){
       var p = LBL[g.id];
       return '<button type="button" class="rg" data-id="' + g.id + '" style="left:' + pct(p[0] / MAPW + (p[2] ? 0 : .5 / MAPW)) + ';top:' + pct((p[1] + .5) / MAPH) + ';translate:' + (-50 * (1 - p[2])) + '% -50%">' +
-        '<span class="dot"></span><span class="tn"><span class="l">' + SHORT[g.id] + '</span><span class="s">' + ABBR[g.id] + '</span></span><span class="yr"></span><span class="sr-only det"></span></button>';
+        '<span class="dot"></span><span class="tn"><span class="l">' + SHORT[g.id] + '</span><span class="s">' + ABBR[g.id] + '</span></span><span class="yr"></span><span class="gas" aria-hidden="true" hidden>+gas</span><span class="sr-only det"></span></button>';
     }).join("");
   }
   function renderMap(r){
@@ -1120,6 +1123,7 @@
     document.querySelectorAll("#map .rg").forEach(function(t){
       var id = t.getAttribute("data-id"), x = r.byId[id], prev = t.getAttribute("data-band");
       q(t, ".yr").textContent = shortWin(x);
+      q(t, ".gas").hidden = !x.bridged;
       q(t, ".dot").className = "dot " + x.band;
       // the button's name starts with what it shows; the full name and details follow, unseen
       q(t, ".det").textContent = ", " + (x.g.name !== SHORT[id] ? x.g.name + ", " : "") + x.g.area + ". " + verdictText(x, yr) +
