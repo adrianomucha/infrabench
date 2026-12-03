@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Outage replay · Infrabench</title>
 <meta name="description" content="Fifteen public cloud incidents from nine providers, replayed as an operator timeline. What the status page showed, when it showed it, and how long the truth took to surface. Pick your vendors and your paging threshold, and leave with a runbook policy. Every timestamp sourced.">
 <meta property="og:title" content="Outage replay · How long the status page stayed green">
@@ -72,8 +72,8 @@
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-  .wrap{max-width:1440px;margin:0 auto;padding:0 32px}
-  @media(max-width:640px){.wrap{padding:0 16px}}
+  .wrap{--edge:32px;max-width:1440px;margin:0 auto;padding-block:0;padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right))}
+  @media(max-width:640px){.wrap{--edge:16px}}
   @media(min-width:1680px){.wrap{max-width:1640px}}
   @media(min-width:2200px){.wrap{max-width:1840px}}
   a{color:inherit}
@@ -141,7 +141,7 @@
   .rail > .grp:first-child{padding-top:16px}
   .grp > legend,.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;
     padding:0;margin:0 0 8px;font-size:var(--fs-small);font-weight:500;color:var(--tx)}
-  .rail fieldset.grp > legend{float:left}
+  .rail fieldset.grp > legend{float:inline-start}
   .rail fieldset.grp > legend + *{clear:both}
   .grp-h label{cursor:pointer}
   .grp output{font-size:var(--fs-small);font-weight:500;color:var(--tx);white-space:nowrap}
@@ -391,22 +391,21 @@
     .about .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
     .about .wrap{grid-template-rows:none;row-gap:64px}
     .so-half{grid-row:auto;display:block}
-    .about .me{order:-1}
     .so-line{font-size:var(--fs-sub)}
     footer .fine:first-of-type{grid-row:auto}
   }
   footer a{color:var(--tx2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
   footer a:hover{color:var(--tx);text-decoration-color:currentColor}
 
-  .mini{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;
+  .mini{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;
     padding:12px 16px;background:var(--bg3);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.5);font-size:var(--fs-small);color:var(--tx2)}
   .mini b{color:var(--tx);font-weight:500;font-size:var(--fs-ui)}
   .mini.on{display:flex}
   @media(min-width:901px){.mini.on{display:none}}
 
-  .toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translate(-50%,8px);z-index:30;padding:10px 16px;background:var(--action-bg);color:var(--action-fg);
+  .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);transform:translateY(8px);z-index:30;padding:10px 16px;background:var(--action-bg);color:var(--action-fg);
     font-size:var(--fs-small);font-weight:500;opacity:0;pointer-events:none}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.on{opacity:1;transform:none}
   @media (prefers-reduced-motion: no-preference){
     html{scroll-behavior:smooth}
     /* the toast leaves faster and softer than it arrived */
@@ -489,8 +488,8 @@
   }
   @container (max-width:640px){
     .player{flex-wrap:wrap}
-    .player input[type=range]{order:3;flex-basis:100%}
-    .player .st{order:4;min-width:0}
+    .player input[type=range]{flex-basis:100%}
+    .player .st{min-width:0}
   }
   .what{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px var(--pad) 14px;border-top:1px solid var(--line)}
   .what p{margin:0;font-size:var(--fs-small);color:var(--tx2);text-wrap:pretty}
@@ -556,6 +555,7 @@
     .print-url{display:block;margin-top:14px;font-family:var(--mono);font-size:11px;word-break:break-all}
   }
   .print-url{display:none}
+  svg{direction:ltr}
 </style>
 </head>
 <body>
@@ -700,9 +700,9 @@
       </div>
       <div class="player">
         <button class="btn" type="button" id="play"><span class="pi" aria-hidden="true"><svg class="ip"><use href="#i-play"/></svg><svg class="ia"><use href="#i-pause"/></svg></span><span class="pl">Replay</span></button>
+        <output id="clockOut" for="clock"></output>
         <label class="sr-only" for="clock">Moment to show</label>
         <input type="range" id="clock" min="0" max="1" step="1" value="1">
-        <output id="clockOut" for="clock"></output>
         <span class="st" id="clockStat"></span>
       </div>
       <div class="what"><p id="what"></p><p class="src" id="whatSrc"></p></div>
