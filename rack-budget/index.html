@@ -109,6 +109,7 @@
   .btn.ghost{background:none;color:var(--tx);border-color:var(--control-border)}
   @media (hover:hover){ .btn.ghost:hover{border-color:var(--control-border-hover)} }
   .btn svg{width:16px;height:16px;flex:none}
+  .btn,.whatif button,.chip input{-webkit-tap-highlight-color:transparent}
 
   /* ---------- the console ---------- */
   .pn{background:var(--bg2);border-radius:16px;min-width:0}
@@ -120,7 +121,7 @@
      panels, so a short list never stretches the rows above it. */
   .dash{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
     grid-template-areas:"rail kpi" "rail viz" "rail list" "rail .";gap:var(--gap);padding-bottom:88px}
-  .rail{grid-area:rail;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
+  .rail{grid-area:rail;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .rail.more-below{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent)}
   .kpiw{grid-area:kpi;container-type:inline-size;min-width:0}
   .vizw{grid-area:viz;container-type:inline-size;min-width:0}
@@ -219,7 +220,7 @@
 
   /* floating readouts lift with a ring and a shadow rather than a solid border, so they sit
      cleanly over whatever colour is underneath */
-  .tip{position:absolute;z-index:5;pointer-events:none;min-width:210px;max-width:290px;padding:9px 12px;background:var(--bg3);
+  .tip{position:absolute;z-index:5;pointer-events:none;min-width:210px;max-width:290px;padding:8px 11px;border:1px solid transparent;background:var(--bg3);
     font-size:var(--fs-caption);line-height:1.45;color:var(--tx2);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 8px 24px rgba(20,20,19,.12);border-radius:10px}
   .tip b{display:block;color:var(--tx);font-weight:500;font-size:var(--fs-small)}
   .tip .k{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--tx)}
@@ -380,7 +381,7 @@
   @media (hover:hover){ footer a:hover{color:var(--tx);text-decoration-color:currentColor} }
 
   .mini{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;
-    padding:12px 16px;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
+    padding:11px 15px;border:1px solid transparent;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
   .mini b{color:var(--tx);font-weight:500;font-size:var(--fs-ui)}
   .mini.on{display:flex}
   @media(min-width:901px){.mini.on{display:none}}
@@ -411,12 +412,12 @@
 
   /* the rack profiles: one compact select here, and all of them side by side in the table */
   .selw{position:relative}
-  .selw select{display:block;width:100%;padding:8px 34px 8px 10px;margin:0;background:var(--bg3);color:var(--tx);border:1px solid var(--control-border);border-radius:10px;
+  .selw select{display:block;width:100%;padding:8px 34px 8px 12px;padding-inline:12px 34px;margin:0;background:var(--bg3);color:var(--tx);border:1px solid var(--control-border);border-radius:10px;
     font:inherit;font-size:var(--fs-small);line-height:1.4;-webkit-appearance:none;appearance:none;cursor:pointer}
   @media (hover:hover){ .selw select:hover{border-color:var(--control-border-hover)} }
   .selw select:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
   .selw option,.selw optgroup{background:var(--bg3);color:var(--tx)}
-  .selw::after{content:"";position:absolute;inset-inline-end:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--tx2);border-width:0 1.5px 1.5px 0;rotate:45deg;pointer-events:none}
+  .selw svg{position:absolute;top:50%;inset-inline-end:12px;width:12px;height:12px;margin-top:-6px;color:var(--tx2);pointer-events:none}
   .rail .sub{margin-top:12px}
 
   /* the share of the fence that runs compute, as a meter: one fill on a darker step of its own hue */
@@ -498,7 +499,7 @@
   .print-url{display:none}
   svg{direction:ltr}
   .kpis:has(+ .alert:not([hidden])){border-end-start-radius:0;border-end-end-radius:0}
-  dialog.cf{border:0;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18)}
+  dialog.cf{border:1px solid transparent;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18);overscroll-behavior:contain}
   dialog.cf::backdrop{background:rgba(20,20,19,.32)}
   dialog.cf input,dialog.cf textarea{border-radius:10px;background:var(--bg3)}
   dialog.cf .cf-send{border-radius:999px}
@@ -590,7 +591,7 @@
 
     <div class="grp">
       <div class="grp-h"><label for="rack">Rack</label><output id="rackOut" for="rack"></output></div>
-      <div class="selw"><select id="rack"></select></div>
+      <div class="selw"><select id="rack"></select><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
       <p class="hint" id="archNote"></p>
       <div class="sub" id="gKw" hidden>
         <div class="grp-h"><label for="kw">Power per rack</label>
