@@ -456,7 +456,57 @@
   .sw.imp{background:var(--v-miss)} .sw.mit{background:#F6CFC9} .sw.ok{background:#6FC39C} .sw.warn{background:var(--v-slip)}
   .sw.clear{background:var(--grn)} .sw.dark{background:repeating-linear-gradient(135deg,rgba(217,58,43,.6) 0 2px,rgba(217,58,43,.12) 2px 5px)}
   .sw.you{width:0;height:12px;border-inline-start:1.5px dashed var(--tx)}
-  .tlbox{position:relative;padding:4px var(--pad) 6px}
+  .tlbox{position:relative;padding:4px var(--pad) 6px;border-top:1px solid var(--line)}
+
+  /* ---------- the scene: where it hit, what the page said, what was true ---------- */
+  .scene{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--pad);padding:10px var(--pad) 16px}
+  .wm{margin:0;min-width:0}
+  .wm-box{position:relative}
+  #wmap{display:block;width:100%;height:auto;overflow:visible}
+  #wmap .land{fill:none;stroke:var(--line2);stroke-width:.5;stroke-linecap:round}
+  #wmap .hit circle{fill:var(--v-miss)}
+  #wmap .hit{opacity:0}
+  #wmap.st-imp .hit{opacity:1}
+  #wmap.st-mit .hit{opacity:.55}
+  #wmap.st-done .hit{opacity:.16}
+  #wmap.st-mit .hit circle{fill:#E9897E}
+  #wmap .o{fill:var(--v-miss);stroke:var(--bg2);stroke-width:.35}
+  #wmap .ring{fill:none;stroke:var(--v-miss);stroke-width:.3;opacity:0;transform-box:fill-box;transform-origin:center}
+  #wmap.st-done .o,#wmap.st-fine .o{fill:var(--tx3)}
+  @media (prefers-reduced-motion: no-preference){
+    #wmap .hit{transition:opacity .35s ease-out}
+    #wmap.st-imp .ring{animation:ring 2s cubic-bezier(.2,0,0,1) infinite}
+  }
+  @keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(5)}}
+  .wm-pin{position:absolute;translate:-50% calc(-100% - 9px);padding:2px 8px;border-radius:999px;background:var(--tx);color:var(--action-fg);
+    font-size:var(--fs-micro);line-height:1.5;white-space:nowrap;pointer-events:none}
+  .wm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:8px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.45}
+  .wm figcaption b{font-weight:500;color:var(--tx)}
+  .side{display:grid;align-content:start;align-items:start;gap:10px;min-width:0}
+  .card{padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--bg3)}
+  .c-hd{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.4}
+  .c-hd span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sp-st{display:flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-ui);line-height:1.3}
+  .sp-st b{font-weight:500}
+  .sp-st .dot{width:10px;height:10px}
+  .sp-q{margin:4px 0 0;font-size:var(--fs-caption);color:var(--tx2);line-height:1.45;text-wrap:pretty}
+  .sp-dark{margin:8px 0 0;padding:3px 9px;display:inline-block;border-radius:999px;font-size:var(--fs-caption);font-weight:500;color:var(--v-miss);
+    background:repeating-linear-gradient(135deg,rgba(217,58,43,.14) 0 2px,rgba(217,58,43,.04) 2px 5px)}
+  .rt-v{margin:0;font-size:var(--fs-ui);line-height:1.35;color:var(--tx)}
+  .rt-v b{font-weight:500}
+  .rt.imp{border-color:rgba(217,58,43,.45);background:rgba(217,58,43,.06)}
+  .rt.imp .rt-v b{color:var(--v-miss)}
+  .rt.mit{border-color:#F0B8B0}
+  .dl{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
+  .dl li{padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:var(--fs-caption);line-height:1.5;color:var(--tx2)}
+  .dn.imp .dl li{border-color:rgba(217,58,43,.5);color:var(--v-miss);background:rgba(217,58,43,.06)}
+  .dn.mit .dl li{border-color:#F0B8B0;color:var(--tx)}
+  @media (prefers-reduced-motion: no-preference){ .dl li,.card{transition:background-color .3s ease-out,border-color .3s ease-out,color .3s ease-out} }
+  @container (max-width:720px){
+    .scene{grid-template-columns:minmax(0,1fr)}
+    .side{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+    .side .dn{grid-column:1 / -1}
+  }
   #tl{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:ew-resize}
   #tl text{font-size:var(--fs-micro);font-variant-numeric:tabular-nums}
 
@@ -669,6 +719,28 @@
           <li><span class="sw warn" aria-hidden="true"></span>Page admits a problem</li>
         </ul>
       </div>
+      <div class="scene">
+        <figure class="wm">
+          <div class="wm-box"><svg id="wmap" viewBox="0 0 120 44" role="img" aria-labelledby="wmCap"></svg><div id="wmPins"></div></div>
+          <figcaption id="wmCap"></figcaption>
+        </figure>
+        <div class="side">
+          <div class="card sp" id="sp">
+            <div class="c-hd"><span>The status page said</span><span id="spT"></span></div>
+            <p class="sp-st"><span class="dot" id="spDot" aria-hidden="true"></span><b id="spS"></b></p>
+            <p class="sp-q" id="spQ"></p>
+            <p class="sp-dark" id="spDark" hidden></p>
+          </div>
+          <div class="card rt" id="rt">
+            <div class="c-hd"><span>What was true</span></div>
+            <p class="rt-v" id="rtV"></p>
+          </div>
+          <div class="card dn">
+            <div class="c-hd"><span>What went down</span></div>
+            <ul class="dl" id="downL"></ul>
+          </div>
+        </div>
+      </div>
       <div class="tlbox">
         <svg id="tl" role="img"></svg>
         <div class="tip" id="tlTip" hidden aria-hidden="true"></div>
@@ -877,6 +949,7 @@
       conf:"reported",
       cause:"A race between two DNS automation processes let a stale plan overwrite a newer one, and the cleanup job then deleted it, leaving the DynamoDB endpoint in us-east-1 with no records at all.",
       blast:"DynamoDB, then EC2 instance launches, Lambda, and network load balancer health checks, and then most of the consumer internet that sits on top of them.",
+      geo:{reach:"cascade", at:[[-77.5, 39.0]], where:"Northern Virginia, us-east-1"}, down:["DynamoDB", "EC2 launches", "Lambda", "Load balancer health checks", "Apps built on them"],
       src:"https://aws.amazon.com/message/101925/", srcName:"AWS post-event summary",
       posts:[
         {t:"2025-10-20T06:48Z", s:"ok",   said:"All services operating normally.", tru:"DynamoDB in us-east-1 begins returning elevated API error rates. The endpoint's DNS record set is empty, so nothing can even find the database."},
@@ -893,6 +966,7 @@
       conf:"primary",
       cause:"An automated capacity scaling action produced a surge of connections on the internal network. A latent defect in client back-off logic turned that surge into sustained congestion that would not clear itself.",
       blast:"EC2 control plane APIs, Route 53, the Management Console, STS, and the ability to open a support case, which was impaired for very nearly the whole event.",
+      geo:{reach:"region", at:[[-77.5, 39.0]], where:"Northern Virginia, us-east-1"}, down:["EC2 control plane", "Route 53", "Management Console", "STS", "Support cases"],
       src:"https://aws.amazon.com/message/12721/", srcName:"AWS service event summary",
       posts:[
         {t:"2021-12-07T15:30Z", s:"ok",   said:"All services operating normally.", tru:"Internal network congestion begins. Customer API calls start failing across the region. Support case creation is impaired from three minutes later."},
@@ -907,6 +981,7 @@
       conf:"primary",
       cause:"A configuration change produced corrupt metadata that passed the staged safety checks, then crashed Front Door's data plane as it spread across the fleet.",
       blast:"Azure Portal, Entra ID, App Service, Azure SQL, Container Registry, Sentinel, Purview, Virtual Desktop, and the Microsoft 365 surfaces sitting behind the same edge.",
+      geo:{reach:"edge", at:[], where:"Azure Front Door, every edge site"}, down:["Azure Portal", "Entra ID", "App Service", "Azure SQL", "Container Registry", "Sentinel", "Purview", "Virtual Desktop", "Microsoft 365"],
       src:"https://azure.status.microsoft/en-us/status/history/?trackingId=YKYN-BWZ", srcName:"Azure post incident review YKYN-BWZ",
       posts:[
         {t:"2025-10-29T15:41Z", s:"ok",   said:"All services operating normally.", tru:"Front Door nodes begin crashing on corrupt metadata introduced six minutes earlier. Anything fronted by it starts failing, including the portal customers would use to check."},
@@ -923,6 +998,7 @@
       conf:"primary",
       cause:"A routine update to the storage allow list of VM host addresses was built from incomplete source files. Storage then rejected disk requests from the hosts left off it, and the rollout did not check for falling VM availability before it carried on.",
       blast:"Virtual machines in Central US and the services built on them, with SQL Database and SQL Managed Instance the last to be verified as recovered.",
+      geo:{reach:"region", at:[[-93.6, 41.6]], where:"Iowa, Central US"}, down:["Virtual machines", "Services built on them", "SQL Database", "SQL Managed Instance"],
       src:"https://azure.status.microsoft/en-us/status/history/?trackingId=1K80-N_8", srcName:"Azure post incident review 1K80-N_8",
       posts:[
         {t:"2024-07-18T21:40Z", s:"ok",   said:"All services operating normally.", tru:"Storage begins rejecting disk requests from VM hosts that were left off an updated allow list. Virtual machines across the region lose their disks."},
@@ -938,6 +1014,7 @@
       conf:"primary",
       cause:"After a DDoS attack had been absorbed, a network misconfiguration in the mitigation path caused congestion and packet loss at Front Door frontends. Microsoft said an error in its own defences amplified the impact rather than mitigating it.",
       blast:"Intermittent connection errors and timeouts for services behind Azure Front Door and Azure CDN, in multiple regions.",
+      geo:{reach:"edge", at:[], where:"Front Door and CDN, in multiple regions"}, down:["Azure Front Door", "Azure CDN", "Services behind them"],
       src:"https://azure.status.microsoft/en-us/status/history/?trackingId=KTY1-HW8", srcName:"Azure post incident review KTY1-HW8",
       posts:[
         {t:"2024-07-30T11:45Z", s:"ok",   said:"All services operating normally.", tru:"Route updates fail at one European site as DDoS protection disengages, and a latent misconfiguration sends traffic into congestion. Connections begin timing out."},
@@ -953,6 +1030,7 @@
       conf:"primary",
       cause:"A quota policy feature shipped without a feature flag hit a policy record with blank fields, and the unhandled null crashed the Service Control binary globally, taking IAM token issuance with it.",
       blast:"IAM, and therefore effectively everything: Cloud Storage, Cloud Shell, Memorystore, and every product that needs a token to serve a request.",
+      geo:{reach:"world", at:[], where:"Every Google Cloud region"}, down:["IAM", "Cloud Storage", "Cloud Shell", "Memorystore", "Anything that needs a token"],
       src:"https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW", srcName:"Google Cloud incident report, June 2025",
       posts:[
         {t:"2025-06-12T17:51Z", s:"ok",   said:"All services operating normally.", tru:"Service Control crash loops worldwide. IAM stops issuing tokens, so authenticated calls fail everywhere at once."},
@@ -966,6 +1044,7 @@
       conf:"primary",
       cause:"A bug in the pipeline that propagates customer configuration rules to Google's global load balancers.",
       blast:"Services served through Google Cloud's external load balancers, which put a long list of unrelated sites behind the same failure.",
+      geo:{reach:"edge", at:[], where:"Google Cloud external load balancers"}, down:["External load balancing", "Sites served through it"],
       src:"https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh", srcName:"Google Cloud incident report, November 2021",
       posts:[
         {t:"2021-11-16T17:34Z", s:"ok",   said:"All services operating normally.", tru:"The load balancer configuration pipeline starts shipping a faulty configuration. Requests to services behind it begin to fail."},
@@ -979,6 +1058,7 @@
       conf:"primary",
       cause:"A configuration change meant for a few servers in one region was applied across several neighbouring regions, which stopped using more than half of their network capacity. The congestion also slowed the tools engineers needed to fix it.",
       blast:"Google Cloud, G Suite and YouTube for users routed through the eastern United States.",
+      geo:{reach:"region", at:[[-80.0, 36.5]], where:"Eastern United States"}, down:["Google Cloud", "G Suite", "YouTube"],
       src:"https://status.cloud.google.com/incident/cloud-networking/19009", srcName:"Google Cloud networking incident 19009",
       src2:"https://status.cloud.google.com/incident/compute/19003", src2Name:"Compute Engine incident 19003",
       posts:[
@@ -994,6 +1074,7 @@
       conf:"primary",
       cause:"A database permissions change made a query return duplicate rows, which doubled the size of a bot management feature file. The oversized file was distributed fleet-wide and the proxy rejected it.",
       blast:"Core CDN and security traffic, Workers KV, Access, the dashboard and the API. Roughly a fifth of the web sits behind it, so the failure looked like an internet outage.",
+      geo:{reach:"edge", at:[], where:"Cloudflare’s whole network"}, down:["CDN and security traffic", "Workers KV", "Access", "Dashboard", "API"],
       src:"https://blog.cloudflare.com/18-november-2025-outage/", srcName:"Cloudflare postmortem, 18 November 2025",
       src2:"https://www.cloudflarestatus.com/incidents/8gmgl950y3h7", src2Name:"Cloudflare status record",
       posts:[
@@ -1011,6 +1092,7 @@
       conf:"reported",
       cause:"A configuration change meant to switch off an internal rule-testing tool was pushed globally with no gradual rollout, and hit a latent bug in the older proxy's rules code.",
       blast:"HTTP 500 errors for customers on the older proxy who used the Cloudflare Managed Ruleset.",
+      geo:{reach:"edge", at:[], where:"Cloudflare’s older proxy, worldwide"}, down:["Sites on the older proxy with the Managed Ruleset"],
       src:"https://blog.cloudflare.com/5-december-2025-outage/", srcName:"Cloudflare postmortem, 5 December 2025",
       posts:[
         {t:"2025-12-05T08:47Z", s:"ok",   said:"All services operating normally.", tru:"The change is deployed and reaches the whole network within a minute. Affected customers start returning HTTP 500s."},
@@ -1025,6 +1107,7 @@
       conf:"primary",
       cause:"A valid customer configuration change tripped a latent bug in a software deployment from a month earlier, and 85 percent of the network began returning errors.",
       blast:"Most of Fastly's edge at once, which meant Reddit, Amazon, GitHub, the Guardian and a long tail of government sites went dark together.",
+      geo:{reach:"edge", at:[], where:"Most of Fastly’s edge"}, down:["Reddit", "Amazon", "GitHub", "The Guardian", "Government sites"],
       src:"https://www.fastly.com/blog/summary-of-june-8-outage", srcName:"Fastly outage summary",
       posts:[
         {t:"2021-06-08T09:47Z", s:"ok",   said:"All services operating normally.", tru:"Global disruption begins. 85 percent of the network starts returning errors."},
@@ -1040,6 +1123,7 @@
       conf:"primary",
       cause:"Routine replacement of failing network equipment cut the US East hub off from its primary data center for 43 seconds. Automated failover promoted databases on the other coast, leaving each site holding writes the other had never seen.",
       blast:"Stale and inconsistent data across GitHub.com, with webhooks and Pages builds paused for a day while the databases were restored and reconciled.",
+      geo:{reach:"region", at:[[-77.5, 39.0]], where:"US East Coast"}, down:["GitHub.com data", "Webhooks", "Pages builds"],
       src:"https://github.blog/2018-10-30-oct21-post-incident-analysis/", srcName:"GitHub post-incident analysis",
       posts:[
         {t:"2018-10-21T22:52Z", s:"ok",   said:"Status green.", tru:"A 43 second network partition during maintenance. Database clusters fail over to the West Coast, and the two sites now disagree about what was written."},
@@ -1056,6 +1140,7 @@
       conf:"primary",
       cause:"An automatic systemd update restarted the network service on a large share of the fleet within the same hour, which removed the routes the container network depended on and took nodes offline in every region at once.",
       blast:"The web app, data ingestion, monitors and alerting, across every Datadog region and cloud provider at the same time.",
+      geo:{reach:"multi", at:[[-77.5, 39.0], [-120.0, 46.0], [-95.9, 41.3], [3.8, 50.4]], where:"Every Datadog region"}, down:["Web app", "Data ingestion", "Monitors", "Alerting"],
       src:"https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/", srcName:"Datadog postmortem",
       src2:"https://www.datadoghq.com/blog/engineering/2023-03-08-deep-dive-into-incident-response/", src2Name:"Datadog incident response timeline",
       posts:[
@@ -1073,6 +1158,7 @@
       conf:"primary",
       cause:"An automated operating system update ran on production infrastructure where it should have been disabled. It restarted host networking, and a legacy script failed to reapply the routing rules.",
       blast:"Outbound connectivity for dynos on affected hosts, the Heroku Dashboard, and Heroku's own internal tools and status page, which ran on the same infrastructure.",
+      geo:{reach:"multi", at:[[-77.5, 39.0], [-6.3, 53.3], [-120.5, 45.6], [8.7, 50.1], [139.7, 35.7], [151.2, -33.9]], where:"Every Heroku region"}, down:["Dyno outbound connectivity", "Heroku Dashboard", "Internal tools", "Its own status page"],
       src:"https://www.heroku.com/blog/summary-of-june-10-outage/", srcName:"Heroku outage summary",
       src2:"https://status.heroku.com/incidents/2822", src2Name:"Heroku status record",
       posts:[
@@ -1088,6 +1174,7 @@
       conf:"primary",
       cause:"A new telemetry service generated enough Kubernetes API load on the largest clusters to overwhelm the control plane, which broke DNS-based service discovery.",
       blast:"ChatGPT, the API and Sora, degraded or unavailable for more than four hours.",
+      geo:{reach:"world", at:[], where:"Every region, users worldwide"}, down:["ChatGPT", "API", "Sora"],
       src:"https://status.openai.com/incidents/ctrsv3lwd797", srcName:"OpenAI postmortem and status record",
       posts:[
         {t:"2024-12-11T23:16Z", s:"ok",   said:"All systems operational.", tru:"Customer impact begins as the Kubernetes control plane on the largest clusters is overwhelmed."},
@@ -1356,6 +1443,77 @@
     if(!p || T(p.t) < T(x.ack)) return ["ok", "Operational", p];
     return ["warn", p.s === "down" ? "Outage" : "Investigating", p];
   }
+  /* ---------- the scene: a dot map of where it hit, the page, and the truth ----------
+     Land is Natural Earth (public domain), sampled every 3 degrees into a hex bit grid. */
+  var WM = { cols:120, rows:44, step:3, lat0:76, lon0:-170, hex:["0001fdfe07ffe000003c1fff63c000", "1c01ffffc3ffc000e021fffffffc00", "7ffffffdf3ff8007fffffffffffffe", "7ffffffff3f8700fffffffffffffff", "7fffffebe1e0003efffffffffffff9", "7fffffc3f06000beffffffffffff80", "3c0ffff1f800031ffffffffffe0e00", "000ffffffc0007ffffffffffff8c00", "0003fffffc0001ffffffffffff8000", "0001ffffe60001ffffffffffff8000", "0001fffff80002ffffffffffffa000", "0001ffff800007dffffffffff98000", "0001ffff00000797ffbffffff10000", "0000ffff000003f83fffffffbf0000", "00007ffe000007fd8fffffffe80000", "00003ffc000007ffffffffff880000", "00003f8400001fffffffffff800000", "00000f0c00001ffffff9ffffc00000", "080007b3c0001ffffff8fdfc000000", "000003f2c0001ffffff078fcc00000", "0000007808001fffffc07078c00000", "00000019d8001fffffc07078600000", "0000000ff8000fffffc03050600000", "00000001ff0007ffff8010e3200000", "00000003ff00000fff800077100000", "00000007ffc0001ffe000077dc0000", "00000007fff0000ffc00003fc7b000", "00000007fff8000ffc00000e07e800", "00000003fff80007fc000003e1e000", "00000001fff00007fc4000000c8000", "00000001fff0000fffc000003f8000", "020000007ff0000ff98000007fc080", "000000007fe00007f9800003ffe080", "000000007fc00007f9800003fff000", "000000007f800007f0000003fff000", "00000000ff000003e0000001fff000", "00000000fe000003c0000001e7f000", "00000000fc0000000000000003e030", "00000000f800000000000000004010", "00000000e000000000000000004060", "00000001e0000000000000000000c0", "00000001e000000000010000000000", "00000001c000000000000000000000", "00000000e008000000000000000000"] };
+  // big interconnection hubs, standing in for "everywhere" when a failure is global
+  var HUBS = [[-74,40.7],[-77.5,39],[-87.6,41.9],[-96.8,32.8],[-118.2,34],[-122.4,37.8],[-122.3,47.6],[-79.4,43.7],[-80.2,25.8],[-99.1,19.4],
+    [-46.6,-23.5],[-58.4,-34.6],[-74.1,4.7],[-70.6,-33.4],[-0.1,51.5],[2.35,48.9],[8.7,50.1],[4.9,52.4],[-3.7,40.4],[18.1,59.3],[21,52.2],[9.2,45.5],
+    [29,41],[55.3,25.3],[28,-26.2],[3.4,6.5],[36.8,-1.3],[72.9,19.1],[77.2,28.6],[103.8,1.35],[114.2,22.3],[139.7,35.7],[127,37.6],[151.2,-33.9],
+    [145,-37.8],[106.8,-6.2],[121,14.6],[121.5,25],[-6.3,53.3],[37.6,55.8]];
+  var REACH = { region:"One region", cascade:"One region, felt worldwide", edge:"The global edge, all at once", world:"Worldwide", multi:"Every region at once" };
+  var wmLand = null, sceneId = null;
+  function wmXY(lon, lat){ if(lon < WM.lon0) lon += 360; return [(lon - WM.lon0) / WM.step, (WM.lat0 - lat) / WM.step]; }
+  function isLand(r, c){ var h = WM.hex[r]; return !!h && (parseInt(h.charAt(c >> 2), 16) >> (3 - (c & 3)) & 1) === 1; }
+  function buildMap(){
+    var d = [];
+    for(var r = 0; r < WM.rows; r++) for(var c = 0; c < WM.cols; c++) if(isLand(r, c)) d.push("M" + (c + .5) + " " + (r + .5) + "h0");
+    wmLand = '<path class="land" d="' + d.join("") + '"/>';
+  }
+  function litCells(g){
+    var lit = {};
+    function spot(ll, rad, w){
+      var p = wmXY(ll[0], ll[1]);
+      for(var r = Math.max(0, Math.floor(p[1] - rad)); r <= Math.min(WM.rows - 1, Math.ceil(p[1] + rad)); r++)
+        for(var c = Math.max(0, Math.floor(p[0] - rad)); c <= Math.min(WM.cols - 1, Math.ceil(p[0] + rad)); c++){
+          var dd = Math.hypot(c + .5 - p[0], r + .5 - p[1]);
+          if(dd > rad || (!isLand(r, c) && dd > .8)) continue;
+          var v = w * (1 - .55 * dd / rad), k = r * WM.cols + c;
+          if(!lit[k] || lit[k] < v) lit[k] = v;
+        }
+    }
+    if(g.reach === "region") g.at.forEach(function(a){ spot(a, 5.5, 1); });
+    if(g.reach === "multi") g.at.forEach(function(a){ spot(a, 3, 1); });
+    if(g.reach === "cascade"){ HUBS.forEach(function(h){ spot(h, 1.6, .45); }); g.at.forEach(function(a){ spot(a, 5.5, 1); }); }
+    if(g.reach === "edge" || g.reach === "world") HUBS.forEach(function(h){ spot(h, g.reach === "world" ? 2.4 : 1.8, .9); });
+    return lit;
+  }
+  function buildScene(x){
+    if(!wmLand) buildMap();
+    var g = x.geo, lit = litCells(g), o = [wmLand, '<g class="hit">'];
+    for(var k in lit){ var r = Math.floor(k / WM.cols), c = k % WM.cols;
+      o.push('<circle cx="' + (c + .5) + '" cy="' + (r + .5) + '" r=".42" opacity="' + lit[k].toFixed(2) + '"/>'); }
+    o.push("</g>");
+    var pins = "";
+    g.at.forEach(function(a, i){
+      var p = wmXY(a[0], a[1]);
+      o.push('<circle class="ring" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r=".9"/><circle class="o" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r=".9"/>');
+      if(i === 0 && g.at.length === 1) pins = '<span class="wm-pin" style="left:' + (100 * p[0] / WM.cols).toFixed(2) + '%;top:' + (100 * p[1] / WM.rows).toFixed(2) + '%">' + esc(g.where.split(",")[0]) + '</span>';
+    });
+    $("wmap").innerHTML = o.join("");
+    $("wmPins").innerHTML = pins;
+    $("wmCap").innerHTML = "<b>" + REACH[g.reach] + "</b><span>" + esc(g.where) + "</span>";
+    $("wmap").setAttribute("aria-label", "Map: " + REACH[g.reach] + ". " + g.where + ".");
+    $("downL").innerHTML = x.down.map(function(d){ return "<li>" + esc(d) + "</li>"; }).join("");
+  }
+  function renderScene(){
+    var x = lastR.cur.x, d = domain(x);
+    if(sceneId !== x.id){ sceneId = x.id; buildScene(x); }
+    // before anyone has scrubbed, show the moment that matters: the minute before the first post
+    var idle = view.t === null, t = idle ? Math.max(T(x.t0), T(x.ack) - MIN) : view.t;
+    var tr = truthAt(x, t), pg = pageAt(x, t), p = pg[2], st = t < T(x.t0) ? "fine" : t >= T(x.end) ? "done" : tr[0];
+    $("wmap").setAttribute("class", "st-" + st);
+    $("spT").textContent = hhmm(new Date(t).toISOString()) + " UTC";
+    $("spDot").className = "dot " + pg[0];
+    $("spS").textContent = pg[0] === "ok" ? "All systems operational" : pg[1];
+    $("spQ").textContent = p && pg[0] !== "ok" ? (p.q ? "\u201C" + p.said + "\u201D" : p.said) : "No incidents reported.";
+    var dark = pg[0] === "ok" && st === "imp", into = Math.round((t - T(x.t0)) / MIN);
+    $("spDark").hidden = !dark;
+    if(dark) $("spDark").textContent = (idle ? "Still green " : "Green ") + dur(Math.max(1, into)) + " into the outage";
+    $("rt").className = "card rt " + st; q(document, ".dn").className = "card dn " + st;
+    $("rtV").innerHTML = st === "fine" ? "Nothing wrong yet" : st === "done" ? "<b>Recovered</b> after " + dur(mins(x.t0, x.end)) :
+      st === "mit" ? "<b>Recovering</b>, " + dur(into) + " in" : "Users failing for <b>" + dur(Math.max(1, into)) + "</b>";
+  }
   function drawTimeline(){
     if(!lastR) return;
     var x = lastR.cur.x, G = tlGeo(), K = ink(), d = domain(x), d0 = d[0], d1 = d[1];
@@ -1460,7 +1618,7 @@
   function setView(t){
     var x = lastR.cur.x, d = domain(x);
     view.t = clamp(t, d[0], d[1]);
-    drawTimeline(); renderClock(); renderLogState();
+    drawTimeline(); renderClock(); renderLogState(); renderScene();
   }
   function renderClock(){
     var x = lastR.cur.x, d = domain(x), t = view.t === null ? d[1] : view.t, el = $("clock");
@@ -1710,6 +1868,7 @@
     drawTimeline();
     renderClock();
     renderLogState();
+    renderScene();
     renderList(r);
     renderWorked(r);
     renderTry();
