@@ -51,16 +51,17 @@
     --control-border:#D3D3CF;
     --control-border-hover:#8A8A86;
     --link-underline:rgba(20,20,19,.3);
-    --fs-caption:13px;
-    --fs-small:14px;
-    --fs-ui:15px;
-    --fs-body:16px;
-    --fs-lead:15px;
-    --fs-sub:20px;
-    --fs-heading:22px;
-    --fs-title:30px;                 /* each tool's question */
-    --fs-display:clamp(40px,6.1vw,92px);
-    --fs-step:clamp(36px,4.2vw,60px);       /* the ledger's numbers */
+    /* One role-based scale, in rem so a reader's own browser font size carries through.
+       Headings step down with their level: the statement, a section, a tool, a question. */
+    --fs-caption:.8125rem;           /* 13: sources, counters, captions */
+    --fs-small:.875rem;              /* 14: ledger labels, worked examples, the footer */
+    --fs-ui:.9375rem;                /* 15: nav, buttons, labels */
+    --fs-body:1rem;                  /* 16: descriptions and the introduction */
+    --fs-heading:1.375rem;           /* 22: each tool's question */
+    --fs-title:1.875rem;             /* 30: each tool's name, the sign-off's lines */
+    --fs-section:clamp(1.875rem,1rem + 2.6vw,3.25rem);   /* 30-52: a section's heading */
+    --fs-step:clamp(2.25rem,1rem + 3vw,3.75rem);         /* 36-60: the ledger's numbers */
+    --fs-display:clamp(2.5rem,1rem + 5vw,5.75rem);       /* 40-92: the statement */
     /* One set of edges: the page margins, and thirds between them. The ledger and the
        tool rows share the thirds; the sign-off splits the same width in half. */
     --col-gap:80px;
@@ -69,10 +70,10 @@
     --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   @media(max-width:1280px){:root{--col-gap:48px}}
-  @media(max-width:900px){:root{--gutter:32px;--fs-title:26px}}
-  @media(max-width:640px){:root{--gutter:24px;--col-gap:24px;--fs-display:clamp(32px,9.4vw,40px);--fs-step:32px;--fs-title:24px}}
-  @media(min-width:1680px){:root{--fs-caption:14px;--fs-small:15px;--fs-ui:16px;--fs-body:17px;--fs-lead:16px;
-    --fs-sub:22px;--fs-heading:26px;--fs-title:36px;--fs-display:108px;--fs-step:68px;--col-gap:112px}}
+  @media(max-width:900px){:root{--gutter:32px;--fs-title:1.625rem}}
+  @media(max-width:640px){:root{--gutter:24px;--col-gap:24px;--fs-display:clamp(2rem,9.4vw,2.5rem);--fs-step:2rem;--fs-title:1.5rem;--fs-section:1.875rem}}
+  @media(min-width:1680px){:root{--fs-caption:.875rem;--fs-small:.9375rem;--fs-ui:1rem;--fs-body:1.0625rem;
+    --fs-heading:1.625rem;--fs-title:2.25rem;--fs-section:3.75rem;--fs-display:6.75rem;--fs-step:4.25rem;--col-gap:112px}}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
@@ -88,6 +89,7 @@
   /* the pill: the filled one is the page's single primary action, the quiet one everything else */
   .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 18px;border-radius:999px;
     background:var(--bg2);color:var(--tx);font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .pill{text-box:trim-both cap alphabetic}
   .pill:hover{background:#E4E4E2}
   .pill.solid{background:var(--action-bg);color:var(--action-fg)}
   .pill.solid:hover{background:var(--action-bg-hover)}
@@ -173,7 +175,7 @@
 
   /* ---------- the tools ---------- */
   .tools-head{padding-bottom:56px;scroll-margin-top:32px}
-  .tools-head h2{margin:0;max-width:22em;font-size:var(--fs-title);font-weight:400;letter-spacing:-.03em;line-height:1.2;text-wrap:pretty}
+  .tools-head h2{margin:0;max-width:16em;font-size:var(--fs-section);font-weight:400;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
   .tools-head h2 span{color:var(--tx2)}
   @media(max-width:900px){.tools-head{padding-bottom:40px}}
 
@@ -245,7 +247,7 @@
   .about .wrap{grid-template-rows:repeat(3,auto)}
   .so-half{grid-row:span 3;display:grid;grid-template-rows:subgrid}
   .so-label{margin:0 0 20px;font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;line-height:1.4;color:var(--tx)}
-  .so-line{margin:0;font-size:var(--fs-title);font-weight:400;letter-spacing:-.03em;line-height:1.2;color:var(--tx);text-wrap:pretty}
+  .so-line{margin:0;font-size:var(--fs-title);font-weight:400;letter-spacing:-.03em;line-height:1.3;color:var(--tx);text-wrap:pretty}
   .so-line span{color:var(--tx2)}
   .so-rows{align-self:start;list-style:none;margin:40px 0 0;padding:0;border-bottom:1px solid var(--line)}
   .so-rows li > *{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:14px 0;
@@ -261,7 +263,7 @@
   .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
   footer{padding:0 0 64px;font-size:var(--fs-small);font-weight:500;letter-spacing:-.01em;color:var(--tx2)}
   footer p{margin:0;text-wrap:pretty}
-  footer .fine{max-width:44em}
+  footer .fine{max-width:32em}
   footer .meta span + span{white-space:nowrap}
   @media(max-width:900px){
     .about{padding-block:96px 80px}
