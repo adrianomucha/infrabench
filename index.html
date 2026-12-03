@@ -93,15 +93,15 @@
   .pill.solid:hover{background:var(--action-bg-hover)}
 
   /* ---------- header ---------- */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:84px}
   .brand{position:relative;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em}
   .brand b{font-weight:inherit}
   .brand .glyph{width:20px;height:20px}
-  .top nav{display:flex;align-items:center;gap:24px}
+  .top nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
   .top nav a:not(.pill){font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-decoration:none;padding:10px 0}
   .top nav a:not(.pill):hover{color:var(--tx)}
   .top .pill{min-height:34px;padding:0 16px}
-  @media(max-width:640px){.top{min-height:72px}.top nav{gap:20px}}
+  @media(max-width:640px){.top{min-height:72px}.top nav{column-gap:20px}}
   /* below 400 px the wordmark and three links no longer fit on one line; the glyph is the
      mark, and the name stays in the link for anyone not looking at it */
   @media(max-width:400px){.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
@@ -124,7 +124,7 @@
   .hero-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--col-gap);align-items:end;margin-top:8px}
   .hero-side{max-width:max(340px,calc((100vw - 2 * var(--gutter) - 2 * var(--col-gap)) / 3));padding-bottom:12px}
   .lede{font-size:var(--fs-body);line-height:1.65;color:var(--tx2);margin:0;text-wrap:pretty}
-  .hero-acts{display:flex;align-items:center;gap:20px;margin-top:24px}
+  .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:24px}
   .more{white-space:nowrap;font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx);text-decoration:underline;
     text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
   .more:hover{text-decoration-color:currentColor}
@@ -229,7 +229,12 @@
     .pill,.pp{transition:background-color .18s ease,color .18s ease}
     .go .arr{display:inline-block;transition:transform .18s ease}
     .tool:hover .go .arr{transform:translateX(3px)}
+    [dir="rtl"] .tool:hover .go .arr{transform:translateX(-3px) scaleX(-1)}
   }
+
+  /* Mirrored, an arrow that means "onward" points the other way. Neither the glyph nor a
+     transform has a logical form, so right-to-left gets its own rule. */
+  [dir="rtl"] .go .arr,[dir="rtl"] .so-end{display:inline-block;transform:scaleX(-1)}
 
   /* ---------- about and footer ----------
      Two mirrored halves, each a label, a two-tone line and three rows. The halves share
