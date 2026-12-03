@@ -30,7 +30,7 @@
 <style>
   /* Where the power is as a working console, on the suite's tokens and type scale and the
      same panel system as Crash Cart. Inputs in a rail on the left; to the right, five
-     figures, the regions on a tile map and a timeline, and the ranked list. Explanation
+     figures, the regions on a dot map and a timeline, and the ranked list. Explanation
      lives in tabs below. The three verdict colours are status and always travel with
      their word. */
   :root{
@@ -227,7 +227,7 @@
   .viz > figure + figure{border-inline-start:1px solid var(--line)}
   .viz figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:0 0 12px;font-size:var(--fs-caption);color:var(--tx3)}
   .viz figcaption b{font-size:var(--fs-small);font-weight:500;color:var(--tx)}
-  /* side by side only while the tiles keep room for a name; below that the map sits on top */
+  /* side by side only while the map keeps room for its labels; below that it sits on top */
   @container (max-width:959px){
     .viz{grid-template-columns:minmax(0,1fr)}
     .viz > figure + figure{border-inline-start:0;border-top:1px solid var(--line)}
@@ -239,39 +239,40 @@
   .sw.make{background:var(--v-make)} .sw.slip{background:var(--v-slip)} .sw.miss{background:var(--v-miss)}
   .sw.was{border:1.5px dashed var(--tx3)} .sw.grid{border:1px solid var(--tx3)}
 
-  /* a tile map: each region sits roughly where it is, which is all a siting shortlist needs */
-  .map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(84px,auto);gap:6px}
-  .tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-width:0;padding:8px 9px 9px;
-    background:var(--bg3);border:1px solid var(--line);border-top:3px solid var(--line2);border-radius:12px;color:var(--tx);font:inherit;text-align:start;cursor:pointer}
-  .tile .tn{font-size:var(--fs-caption);line-height:1.25;color:var(--tx2);overflow-wrap:break-word}
-  .tile .tw{font-size:var(--fs-ui);font-weight:500;line-height:1.2}
-  .tile .tv{display:flex;align-items:center;gap:6px;font-size:var(--fs-micro);color:var(--tx2);line-height:1.2}
-  .tile.make{border-top-color:var(--v-make);background:#E9F5EE}
-  .tile.slip{border-top-color:var(--v-slip);background:#FBF4DA}
-  .tile.miss{border-top-color:var(--v-miss);background:#FBE7E4}
-  .tile:hover,.tile.lit{border-color:var(--control-border-hover)}
-  .tile.lit .tn{color:var(--tx)}
-  .tile.hit{animation:tflash .8s ease-out}
+  /* the map: the lower 48 as a dot grid, each region's states in its verdict colour and
+     the states off the shortlist in grey, with a label pinned on each region */
+  .map{position:relative;aspect-ratio:82 / 49;margin-top:4px}
+  .map .dots{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .dots path{fill:none;stroke-linecap:round;stroke-width:.7}
+  .dots .g{stroke:var(--line2)}
+  .dots .make{stroke:var(--v-make)} .dots .slip{stroke:var(--v-slip)} .dots .miss{stroke:var(--v-miss)}
+  .dots path[data-id]{cursor:pointer}
+  .map.hov .dots path:not(.lit){opacity:.28}
+  .rg{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;background:var(--bg);color:var(--tx);
+    border:1px solid var(--line2);border-radius:999px;font:inherit;font-size:var(--fs-caption);line-height:1.25;white-space:nowrap;cursor:pointer;
+    box-shadow:0 1px 2px rgba(20,20,19,.08)}
+  .rg .dot{width:7px;height:7px}
+  .rg .tn{font-weight:500}
+  .rg .yr{color:var(--tx2);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  .rg:hover,.rg.lit{border-color:var(--tx)}
+  .rg.lit .yr{color:var(--tx)}
+  .map.hov .rg:not(.lit){opacity:.55}
+  .rg.hit{animation:tflash .8s ease-out}
   @keyframes tflash{from{box-shadow:0 0 0 2px var(--tx)}to{box-shadow:0 0 0 2px transparent}}
   @media (prefers-reduced-motion: no-preference){
-    .tile{transition:background-color .35s ease,border-color .35s ease,scale .15s ease-out}
-    .tile:active{scale:.96}
+    .dots path{transition:stroke .35s ease,opacity .2s ease}
+    .rg{transition:opacity .2s ease,border-color .2s ease,scale .15s ease-out}
+    .rg:active{scale:.96}
   }
-  @media (prefers-reduced-motion: reduce){ .tile.hit,.kpi.hit{animation:none} }
-  /* on a phone the tiles are too narrow for names and full years, so they shorten */
-  .tile .s{display:none}
+  @media (prefers-reduced-motion: reduce){ .rg.hit,.kpi.hit{animation:none} }
+  /* in a narrow map the labels keep the dot and the abbreviation; the window is on the
+     timeline just below, and in each label's name */
+  .rg .s{display:none}
   @container map (max-width:440px){
-    .tile{padding:6px 6px 7px} .tile .tw{font-size:var(--fs-small)} .map{grid-auto-rows:minmax(72px,auto);gap:4px}
-    .tile .l{display:none} .tile .s{display:inline}
+    .rg{gap:4px;padding:1px 6px 2px 5px;font-size:var(--fs-micro)} .rg .dot{width:6px;height:6px}
+    .rg .l,.rg .yr{display:none} .rg .s{display:inline}
   }
-  /* the narrowest phones: tiles under 60px wide keep the name and the years, and the dot
-     and the coloured top rule carry the verdict (its word stays in the tile's label) */
   @media(max-width:400px){ .viz > figure:first-of-type{padding-inline:10px} }
-  @container map (max-width:320px){
-    .map{gap:3px} .tile{padding:5px 3px 6px}
-    .tile .tn,.tile .tw{font-size:var(--fs-micro);white-space:nowrap}
-    .tile .vw{display:none}
-  }
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
   .dot.make{background:var(--v-make)} .dot.slip{background:var(--v-slip)} .dot.miss{background:var(--v-miss)}
 
@@ -629,7 +630,7 @@
         <span class="meta" id="vizMeta"></span>
       </div>
       <figure aria-labelledby="mapTitle">
-        <figcaption><b id="mapTitle">The regions</b><span>roughly where they are</span></figcaption>
+        <figcaption><b id="mapTitle">The regions</b><span>grey states are off the shortlist</span></figcaption>
         <div class="map" id="map"></div>
       </figure>
       <figure aria-labelledby="tlTitle">
@@ -917,11 +918,67 @@
 
   var DEFAULTS = { mw:300, yr:2030, bridge:"no", srt:"time", per:250, floor:2 };
   var SHORT = { ercot:"ERCOT", se:"Southeast", spp:"SPP", dsw:"Desert SW", miso:"MISO", pjm:"PJM", ny:"Upstate NY", nw:"Pacific NW", ne:"New England", caiso:"CAISO" };
-  // column, row on a five by three tile map, roughly where each grid sits
-  var TILE = { nw:[0,0], miso:[2,0], ny:[3,0], ne:[4,0], caiso:[0,1], dsw:[1,1], spp:[2,1], pjm:[3,1], ercot:[2,2], se:[3,2] };
+  /* The lower 48 on a dot grid: Albers USA from us-atlas, sampled every 12 px. Each state
+     goes to the region that serves most of it, so borders are state lines and only rough;
+     g is a state not on the shortlist. */
+  var DOTS = [
+    "......w",
+    "...ww.wwwww",
+    "....wwwwwwwwwggg",
+    "....w.wwwwwwwgggggggg....................................................nnn",
+    "...wwwwwwwwwwggggggggggggggggm...........................................nnn",
+    "...wwwwwwwwwwggggggggggggggggmmmmmmmmmmmmm...............................nnn",
+    "...wwwwwwwwwgggggggggggggggggmmmmmmmmmmmmmmmmmmmm........................nnnn",
+    "..wwwwwwwwwwgggggggggggggggggmmmmmmmmmmmmmmmmm...m.......................nnnn",
+    "..wwwwwwwwwwwggggggggggggggggmmmmmmmmmmmmmmmm...mm...m.................nnnn",
+    "..wwwwwwwwwwgggggggggggggggggmmmmmmmmmmmmmmmmmmmmmmmmmm............yyynnnnn",
+    ".wwwwwwwwwwgggggggggggggggggggggggmmmmmmmmmmmmmmmmmm..m...........yyyynnnn",
+    ".wwwwwwwwwwggggggggggggggggggggggggggggmmmmmmmmmmmm...mm..........yyyynnnn",
+    ".wwwwwwwwwwggggggggggggggggggggggggggggmmmmmmmmmmm...mmmm.........yyyynnnn",
+    ".ccccwwwwwwggggggggggggggggggggggggggggmmmmmmmmmmmm.mmmmmm.....yyyyyyyynnn",
+    "ccccccdddwgggggggggggggggggggggggggggggmmmmmmmmmmmm.mmmmmm.....yyyyyyyynnnn",
+    "ccccccdddddddggggggggggggggggggggggggggmmmmmmmmmmmm..mmmmm....yyyyjjjyyn",
+    "ccccccddddddddggggggggggggggppppppppppgmmmmmmmmmmmm..mmmm....jjjjjjjjjjy",
+    "cccccdddddddddggggggggggggggpppppppppppmmmmmmmmmmmm..mmmm...jjjjjjjjjj",
+    "cccccdddddddddggggggggggggggpppppppppppmmmmmmmmmmmmmmmmjjjjjjjjjjjjjjjj",
+    "cccccdddddddddggggggggggggggppppppppppppmmmmmmmmmmmmmmmjjjjjjjjjjjjjjjj",
+    ".cccccddddddddgggggggggggggggggpppppppppmmmmmmmmmmmmmmmjjjjjjjjjjjj.j",
+    ".cccccdddddddggggggggggggggggggpppppppppmmmmmmmmmmmmmmmmjjjjjjjjjjjjjj",
+    ".ccccccddddddggggggggggggggggggppppppppppmmmmmmmmmmmmmmmjjjjjjjjjjj..j",
+    ".cccccccdddddggggggggggggggggggppppppppppmmmmmmmmmmmmmmggggjjjjjjjjj",
+    ".cccccccdddddggggggggggggggggggpppppppppppmmmmmmmmmmmmgggggjjjjjjjjjj",
+    "..cccccccddddddggggggggggggggggpppppppppppmmmmmmmmmgggggggggjjjjjjjjj",
+    "..ccccccccdddddddddddggggggggggpppppppppppmmmmmmmmmggggggggjjjjjssss.s",
+    "..ccccccccdddddddddddddddddddpppppppppppppmmmmmmmmgggggsssssssssssssss",
+    "....cccccccddddddddddddddddddeeeepppppppppmmmmmmmsssssssssssssssssssss",
+    ".....ccccccddddddddddddddddddeeeepppppppppmmmmmmmsssssssssssssssssss",
+    "......cccccddddddddddddddddddeeeepppppppppmmmmmmmsssssssssssssssssss",
+    "....c.cccccddddddddddddddddddeeeepppppppppmmmmmmmmmmssssssssssssss",
+    ".......ccccddddddddddddddddddeeeeeppppppppmmmmmmmmmmssssssssssssss",
+    "..........dddddddddddddddddddeeeeeeeppppppmmmmmmmmmmsssssssssssss",
+    "............ddddddddddddddddeeeeeeeeeeeeeeemmmmmmmmmssssssssssss",
+    "..............ddddddddddddddeeeeeeeeeeeeeeemmmmmmmmmsssssssssss",
+    "...............ddddd.ddeedddeeeeeeeeeeeeeeemmmmmmmmmsssssssssss",
+    ".......................eeeeeeeeeeeeeeeeeeeemmmmmmmmmsssssssssss",
+    "........................eeeeeeeeeeeeeeeeeeemmmmmmmmmsggggssgggg",
+    ".........................eeeeeeeeeeeeeeeeeemmmmmmmmm.ggggggggggg",
+    ".........................eeeeeeeeeeeeeeeeeemmmmmmmm.........gggg",
+    "..........................ee...eeeeeeeeee.e..m.mmm...........gggg",
+    "................................eeeeeeeee.........m...........ggg",
+    "................................eeeeeeee......................gggg",
+    ".................................eeeee........................gggg",
+    "..................................eee..........................gggg",
+    "..................................eee...........................ggg",
+    "..................................eee............................g",
+    ".....................................e"
+  ];
+  var DOTC = { ercot:"e", se:"s", spp:"p", dsw:"d", miso:"m", pjm:"j", ny:"y", nw:"w", ne:"n", caiso:"c" };
+  var MAPW = 82, MAPH = DOTS.length;
+  // where each label sits: column and row on the grid, then which end of the label is
+  // pinned there (1 its start, 0 its middle, -1 its end), so the coastal ones stay inside
+  var LBL = { nw:[1,5,1], caiso:[0,22,1], dsw:[18,31,0], spp:[35,24,0], ercot:[33,39,0], miso:[44,13,0], pjm:[64,22,0], se:[58,33,0], ny:[60,7,0], ne:[82,0,-1] };
   var VWORD = { make:"Makes", slip:"Could slip", miss:"Misses" };
   var ABBR = { ercot:"ERCOT", se:"SE", spp:"SPP", dsw:"DSW", miso:"MISO", pjm:"PJM", ny:"NY", nw:"PNW", ne:"NE", caiso:"CAISO" };
-  var VSHORT = { make:"Makes", slip:"Slips", miss:"Misses" };
   var BRIDGEABLE = REGIONS.filter(function(g){ return g.bridge; }).length;
 
   /* compute() plus what the drawing needs: where a bridged region would sit on grid power
@@ -1044,20 +1101,26 @@
 
   /* ---------- the map ---------- */
   function buildMap(){
-    $("map").innerHTML = REGIONS.map(function(g){
-      var p = TILE[g.id];
-      return '<button type="button" class="tile" data-id="' + g.id + '" style="grid-column:' + (p[0] + 1) + ';grid-row:' + (p[1] + 1) + '">' +
-        '<span class="tn"><span class="l">' + SHORT[g.id] + '</span><span class="s">' + ABBR[g.id] + '</span></span><span class="tw"></span><span class="tv"><span class="dot"></span><span class="vw"></span></span><span class="sr-only det"></span></button>';
+    // one path per region, a zero-length round-capped segment per dot
+    var d = {};
+    DOTS.forEach(function(row, y){
+      for(var x = 0; x < row.length; x++){ var c = row.charAt(x); if(c !== ".") d[c] = (d[c] || "") + "M" + (x + .5) + " " + (y + .5) + "h0"; }
+    });
+    var svg = '<svg class="dots" viewBox="0 0 ' + MAPW + ' ' + MAPH + '" aria-hidden="true" focusable="false"><path class="g" d="' + d.g + '"/>' +
+      REGIONS.map(function(g){ return '<path data-id="' + g.id + '" d="' + d[DOTC[g.id]] + '"/>'; }).join("") + '</svg>';
+    $("map").innerHTML = svg + REGIONS.map(function(g){
+      var p = LBL[g.id];
+      return '<button type="button" class="rg" data-id="' + g.id + '" style="left:' + pct(p[0] / MAPW + (p[2] ? 0 : .5 / MAPW)) + ';top:' + pct((p[1] + .5) / MAPH) + ';translate:' + (-50 * (1 - p[2])) + '% -50%">' +
+        '<span class="dot"></span><span class="tn"><span class="l">' + SHORT[g.id] + '</span><span class="s">' + ABBR[g.id] + '</span></span><span class="yr"></span><span class="sr-only det"></span></button>';
     }).join("");
   }
   function renderMap(r){
     var yr = state.yr;
-    document.querySelectorAll("#map .tile").forEach(function(t){
+    document.querySelectorAll("#map .dots path[data-id]").forEach(function(p){ p.classList.remove("make", "slip", "miss"); p.classList.add(r.byId[p.getAttribute("data-id")].band); });
+    document.querySelectorAll("#map .rg").forEach(function(t){
       var id = t.getAttribute("data-id"), x = r.byId[id], prev = t.getAttribute("data-band");
-      t.classList.remove("make", "slip", "miss"); t.classList.add(x.band);
-      q(t, ".tw").innerHTML = '<span class="l">' + shortWin(x) + '</span><span class="s">’' + shortWin(x).slice(2) + '</span>';
+      q(t, ".yr").textContent = shortWin(x);
       q(t, ".dot").className = "dot " + x.band;
-      q(t, ".vw").innerHTML = '<span class="l">' + VWORD[x.band] + (x.bridged ? ", bridged" : "") + '</span><span class="s">' + VSHORT[x.band] + '</span>';
       // the button's name starts with what it shows; the full name and details follow, unseen
       q(t, ".det").textContent = ", " + (x.g.name !== SHORT[id] ? x.g.name + ", " : "") + x.g.area + ". " + verdictText(x, yr) +
         ", window " + windowText(x) + (x.bridged ? ", bridged" : "") + ". Opens its row in the list.";
@@ -1205,7 +1268,8 @@
   function setHover(id){
     if(tl.hoverId === id) return;
     tl.hoverId = id; drawTimeline();
-    document.querySelectorAll("#map .tile").forEach(function(t){ t.classList.toggle("lit", t.getAttribute("data-id") === id); });
+    $("map").classList.toggle("hov", !!id);
+    document.querySelectorAll("#map [data-id]").forEach(function(t){ t.classList.toggle("lit", t.getAttribute("data-id") === id); });
     document.querySelectorAll("#queue tr.qr").forEach(function(t){ t.classList.toggle("lit", t.getAttribute("data-id") === id); });
   }
 
@@ -1354,7 +1418,7 @@
       kpiBase = lastR ? vals(lastR) : null; prevR = lastR;
       if(drag){
         dragShown = lastShown ? lastShown.slice() : null; dragBands = {};
-        document.querySelectorAll("#map .tile").forEach(function(t){ dragBands[t.getAttribute("data-id")] = t.getAttribute("data-band"); });
+        document.querySelectorAll("#map .rg").forEach(function(t){ dragBands[t.getAttribute("data-id")] = t.getAttribute("data-band"); });
       }
     }
     dragging = !!drag;
@@ -1365,7 +1429,7 @@
     if(!dragging) return;
     dragging = false;
     if(dragShown && lastShown) for(var i = 0; i < 5; i++) if(dragShown[i] !== lastShown[i]) flash($("k" + i));
-    if(dragBands) document.querySelectorAll("#map .tile").forEach(function(t){ if(dragBands[t.getAttribute("data-id")] !== t.getAttribute("data-band")) flash(t); });
+    if(dragBands) document.querySelectorAll("#map .rg").forEach(function(t){ if(dragBands[t.getAttribute("data-id")] !== t.getAttribute("data-band")) flash(t); });
     dragShown = dragBands = null;
   }
 
@@ -1548,10 +1612,14 @@
 
     // the map: point to find a region everywhere, press to open its row
     var map = $("map");
-    map.addEventListener("pointerover", function(e){ var t = e.target.closest(".tile"); setHover(t ? t.getAttribute("data-id") : null); });
+    // the gaps between dots keep whatever is lit, so moving across a region does not flicker
+    map.addEventListener("pointerover", function(e){
+      var t = e.target.closest("[data-id]");
+      if(t) setHover(t.getAttribute("data-id")); else if(e.target.classList.contains("g") || e.target === map) setHover(null);
+    });
     map.addEventListener("pointerleave", function(){ setHover(null); });
     map.addEventListener("click", function(e){
-      var t = e.target.closest(".tile"); if(!t) return;
+      var t = e.target.closest("[data-id]"); if(!t) return;
       var id = t.getAttribute("data-id"), tr = document.querySelector('#queue tr.qr[data-id="' + id + '"]');
       openRows[id] = true; $("qd-" + id).hidden = false; q(tr, ".exp").setAttribute("aria-expanded", "true");
       tr.scrollIntoView({ block:"center" }); q(tr, ".exp").focus({ preventScroll:true });
