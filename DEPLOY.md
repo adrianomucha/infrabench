@@ -14,16 +14,12 @@ environment variable, below.
     /where-the-power-is/    Where the power is
     /where-the-power-is/og.png  tool social card
     /outage-replay/         Outage replay
+    /outage-replay/og.png   tool social card
     /goodput/               Goodput
     /goodput/og.png         tool social card
     /assets/analytics.js    analytics opt-out hook, Vercel and Google
     /assets/contact.js      the contact form, shared by every page
     /api/contact            contact form endpoint (api/contact.js, a Vercel function)
-
-Outage replay has no card of its own yet, so its `og:image` points at the suite card
-at `/og.png`. Cut `/outage-replay/og.png` on the template the other tools use and
-change the one meta tag. A card that 404s unfurls as nothing and fails silently,
-which is why it points somewhere real in the meantime.
 
 Every internal link is root-relative, so no configuration file, rewrite rule or
 build command is required on any host.
@@ -217,7 +213,7 @@ Adding a page means adding every analytics tag in the same order, or it counts y
 2. Keep the header block as-is. It carries the suite mark and links back to `/`.
 3. Change the tool name in the header, the `<title>`, and the og tags.
 4. Add a card to the `.tools` grid in the root `index.html` and flip its tag to Live.
-5. Keep the white maker band at the bottom. It is the same on every page by design.
+5. Keep the sign-off at the bottom. It is the same on every page by design.
 6. Keep the analytics tags in the head, in order: `/assets/analytics.js` first and
    un-deferred, then the deferred insights tag, then the async gtag.js loader and
    its inline config.
@@ -226,10 +222,13 @@ Adding a page means adding every analytics tag in the same order, or it counts y
 
 ## Conventions worth preserving
 
-- Signal green `#3DDC97` for UI accent, `#12A97A` for chart marks.
+- Paper `#F8F8F7`, ink `#141413`, Geist 400/500 and Geist Mono. Green is kept for
+  the correction: `#0E9F5F` for fills and marks, `#087445` for text. Everything else
+  is ink, greys and the verdict colours.
 - Chart ramps are single-hue and validated for colour-blind separation before use.
-- The suite chrome is dark. Adrian's brand (cobalt, chartreuse, white) appears only
-  in the maker band, which marks the handoff from tool to person.
+- Social cards are 1200 x 630 on paper: the page's question in ink and grey, three
+  stats in a grey panel, and the published figure struck through in green where the
+  tool corrects one.
 - Check interactive text contrast after any CSS change. A `.brand a` rule once
   outranked a button rule on specificity and painted a label cobalt on cobalt.
 - Never use em-dashes in copy.
