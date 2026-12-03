@@ -95,7 +95,7 @@
   .crumb .here{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-ui);color:var(--tx2);white-space:nowrap}
   .top nav{display:flex;gap:28px}
   .top nav a{font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-decoration:none;padding:12px 0;white-space:nowrap}
-  .top nav a:hover{color:var(--tx)}
+  @media (hover:hover){ .top nav a:hover{color:var(--tx)} }
   @media(max-width:680px){.top nav{display:none}}
 
   /* ---------- title bar ---------- */
@@ -108,9 +108,9 @@
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--action-bg);color:var(--action-fg);
     font:inherit;font-size:var(--fs-small);font-weight:500;line-height:1.3;text-decoration:none;border:1px solid var(--action-bg);cursor:pointer;white-space:nowrap}
-  .btn:hover{background:var(--action-bg-hover);border-color:var(--action-bg-hover)}
+  @media (hover:hover){ .btn:hover{background:var(--action-bg-hover);border-color:var(--action-bg-hover)} }
   .btn.ghost{background:none;color:var(--tx);border-color:var(--control-border)}
-  .btn.ghost:hover{border-color:var(--control-border-hover)}
+  @media (hover:hover){ .btn.ghost:hover{border-color:var(--control-border-hover)} }
   .btn svg{width:16px;height:16px;flex:none}
 
   /* ---------- the console ---------- */
@@ -151,7 +151,7 @@
   .chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
   .chip span{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid var(--control-border);font-size:var(--fs-small);line-height:1.4;
     color:var(--tx2);white-space:nowrap;cursor:pointer}
-  .chip input:hover + span{border-color:var(--control-border-hover);color:var(--tx)}
+  @media (hover:hover){ .chip input:hover + span{border-color:var(--control-border-hover);color:var(--tx)} }
   .chip input:checked + span{border-color:var(--tx);color:var(--action-fg);background:var(--tx)}
   .chip input:focus-visible + span{outline:2px solid var(--tx);outline-offset:2px}
 
@@ -175,14 +175,14 @@
   details.more > summary::-webkit-details-marker{display:none}
   details.more > summary::before{content:"+";display:inline-block;width:1.2em;margin-inline-end:-12px;color:var(--tx3);font-family:var(--mono)}
   details.more[open] > summary::before{content:"\2212"}
-  details.more > summary:hover{color:var(--tx)}
+  @media (hover:hover){ details.more > summary:hover{color:var(--tx)} }
   details.more .grp{padding-top:4px}
 
   .whatif{padding:14px var(--pad) 16px;border-top:1px solid var(--line)}
   .whatif h2{font-size:var(--fs-small);font-weight:500;margin:0 0 8px}
   .whatif div{display:flex;flex-wrap:wrap;gap:8px}
   .whatif button{font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:none;border:1px dashed var(--control-border-hover);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-  .whatif button:hover{border-style:solid;border-color:var(--tx)}
+  @media (hover:hover){ .whatif button:hover{border-style:solid;border-color:var(--tx)} }
   .whatif button:disabled{color:var(--tx3);border-color:var(--line2);cursor:default;border-style:dashed}
 
   /* ---------- the five figures ---------- */
@@ -259,7 +259,7 @@
   /* a region bridged with on-site gas says so in its label */
   .rg .gas{margin-inline-start:-1px;padding:0 6px;border-radius:999px;background:var(--bg2);color:var(--tx2);font-family:var(--mono);font-size:var(--fs-micro);line-height:1.5}
   .rg .gas[hidden]{display:none}
-  .rg:hover,.rg.lit{border-color:var(--tx)}
+  @media (hover:hover){ .rg:hover,.rg.lit{border-color:var(--tx)} }
   .rg.lit .yr{color:var(--tx)}
   .map.hov .rg:not(.lit){opacity:.55}
   .rg.hit{animation:tflash .8s ease-out}
@@ -298,7 +298,7 @@
   .seg{display:inline-flex;border:1px solid var(--control-border);border-radius:999px;overflow:hidden}
   .seg button{font:inherit;font-size:var(--fs-small);line-height:1.4;padding:5px 12px;background:none;border:0;color:var(--tx2);cursor:pointer;white-space:nowrap}
   .seg button + button{border-inline-start:1px solid var(--control-border)}
-  .seg button:hover{color:var(--tx)}
+  @media (hover:hover){ .seg button:hover{color:var(--tx)} }
   .seg button[aria-pressed="true"]{background:var(--tx);color:var(--action-fg)}
   .seg button:focus-visible{outline-offset:-2px}
   table.pl{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
@@ -314,7 +314,7 @@
   .pl .nm{display:block;color:var(--tx);font-size:var(--fs-ui)}
   .pl .nm::after{content:"+";font-family:var(--mono);color:var(--tx3);margin-inline-start:.5em}
   .pl .exp[aria-expanded="true"] .nm::after{content:"\2212"}
-  .pl .exp:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .pl .exp:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .pl .ar{display:block;font-size:var(--fs-caption);color:var(--tx3);margin-top:1px}
   .pl .win{font-size:var(--fs-ui);font-weight:500;white-space:nowrap}
   .pl .vd{display:flex;align-items:center;gap:6px;font-size:var(--fs-caption);color:var(--tx2);margin-top:2px;white-space:nowrap}
@@ -337,7 +337,7 @@
   /* the step to Rack Budget: what fits on this grid's power, priced at its rate */
   .qd .size{margin:12px 0 0;font-size:var(--fs-small)}
   .qd .size a,.pl .use{color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  .qd .size a:hover,.pl .use:hover{text-decoration-color:currentColor}
+  @media (hover:hover){ .qd .size a:hover,.pl .use:hover{text-decoration-color:currentColor} }
   .pl .use{display:block;width:max-content;margin-top:5px;font-size:var(--fs-caption)}
   .qd .note + .note{color:var(--tx3);margin-top:6px}
 
@@ -372,7 +372,7 @@
   .tabs.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
   [dir="rtl"] .tabs.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
   .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:inherit;font-size:var(--fs-ui);color:var(--tx2);cursor:pointer;white-space:nowrap}
-  .tabs button:hover{color:var(--tx)}
+  @media (hover:hover){ .tabs button:hover{color:var(--tx)} }
   .tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--tx)}
   .tabs button:focus-visible{outline-offset:-2px}
   [role=tabpanel]:focus-visible{outline-offset:8px}
@@ -466,8 +466,8 @@
   /* the contact row is a button that opens the form, dressed as the rows around it */
   .so-rows button{width:100%;margin:0;background:none;border:0;border-top:1px solid var(--line);font:inherit;text-align:start;cursor:pointer}
   .so-open .glyph{color:var(--grn)}
-  .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-  .so-rows :is(a,button):hover .so-end{color:var(--tx)}
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-end{color:var(--tx)} }
   footer{padding:0 0 56px;font-size:var(--fs-small);color:var(--tx3)}
   footer .wrap{row-gap:14px}
   footer .wrap::before{content:"";grid-column:1 / -1;border-top:1px solid var(--line);margin-bottom:22px}
@@ -483,7 +483,7 @@
     footer .fine:first-of-type{grid-row:auto}
   }
   footer a{color:var(--tx2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  footer a:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ footer a:hover{color:var(--tx);text-decoration-color:currentColor} }
 
   .mini{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;
     padding:12px 16px;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
