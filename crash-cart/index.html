@@ -179,11 +179,11 @@
   .scale{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--tx3);margin-top:1px;font-variant-numeric:tabular-nums}
 
   details.more{border-top:1px solid var(--line)}
-  details.more > summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding:11px var(--pad);font-size:var(--fs-small);font-weight:500;color:var(--tx2)}
-  details.more > summary .sv{margin-inline-start:auto;font-size:var(--fs-caption);font-weight:400;color:var(--tx3);white-space:nowrap}
-  details.more[open] > summary .sv{visibility:hidden}
+  details.more > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;cursor:pointer;list-style:none;padding:11px var(--pad);font-size:var(--fs-small);font-weight:500;color:var(--tx2)}
+  details.more > summary .sv{margin-inline-start:auto;font-size:var(--fs-caption);font-weight:400;color:var(--tx3);text-align:end}
+  details.more[open] > summary .sv{visibility:hidden;max-width:0;overflow:hidden;white-space:nowrap}
   details.more > summary::-webkit-details-marker{display:none}
-  details.more > summary::before{content:"+";display:inline-block;width:1.2em;margin-inline-end:-12px;color:var(--tx3);font-family:var(--mono)}
+  details.more > summary::before{content:"+";display:inline-block;width:1.2em;margin-inline-end:-8px;color:var(--tx3);font-family:var(--mono)}
   details.more[open] > summary::before{content:"\2212"}
   @media (hover:hover){ details.more > summary:hover{color:var(--tx)} }
   details.more .grp{border-top:0;padding-top:4px}
@@ -261,7 +261,7 @@
   .tip .row{display:flex;justify-content:space-between;gap:16px;margin-top:3px}
   .tip .row span:last-child{color:var(--tx);font-variant-numeric:tabular-nums}
 
-  .player{grid-column:1 / -1;display:flex;align-items:center;gap:10px 16px;padding:10px var(--pad);border-top:1px solid var(--line)}
+  .player{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px var(--pad);border-top:1px solid var(--line)}
   .player .btn{padding:7px 14px 7px 12px;min-width:92px;justify-content:center}
   /* play and pause both live in the button and cross-fade, so the swap reads as one control changing state */
   .pi{display:inline-grid;flex:none;width:14px;height:14px}
@@ -274,9 +274,8 @@
   .player > *{flex:none}
   .player input[type=range]{flex:1 1 0;width:auto;min-width:100px}
   .player output{font-size:var(--fs-small);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:8.5em}
-  .player .st{font-size:var(--fs-caption);color:var(--tx3);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:14em;text-align:end}
+  .player .st{flex:0 1 auto;font-size:var(--fs-caption);color:var(--tx3);font-variant-numeric:tabular-nums;min-width:min(14em,100%);text-align:end}
   @container (max-width:640px){
-    .player{flex-wrap:wrap}
     .player input[type=range]{flex-basis:100%}
     .player .st{text-align:start;min-width:0}
   }
