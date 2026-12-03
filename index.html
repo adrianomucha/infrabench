@@ -90,9 +90,9 @@
   .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 18px;border-radius:999px;
     background:var(--bg2);color:var(--tx);font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
   .pill{text-box:trim-both cap alphabetic}
-  .pill:hover{background:#E4E4E2}
+  @media (hover:hover){ .pill:hover{background:#E4E4E2} }
   .pill.solid{background:var(--action-bg);color:var(--action-fg)}
-  .pill.solid:hover{background:var(--action-bg-hover)}
+  @media (hover:hover){ .pill.solid:hover{background:var(--action-bg-hover)} }
 
   /* ---------- header ---------- */
   .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:84px}
@@ -101,7 +101,7 @@
   .brand .glyph{width:20px;height:20px}
   .top nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
   .top nav a:not(.pill){font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-decoration:none;padding:10px 0}
-  .top nav a:not(.pill):hover{color:var(--tx)}
+  @media (hover:hover){ .top nav a:not(.pill):hover{color:var(--tx)} }
   .top .pill{min-height:34px;padding:0 16px}
   @media(max-width:640px){.top{min-height:72px}.top nav{column-gap:20px}}
   /* below 400 px the wordmark and three links no longer fit on one line; the glyph is the
@@ -129,14 +129,14 @@
   .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:24px}
   .more{white-space:nowrap;font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx);text-decoration:underline;
     text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  .more:hover{text-decoration-color:currentColor}
+  @media (hover:hover){ .more:hover{text-decoration-color:currentColor} }
   .hall{position:relative;margin:0}
   .hall canvas{display:block;height:auto;aspect-ratio:308.5 / 188.7;
     width:min(54vw,780px,max(440px,calc((100vh - 480px) * 1.635)))}
   /* play and pause, in the empty corner the hall's diamond leaves */
   .pp{position:absolute;inset-inline-end:0;bottom:8px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:999px;
     background:var(--bg2);color:var(--tx2);cursor:pointer}
-  .pp:hover{color:var(--tx);background:#E4E4E2}
+  @media (hover:hover){ .pp:hover{color:var(--tx);background:#E4E4E2} }
   .pp[hidden]{display:none}
   .pp svg{width:10px;height:10px;display:block}
   .pp .i-play,.pp.is-paused .i-pause{display:none}
@@ -204,7 +204,7 @@
   .go::after{content:"";position:absolute;inset:0}
   .go:focus-visible{outline:none}
   .go:focus-visible::after{outline:2px solid var(--tx);outline-offset:8px;border-radius:8px}
-  .tool:hover .go{background:var(--action-bg);color:var(--action-fg)}
+  @media (hover:hover){ .tool:hover .go{background:var(--action-bg);color:var(--action-fg)} }
 
   /* the worked example: inputs, a rule, then what comes out. The answer is the ink. */
   .ex{grid-area:ex;align-self:start;margin:0;background:var(--bg2);border-radius:14px;padding:22px 26px 20px;container-type:inline-size}
@@ -230,8 +230,8 @@
     html{scroll-behavior:smooth}
     .pill,.pp{transition:background-color .18s ease,color .18s ease}
     .go .arr{display:inline-block;transition:transform .18s ease}
-    .tool:hover .go .arr{transform:translateX(3px)}
-    [dir="rtl"] .tool:hover .go .arr{transform:translateX(-3px) scaleX(-1)}
+    @media (hover:hover){ .tool:hover .go .arr{transform:translateX(3px)} }
+    @media (hover:hover){ [dir="rtl"] .tool:hover .go .arr{transform:translateX(-3px) scaleX(-1)} }
   }
 
   /* Mirrored, an arrow that means "onward" points the other way. Neither the glyph nor a
@@ -259,8 +259,8 @@
   .so-rows button{width:100%;margin:0;background:none;border:0;border-top:1px solid var(--line);font:inherit;text-align:start;cursor:pointer}
   /* availability is a status, so its glyph is the one green thing outside the hall */
   .so-open .glyph{color:var(--grn)}
-  .so-rows :is(a,button):hover .so-end{color:var(--tx)}
-  .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-end{color:var(--tx)} }
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   footer{padding:0 0 64px;font-size:var(--fs-small);font-weight:500;letter-spacing:-.01em;color:var(--tx2)}
   footer p{margin:0;text-wrap:pretty}
   footer .fine{max-width:32em}
@@ -274,7 +274,7 @@
   }
   footer a{color:var(--tx);white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;
     text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  footer a:hover{text-decoration-color:currentColor}
+  @media (hover:hover){ footer a:hover{text-decoration-color:currentColor} }
 
   /* the contact form brings its own layout and takes this page's tokens; these round it to match */
   dialog.cf{border:0;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18)}
