@@ -94,7 +94,7 @@
   .crumb .here{font-size:var(--fs-ui);color:var(--tx2);white-space:nowrap}
   .top nav{display:flex;gap:28px}
   .top nav a{font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-decoration:none;padding:12px 0;white-space:nowrap}
-  .top nav a:hover{color:var(--tx)}
+  @media (hover:hover){ .top nav a:hover{color:var(--tx)} }
   @media(max-width:680px){.top nav{display:none}}
 
   /* ---------- title bar ---------- */
@@ -107,10 +107,11 @@
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--action-bg);color:var(--action-fg);
     font:inherit;font-size:var(--fs-small);font-weight:500;line-height:1.3;text-decoration:none;border:1px solid var(--action-bg);cursor:pointer;white-space:nowrap}
-  .btn:hover{background:var(--action-bg-hover);border-color:var(--action-bg-hover)}
+  @media (hover:hover){ .btn:hover{background:var(--action-bg-hover);border-color:var(--action-bg-hover)} }
   .btn.ghost{background:none;color:var(--tx);border-color:var(--control-border)}
-  .btn.ghost:hover{border-color:var(--control-border-hover)}
-  .btn svg{width:14px;height:14px;flex:none}
+  @media (hover:hover){ .btn.ghost:hover{border-color:var(--control-border-hover)} }
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn,.whatif button,.chip input{-webkit-tap-highlight-color:transparent}
 
   /* ---------- the console ---------- */
   .pn{background:var(--bg2);border-radius:16px;min-width:0}
@@ -122,7 +123,7 @@
      panels, so a short list never stretches the rows above it. */
   .dash{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
     grid-template-areas:"rail kpi" "rail viz" "rail list" "rail .";gap:var(--gap);padding-bottom:88px}
-  .rail{grid-area:rail;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
+  .rail{grid-area:rail;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .rail.more-below{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent)}
   .kpiw{grid-area:kpi;container-type:inline-size;min-width:0}
   .vizw{grid-area:viz;container-type:inline-size;min-width:0}
@@ -146,7 +147,7 @@
   .lg-r output{font-weight:400;color:var(--tx3)}
   .lnk{padding:0;margin:0;background:none;border:0;font:inherit;font-size:var(--fs-caption);font-weight:400;color:var(--tx2);cursor:pointer;
     text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  .lnk:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ .lnk:hover{color:var(--tx);text-decoration-color:currentColor} }
   .hint{font-size:var(--fs-caption);line-height:1.45;color:var(--tx3);margin:8px 0 0;text-wrap:pretty}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -154,7 +155,7 @@
   .chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
   .chip span{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid var(--control-border);font-size:var(--fs-small);line-height:1.4;
     color:var(--tx2);white-space:nowrap;cursor:pointer}
-  .chip input:hover + span{border-color:var(--control-border-hover);color:var(--tx)}
+  @media (hover:hover){ .chip input:hover + span{border-color:var(--control-border-hover);color:var(--tx)} }
   .chip input:checked + span{border-color:var(--tx);color:var(--action-fg);background:var(--tx)}
   .chip input:focus-visible + span{outline:2px solid var(--tx);outline-offset:2px}
 
@@ -178,14 +179,14 @@
   details.more > summary::-webkit-details-marker{display:none}
   details.more > summary::before{content:"+";display:inline-block;width:1.2em;margin-inline-end:-12px;color:var(--tx3);font-family:var(--mono)}
   details.more[open] > summary::before{content:"\2212"}
-  details.more > summary:hover{color:var(--tx)}
+  @media (hover:hover){ details.more > summary:hover{color:var(--tx)} }
   details.more .grp{padding-top:4px}
 
   .whatif{padding:4px var(--pad) 16px}
   /* one compact picker; the ranked table under the replay is the full list */
   .sel{position:relative}
   .sel select{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;padding:8px 34px 8px 12px;padding-inline:12px 34px;font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:var(--bg3);border:1px solid var(--control-border);border-radius:10px;cursor:pointer;text-overflow:ellipsis}
-  .sel select:hover{border-color:var(--control-border-hover)}
+  @media (hover:hover){ .sel select:hover{border-color:var(--control-border-hover)} }
   .sel select:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
   .sel svg{position:absolute;top:50%;inset-inline-end:12px;width:12px;height:12px;margin-top:-6px;color:var(--tx2);pointer-events:none}
   /* a figure you can also type, as in Rack Budget */
@@ -194,14 +195,14 @@
     font:inherit;color:var(--tx);text-align:end;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
   .nin input::-webkit-outer-spin-button,.nin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .nin input::placeholder{color:var(--tx3)}
-  .nin input:hover{border-bottom-style:solid}
+  @media (hover:hover){ .nin input:hover{border-bottom-style:solid} }
   .nin input:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
   .nin span{font-weight:400;color:var(--tx2)}
   .rail .seg{display:flex} .rail .seg button{flex:1 1 0;padding-inline:6px}
   .whatif h3{font-size:var(--fs-small);font-weight:500;margin:0 0 8px}
   .whatif div{display:flex;flex-wrap:wrap;gap:8px}
   .whatif button{font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:none;border:1px dashed var(--control-border-hover);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-  .whatif button:hover{border-style:solid;border-color:var(--tx)}
+  @media (hover:hover){ .whatif button:hover{border-style:solid;border-color:var(--tx)} }
   .whatif button:disabled{color:var(--tx3);border-color:var(--line2);cursor:default;border-style:dashed}
 
   /* ---------- the five figures ---------- */
@@ -237,7 +238,7 @@
 
   /* floating readouts lift with a ring and a shadow rather than a solid border, so they sit
      cleanly over whatever colour is underneath */
-  .tip{position:absolute;z-index:5;pointer-events:none;min-width:210px;max-width:290px;padding:9px 12px;background:var(--bg3);
+  .tip{position:absolute;z-index:5;pointer-events:none;min-width:210px;max-width:290px;padding:8px 11px;border:1px solid transparent;background:var(--bg3);
     font-size:var(--fs-caption);line-height:1.45;color:var(--tx2);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 8px 24px rgba(20,20,19,.12);border-radius:10px}
   .tip b{display:block;color:var(--tx);font-weight:500;font-size:var(--fs-small)}
   .tip .k{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--tx)}
@@ -250,7 +251,7 @@
   .seg{display:inline-flex;border:1px solid var(--control-border);border-radius:999px;overflow:hidden}
   .seg button{font:inherit;font-size:var(--fs-small);line-height:1.4;padding:5px 12px;background:none;border:0;color:var(--tx2);cursor:pointer;white-space:nowrap}
   .seg button + button{border-inline-start:1px solid var(--control-border)}
-  .seg button:hover{color:var(--tx)}
+  @media (hover:hover){ .seg button:hover{color:var(--tx)} }
   .seg button[aria-pressed="true"]{background:var(--tx);color:var(--action-fg)}
   .seg button:focus-visible{outline-offset:-2px}
   table.pl{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
@@ -266,7 +267,7 @@
   .pl .nm{display:block;color:var(--tx);font-size:var(--fs-ui)}
   .pl .nm::after{content:"+";font-family:var(--mono);color:var(--tx3);margin-inline-start:.5em}
   .pl .exp[aria-expanded="true"] .nm::after{content:"\2212"}
-  .pl .exp:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .pl .exp:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .pl .ar{display:block;font-size:var(--fs-caption);color:var(--tx3);margin-top:1px}
   .pl .win{font-size:var(--fs-ui);font-weight:500;white-space:nowrap}
   .pl .vd{display:flex;align-items:center;gap:6px;font-size:var(--fs-caption);color:var(--tx2);margin-top:2px;white-space:nowrap}
@@ -289,7 +290,7 @@
   .tabs.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
   [dir="rtl"] .tabs.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
   .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:inherit;font-size:var(--fs-ui);color:var(--tx2);cursor:pointer;white-space:nowrap}
-  .tabs button:hover{color:var(--tx)}
+  @media (hover:hover){ .tabs button:hover{color:var(--tx)} }
   .tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--tx)}
   .tabs button:focus-visible{outline-offset:-2px}
   [role=tabpanel]:focus-visible{outline-offset:8px}
@@ -383,8 +384,8 @@
   /* the contact row is a button that opens the form, dressed as the rows around it */
   .so-rows button{width:100%;margin:0;background:none;border:0;border-top:1px solid var(--line);font:inherit;text-align:start;cursor:pointer}
   .so-open .glyph{color:var(--grn)}
-  .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-  .so-rows :is(a,button):hover .so-end{color:var(--tx)}
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-end{color:var(--tx)} }
   footer{padding:0 0 56px;font-size:var(--fs-small);color:var(--tx3)}
   footer .wrap{row-gap:14px}
   footer .wrap::before{content:"";grid-column:1 / -1;border-top:1px solid var(--line);margin-bottom:22px}
@@ -400,10 +401,10 @@
     footer .fine:first-of-type{grid-row:auto}
   }
   footer a{color:var(--tx2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  footer a:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ footer a:hover{color:var(--tx);text-decoration-color:currentColor} }
 
   .mini{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;
-    padding:12px 16px;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
+    padding:11px 15px;border:1px solid transparent;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
   .mini b{color:var(--tx);font-weight:500;font-size:var(--fs-ui)}
   .mini.on{display:flex}
   @media(min-width:901px){.mini.on{display:none}}
@@ -483,7 +484,8 @@
   .wm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:8px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.45}
   .wm figcaption b{font-weight:500;color:var(--tx)}
   .side{display:grid;align-content:start;align-items:start;gap:10px;min-width:0}
-  .card{padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--bg3)}
+  .card{--ring:oklch(0 0 0 / 0.06);padding:10px 12px 11px;border:1px solid transparent;border-radius:12px;background:var(--bg3);
+    box-shadow:0 0 0 1px var(--ring),0px 1px 2px -1px oklch(0 0 0 / 0.06),0px 2px 4px 0px oklch(0 0 0 / 0.04)}
   .c-hd{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.4}
   .c-hd span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
   .sp-st{display:flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-ui);line-height:1.3}
@@ -494,14 +496,14 @@
     background:repeating-linear-gradient(135deg,rgba(217,58,43,.14) 0 2px,rgba(217,58,43,.04) 2px 5px)}
   .rt-v{margin:0;font-size:var(--fs-ui);line-height:1.35;color:var(--tx)}
   .rt-v b{font-weight:500}
-  .rt.imp{border-color:rgba(217,58,43,.45);background:rgba(217,58,43,.06)}
+  .rt.imp{--ring:rgba(217,58,43,.45);background:#FBF1EF}
   .rt.imp .rt-v b{color:var(--v-miss)}
-  .rt.mit{border-color:#F0B8B0}
+  .rt.mit{--ring:#F0B8B0}
   .dl{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
   .dl li{padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:var(--fs-caption);line-height:1.5;color:var(--tx2)}
   .dn.imp .dl li{border-color:rgba(217,58,43,.5);color:var(--v-miss);background:rgba(217,58,43,.06)}
   .dn.mit .dl li{border-color:#F0B8B0;color:var(--tx)}
-  @media (prefers-reduced-motion: no-preference){ .dl li,.card{transition:background-color .3s ease-out,border-color .3s ease-out,color .3s ease-out} }
+  @media (prefers-reduced-motion: no-preference){ .dl li{transition:background-color .3s ease-out,border-color .3s ease-out,color .3s ease-out} .card{transition:background-color .3s ease-out,box-shadow .3s ease-out} }
   @container (max-width:720px){
     .scene{grid-template-columns:minmax(0,1fr)}
     .side{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
@@ -533,7 +535,7 @@
   .what p b{color:var(--tx);font-weight:500}
   .what .src{font-size:var(--fs-caption);color:var(--tx3)}
   .what a{color:var(--tx2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  .what a:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ .what a:hover{color:var(--tx);text-decoration-color:currentColor} }
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
   .dot.ok{background:#6FC39C;box-shadow:inset 0 0 0 1px #0E9F5F} .dot.warn{background:var(--v-slip)}
   .dot.clear{background:var(--grn)} .dot.make{background:var(--v-make)} .dot.slip{background:var(--v-slip)} .dot.miss{background:var(--v-miss)}
@@ -545,7 +547,7 @@
   .lr .lt{align-self:start;display:flex;flex-direction:column;padding:0;margin:0;background:none;border:0;font:inherit;text-align:start;color:var(--tx);cursor:pointer}
   .lr .lt b{font-size:var(--fs-ui);font-weight:500}
   .lr .lt small{font-size:var(--fs-caption);color:var(--tx3)}
-  .lr .lt:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .lr .lt:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .lr .said{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;margin:0;font-size:var(--fs-small);color:var(--tx)}
   .lr .said .dot{transform:translateY(-1px)}
   .lr .tru{margin:0;font-size:var(--fs-small);color:var(--tx2);text-wrap:pretty}
@@ -565,7 +567,7 @@
   /* ---------- the ranking ---------- */
   .pl .pick{display:block;padding:0;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
   .pl .pick .nm::after{content:none}
-  .pl .pick:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .pl .pick:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .pl .pick[aria-pressed="true"] .nm{color:var(--tx);font-weight:500}
   .pl tr.cur td{background:#E6E6E3}
   .pl .vt{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--tx2);font-size:var(--fs-caption)}
@@ -594,7 +596,7 @@
   .print-url{display:none}
   svg{direction:ltr}
   .kpis:has(+ .alert:not([hidden])){border-end-start-radius:0;border-end-end-radius:0}
-  dialog.cf{border:0;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18)}
+  dialog.cf{border:1px solid transparent;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18);overscroll-behavior:contain}
   dialog.cf::backdrop{background:rgba(20,20,19,.32)}
   dialog.cf input,dialog.cf textarea{border-radius:10px;background:var(--bg3)}
   dialog.cf .cf-send{border-radius:999px}
@@ -617,7 +619,7 @@
   <symbol id="g-mail" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5.5 8.5 12 13l6.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
   <symbol id="g-out" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 16 16 8M10 8h6v6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
   <symbol id="g-open" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
-  <symbol id="i-link" viewBox="0 0 14 14"><path d="M6 8a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 8 2.5l-.8.8M8 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 6 11.5l.8-.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 14 14"><path d="M6 8a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 8 2.5l-.8.8M8 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 6 11.5l.8-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-play" viewBox="0 0 14 14"><path d="M4 1.8v10.4L13 7z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></symbol>
 </svg>
