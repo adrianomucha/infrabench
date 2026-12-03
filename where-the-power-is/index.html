@@ -90,7 +90,9 @@
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em}
   .brand .glyph{width:20px;height:20px}
   .crumb .sep{color:var(--line2)}
-  .crumb .here{font-size:var(--fs-ui);color:var(--tx2);white-space:nowrap}
+  .brand{flex:none}
+  /* the page name is the h1 just below, so here it may shorten rather than push the page wide */
+  .crumb .here{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-ui);color:var(--tx2);white-space:nowrap}
   .top nav{display:flex;gap:28px}
   .top nav a{font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-decoration:none;padding:12px 0;white-space:nowrap}
   .top nav a:hover{color:var(--tx)}
@@ -167,7 +169,7 @@
   .scale{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--tx3);margin-top:1px}
 
   details.more{border-top:1px solid var(--line)}
-  details.more > summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding:11px var(--pad);font-size:var(--fs-small);font-weight:500;color:var(--tx2)}
+  details.more > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;cursor:pointer;list-style:none;padding:11px var(--pad);font-size:var(--fs-small);font-weight:500;color:var(--tx2)}
   details.more > summary .sv{margin-inline-start:auto;font-size:var(--fs-caption);font-weight:400;color:var(--tx3);white-space:nowrap}
   details.more[open] > summary .sv{visibility:hidden}
   details.more > summary::-webkit-details-marker{display:none}
@@ -365,14 +367,19 @@
   .ref-hd h2{display:flex;align-items:center;gap:12px;padding-bottom:14px}
   .ref-hd h2 .glyph{width:20px;height:20px}
   .tabs{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+  @media(max-width:400px){.tabs{gap:20px}}
+  /* a tab past the edge fades out, so the row reads as one that scrolls */
+  .tabs.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+  [dir="rtl"] .tabs.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
   .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:inherit;font-size:var(--fs-ui);color:var(--tx2);cursor:pointer;white-space:nowrap}
   .tabs button:hover{color:var(--tx)}
   .tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--tx)}
   .tabs button:focus-visible{outline-offset:-2px}
   [role=tabpanel]:focus-visible{outline-offset:8px}
   .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--col-gap);row-gap:48px}
-  @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.lead{max-width:none}}
+  @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
   .lead{margin:0 0 28px;font-size:var(--fs-lead);line-height:1.5;color:var(--tx2);max-width:calc((100% - var(--col-gap)) * 5 / 11);text-wrap:pretty}
+  @media(max-width:900px){.lead{max-width:none}}  /* after .lead, so it wins */
   .lead span{color:var(--tx)}
   .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden}
   @media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
@@ -410,6 +417,7 @@
 
   .tscroll{overflow-x:auto}
   .tscroll.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+  [dir="rtl"] .tscroll.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent)}
   table.ref-t{width:100%;border-collapse:collapse;font-size:var(--fs-small);min-width:860px}
   .ref-t th{font-weight:400;color:var(--tx3);text-align:start;padding:8px 16px 10px 0;border-bottom:1px solid var(--line2);font-size:var(--fs-caption)}
   .ref-t td,.ref-t tbody th{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:start;font-weight:400;color:var(--tx2)}
@@ -562,6 +570,19 @@
 <section class="wrap dash" id="console" aria-label="Where the power is">
   <p class="sr-only" id="srStatus" role="status"></p>
 
+  <!-- the five figures -->
+  <div class="kpiw" id="answer">
+    <dl class="kpis pn" id="kpis">
+      <div class="kpi main" id="k0"><dt>Start the conversation in</dt><dd class="v"><b id="kv0"></b></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
+      <div class="kpi count" id="k1"><dt id="kt1"></dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd>
+        <dd class="s"><span class="vbar" id="vbar" aria-hidden="true"></span><span id="ks1"></span></dd></div>
+      <div class="kpi size" id="k2"><dt>Your size adds</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd><dd class="s" id="ks2"></dd></div>
+      <div class="kpi" id="k3"><dt>Cleanest that makes it</dt><dd class="v"><b id="kv3"></b><small id="ku3"></small></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
+      <div class="kpi" id="k4"><dt>Cheapest that makes it</dt><dd class="v"><b id="kv4"></b><small id="ku4"></small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
+    </dl>
+    <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
+  </div>
+
   <!-- inputs -->
   <div class="rail pn" role="group" aria-label="Your ask">
     <div class="grp">
@@ -610,19 +631,6 @@
         <button type="button" data-try="reset">Start over</button>
       </div>
     </div>
-  </div>
-
-  <!-- the five figures -->
-  <div class="kpiw" id="answer">
-    <dl class="kpis pn" id="kpis">
-      <div class="kpi main" id="k0"><dt>Start the conversation in</dt><dd class="v"><b id="kv0"></b></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
-      <div class="kpi count" id="k1"><dt id="kt1"></dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd>
-        <dd class="s"><span class="vbar" id="vbar" aria-hidden="true"></span><span id="ks1"></span></dd></div>
-      <div class="kpi size" id="k2"><dt>Your size adds</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd><dd class="s" id="ks2"></dd></div>
-      <div class="kpi" id="k3"><dt>Cleanest that makes it</dt><dd class="v"><b id="kv3"></b><small id="ku3"></small></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
-      <div class="kpi" id="k4"><dt>Cheapest that makes it</dt><dd class="v"><b id="kv4"></b><small id="ku4"></small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
-    </dl>
-    <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
   </div>
 
   <!-- the map and the timeline -->
@@ -1657,6 +1665,7 @@
     render(false);
     cue(document.querySelector(".rail"), "more-below", true);
     cue(document.querySelector(".tscroll"), "more-end", false);
+    cue(document.querySelector(".tabs"), "more-end", false);
     document.querySelector("details.more").addEventListener("toggle", recue);
 
     var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ tl.g = null; render(false); recue(); }, 120); });

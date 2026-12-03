@@ -368,8 +368,9 @@
   .tabs button:focus-visible{outline-offset:-2px}
   [role=tabpanel]:focus-visible{outline-offset:8px}
   .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--col-gap);row-gap:48px}
-  @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.lead{max-width:none}}
+  @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
   .lead{margin:0 0 28px;font-size:var(--fs-lead);line-height:1.5;color:var(--tx2);max-width:calc((100% - var(--col-gap)) * 5 / 11);text-wrap:pretty}
+  @media(max-width:900px){.lead{max-width:none}}  /* after .lead, so it wins */
   .lead span{color:var(--tx)}
   .steps{margin:0;padding:0;list-style:none;counter-reset:s}
   .steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);padding:0 0 22px}
