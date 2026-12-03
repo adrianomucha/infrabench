@@ -94,7 +94,7 @@
   .crumb .here{font-size:var(--fs-ui);color:var(--tx2);white-space:nowrap}
   .top nav{display:flex;gap:28px}
   .top nav a{font-size:var(--fs-ui);font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-decoration:none;padding:12px 0;white-space:nowrap}
-  .top nav a:hover{color:var(--tx)}
+  @media (hover:hover){ .top nav a:hover{color:var(--tx)} }
   @media(max-width:680px){.top nav{display:none}}
 
   /* ---------- title bar ---------- */
@@ -107,10 +107,11 @@
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--action-bg);color:var(--action-fg);
     font:inherit;font-size:var(--fs-small);font-weight:500;line-height:1.3;text-decoration:none;border:1px solid var(--action-bg);cursor:pointer;white-space:nowrap}
-  .btn:hover{background:var(--action-bg-hover);border-color:var(--action-bg-hover)}
+  @media (hover:hover){ .btn:hover{background:var(--action-bg-hover);border-color:var(--action-bg-hover)} }
   .btn.ghost{background:none;color:var(--tx);border-color:var(--control-border)}
-  .btn.ghost:hover{border-color:var(--control-border-hover)}
-  .btn svg{width:14px;height:14px;flex:none}
+  @media (hover:hover){ .btn.ghost:hover{border-color:var(--control-border-hover)} }
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn,.whatif button,.chip input{-webkit-tap-highlight-color:transparent}
 
   /* ---------- the console ---------- */
   .pn{background:var(--bg2);border-radius:16px;min-width:0}
@@ -122,7 +123,7 @@
      panels, so a short list never stretches the rows above it. */
   .dash{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
     grid-template-areas:"rail kpi" "rail viz" "rail list" "rail .";gap:var(--gap);padding-bottom:88px}
-  .rail{grid-area:rail;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
+  .rail{grid-area:rail;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .rail.more-below{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent)}
   .kpiw{grid-area:kpi;container-type:inline-size;min-width:0}
   .vizw{grid-area:viz;container-type:inline-size;min-width:0}
@@ -146,7 +147,7 @@
   .lg-r output{font-weight:400;color:var(--tx3)}
   .lnk{padding:0;margin:0;background:none;border:0;font:inherit;font-size:var(--fs-caption);font-weight:400;color:var(--tx2);cursor:pointer;
     text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  .lnk:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ .lnk:hover{color:var(--tx);text-decoration-color:currentColor} }
   .hint{font-size:var(--fs-caption);line-height:1.45;color:var(--tx3);margin:8px 0 0;text-wrap:pretty}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -154,7 +155,7 @@
   .chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
   .chip span{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid var(--control-border);font-size:var(--fs-small);line-height:1.4;
     color:var(--tx2);white-space:nowrap;cursor:pointer}
-  .chip input:hover + span{border-color:var(--control-border-hover);color:var(--tx)}
+  @media (hover:hover){ .chip input:hover + span{border-color:var(--control-border-hover);color:var(--tx)} }
   .chip input:checked + span{border-color:var(--tx);color:var(--action-fg);background:var(--tx)}
   .chip input:focus-visible + span{outline:2px solid var(--tx);outline-offset:2px}
 
@@ -178,28 +179,34 @@
   details.more > summary::-webkit-details-marker{display:none}
   details.more > summary::before{content:"+";display:inline-block;width:1.2em;margin-inline-end:-12px;color:var(--tx3);font-family:var(--mono)}
   details.more[open] > summary::before{content:"\2212"}
-  details.more > summary:hover{color:var(--tx)}
+  @media (hover:hover){ details.more > summary:hover{color:var(--tx)} }
   details.more .grp{padding-top:4px}
 
-  .whatif{padding:14px var(--pad) 16px;border-top:1px solid var(--line)}
+  .whatif{padding:4px var(--pad) 16px}
+  /* one compact picker; the ranked table under the replay is the full list */
+  .sel{position:relative}
+  .sel select{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;padding:8px 34px 8px 12px;padding-inline:12px 34px;font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:var(--bg3);border:1px solid var(--control-border);border-radius:10px;cursor:pointer;text-overflow:ellipsis}
+  @media (hover:hover){ .sel select:hover{border-color:var(--control-border-hover)} }
+  .sel select:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+  .sel svg{position:absolute;top:50%;inset-inline-end:12px;width:12px;height:12px;margin-top:-6px;color:var(--tx2);pointer-events:none}
   /* a figure you can also type, as in Rack Budget */
   .nin{display:inline-flex;align-items:baseline;gap:4px;font-size:var(--fs-small);font-weight:500;color:var(--tx);white-space:nowrap}
   .nin input{width:9.5ch;padding:0 0 1px;margin:0;background:none;border:0;border-bottom:1px dashed var(--control-border-hover);border-radius:0;
     font:inherit;color:var(--tx);text-align:end;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
   .nin input::-webkit-outer-spin-button,.nin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .nin input::placeholder{color:var(--tx3)}
-  .nin input:hover{border-bottom-style:solid}
+  @media (hover:hover){ .nin input:hover{border-bottom-style:solid} }
   .nin input:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
   .nin span{font-weight:400;color:var(--tx2)}
   .rail .seg{display:flex} .rail .seg button{flex:1 1 0;padding-inline:6px}
-  .whatif h2{font-size:var(--fs-small);font-weight:500;margin:0 0 8px}
+  .whatif h3{font-size:var(--fs-small);font-weight:500;margin:0 0 8px}
   .whatif div{display:flex;flex-wrap:wrap;gap:8px}
   .whatif button{font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:none;border:1px dashed var(--control-border-hover);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-  .whatif button:hover{border-style:solid;border-color:var(--tx)}
+  @media (hover:hover){ .whatif button:hover{border-style:solid;border-color:var(--tx)} }
   .whatif button:disabled{color:var(--tx3);border-color:var(--line2);cursor:default;border-style:dashed}
 
   /* ---------- the five figures ---------- */
-  .kpis{overflow:hidden;display:grid;grid-template-columns:1.4fr 1.1fr 1fr 1fr 1fr;gap:1px;margin:0;background:var(--line)}
+  .kpis{overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;margin:0;background:var(--line)}
   /* each tile spans four rows of the strip, so labels, values, changes and notes line up across it */
   .kpi{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;margin:0;padding:14px var(--pad) 16px;background:var(--bg2);min-width:0}
   .kpi dt{font-size:var(--fs-small);color:var(--tx2);line-height:1.35}
@@ -224,18 +231,14 @@
   .alert{display:flex;align-items:center;gap:10px;margin:0;padding:10px var(--pad);background:var(--bg2);border-top:1px solid var(--line);border-radius:0 0 16px 16px;font-size:var(--fs-small);line-height:1.45;color:var(--tx);text-wrap:pretty}
   .alert .ic{width:10px;height:10px;flex:none}
   .alert.warn .ic{background:var(--v-slip)} .alert.bad .ic{background:var(--v-miss)} .alert.ok .ic{background:var(--grn)}
-  @container (max-width:860px){
-    .kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
-    .kpi{grid-column:span 2} .kpi.main,.kpi.you{grid-column:span 3}
-  }
-  @container (max-width:520px){
+  @container (max-width:560px){
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
     .kpi,.kpi.you{grid-column:span 1} .kpi.main{grid-column:1 / -1}
   }
 
   /* floating readouts lift with a ring and a shadow rather than a solid border, so they sit
      cleanly over whatever colour is underneath */
-  .tip{position:absolute;z-index:5;pointer-events:none;min-width:210px;max-width:290px;padding:9px 12px;background:var(--bg3);
+  .tip{position:absolute;z-index:5;pointer-events:none;min-width:210px;max-width:290px;padding:8px 11px;border:1px solid transparent;background:var(--bg3);
     font-size:var(--fs-caption);line-height:1.45;color:var(--tx2);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 8px 24px rgba(20,20,19,.12);border-radius:10px}
   .tip b{display:block;color:var(--tx);font-weight:500;font-size:var(--fs-small)}
   .tip .k{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--tx)}
@@ -248,7 +251,7 @@
   .seg{display:inline-flex;border:1px solid var(--control-border);border-radius:999px;overflow:hidden}
   .seg button{font:inherit;font-size:var(--fs-small);line-height:1.4;padding:5px 12px;background:none;border:0;color:var(--tx2);cursor:pointer;white-space:nowrap}
   .seg button + button{border-inline-start:1px solid var(--control-border)}
-  .seg button:hover{color:var(--tx)}
+  @media (hover:hover){ .seg button:hover{color:var(--tx)} }
   .seg button[aria-pressed="true"]{background:var(--tx);color:var(--action-fg)}
   .seg button:focus-visible{outline-offset:-2px}
   table.pl{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
@@ -264,7 +267,7 @@
   .pl .nm{display:block;color:var(--tx);font-size:var(--fs-ui)}
   .pl .nm::after{content:"+";font-family:var(--mono);color:var(--tx3);margin-inline-start:.5em}
   .pl .exp[aria-expanded="true"] .nm::after{content:"\2212"}
-  .pl .exp:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .pl .exp:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .pl .ar{display:block;font-size:var(--fs-caption);color:var(--tx3);margin-top:1px}
   .pl .win{font-size:var(--fs-ui);font-weight:500;white-space:nowrap}
   .pl .vd{display:flex;align-items:center;gap:6px;font-size:var(--fs-caption);color:var(--tx2);margin-top:2px;white-space:nowrap}
@@ -287,7 +290,7 @@
   .tabs.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
   [dir="rtl"] .tabs.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
   .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:inherit;font-size:var(--fs-ui);color:var(--tx2);cursor:pointer;white-space:nowrap}
-  .tabs button:hover{color:var(--tx)}
+  @media (hover:hover){ .tabs button:hover{color:var(--tx)} }
   .tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--tx)}
   .tabs button:focus-visible{outline-offset:-2px}
   [role=tabpanel]:focus-visible{outline-offset:8px}
@@ -381,8 +384,8 @@
   /* the contact row is a button that opens the form, dressed as the rows around it */
   .so-rows button{width:100%;margin:0;background:none;border:0;border-top:1px solid var(--line);font:inherit;text-align:start;cursor:pointer}
   .so-open .glyph{color:var(--grn)}
-  .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-  .so-rows :is(a,button):hover .so-end{color:var(--tx)}
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
+  @media (hover:hover){ .so-rows :is(a,button):hover .so-end{color:var(--tx)} }
   footer{padding:0 0 56px;font-size:var(--fs-small);color:var(--tx3)}
   footer .wrap{row-gap:14px}
   footer .wrap::before{content:"";grid-column:1 / -1;border-top:1px solid var(--line);margin-bottom:22px}
@@ -398,10 +401,10 @@
     footer .fine:first-of-type{grid-row:auto}
   }
   footer a{color:var(--tx2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  footer a:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ footer a:hover{color:var(--tx);text-decoration-color:currentColor} }
 
   .mini{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;
-    padding:12px 16px;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
+    padding:11px 15px;border:1px solid transparent;background:var(--bg3);box-shadow:0 0 0 1px rgba(20,20,19,.08),0 10px 30px rgba(20,20,19,.14);border-radius:14px;font-size:var(--fs-small);color:var(--tx2)}
   .mini b{color:var(--tx);font-weight:500;font-size:var(--fs-ui)}
   .mini.on{display:flex}
   @media(min-width:901px){.mini.on{display:none}}
@@ -419,12 +422,11 @@
     .btn:active:not(:disabled),.whatif button:active:not(:disabled),.chip input:active + span{scale:.96}
   }
   /* ---------- Outage replay's own parts ---------- */
-  /* the console grid carries two more panels: the takeaway sits under the figures, and the
-     log between the replay and the ranking */
-  .dash{grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"rail kpi" "rail rule" "rail viz" "rail log" "rail list" "rail ."}
+  /* the console reads top to bottom: the answer, the replay, its evidence, what to do, every incident */
+  .dash{grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"rail kpi" "rail viz" "rail log" "rail rule" "rail list" "rail ."}
   .logw{grid-area:log;min-width:0;container:log / inline-size}
   .rulew{grid-area:rule;min-width:0;container:rule / inline-size}
-  @media(max-width:900px){ .dash{grid-template-rows:none;grid-template-areas:"kpi" "rail" "rule" "viz" "log" "list"} }
+  @media(max-width:900px){ .dash{grid-template-rows:none;grid-template-areas:"kpi" "rail" "viz" "log" "rule" "list"} }
 
   /* ---------- what to do about it ---------- */
   .rulew .pn-hd{align-items:center;padding:12px var(--pad)}
@@ -439,28 +441,11 @@
   .rules p{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--tx2);text-wrap:pretty}
   .rules p b{color:var(--tx);font-weight:500}
   @container rule (max-width:760px){ .rules{grid-template-columns:minmax(0,1fr)} }
+  .rules .slo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+  .rules .slo .seg{display:flex;width:100%;max-width:22em}
+  .rules .slo .seg button{flex:1 1 0;padding-inline:4px}
 
-  /* the incidents, as radio rows that show their gap. The list scrolls inside the rail, so
-     the controls under it stay in reach however many incidents there are; the padding
-     and the negative margin leave room for a row's focus ring. */
-  .incs{display:grid;gap:5px;max-height:338px;overflow-y:auto;scrollbar-width:thin;padding:3px;margin:-3px}
-  .incs.more-below{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
-  .inc{position:relative;display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:center;
-    padding:6px 10px 8px;border:1px solid var(--control-border);border-radius:10px;font-size:var(--fs-ui);cursor:pointer}
-  .inc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-  .inc .nm{grid-column:1 / 3;font-size:var(--fs-small);color:var(--tx);line-height:1.35}
-  .inc .dt{grid-column:1;font-size:var(--fs-caption);color:var(--tx3);line-height:1.35;white-space:nowrap}
-  .inc .g{grid-column:3;font-size:var(--fs-small);font-weight:500;color:var(--tx2);white-space:nowrap}
-  .inc .gb{position:relative;grid-column:2 / 4;height:3px;background:var(--line2)}
-  .inc .gb i{display:block;height:100%;background:var(--tx3)}
-  .inc.on .gb i{background:var(--tx)}
-  /* your threshold, on the same scale as the dark window: a gap that passes the tick is one you beat */
   .th{position:absolute;top:-3px;bottom:-3px;width:2px;margin-inline-start:-1px;background:var(--tx);box-shadow:0 0 0 1px var(--bg2)}
-  .pl td.dark.sorted .bar i{background:var(--tx3)}
-  .inc:hover{border-color:var(--control-border-hover)}
-  .inc.on{border-color:var(--tx);background:var(--bg3)}
-  .inc:has(input:focus-visible){outline:2px solid var(--tx);outline-offset:2px}
-  @media (prefers-reduced-motion: no-preference){ .inc{transition:scale .15s ease-out} .inc:active{scale:.96} }
 
   /* ---------- the replay ---------- */
   .viz-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding:14px var(--pad) 4px}
@@ -472,7 +457,58 @@
   .sw.imp{background:var(--v-miss)} .sw.mit{background:#F6CFC9} .sw.ok{background:#6FC39C} .sw.warn{background:var(--v-slip)}
   .sw.clear{background:var(--grn)} .sw.dark{background:repeating-linear-gradient(135deg,rgba(217,58,43,.6) 0 2px,rgba(217,58,43,.12) 2px 5px)}
   .sw.you{width:0;height:12px;border-inline-start:1.5px dashed var(--tx)}
-  .tlbox{position:relative;padding:4px var(--pad) 6px}
+  .tlbox{position:relative;padding:4px var(--pad) 6px;border-top:1px solid var(--line)}
+
+  /* ---------- the scene: where it hit, what the page said, what was true ---------- */
+  .scene{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--pad);padding:10px var(--pad) 16px}
+  .wm{margin:0;min-width:0}
+  .wm-box{position:relative}
+  #wmap{display:block;width:100%;height:auto;overflow:visible}
+  #wmap .land{fill:none;stroke:var(--line2);stroke-width:.5;stroke-linecap:round}
+  #wmap .hit circle{fill:var(--v-miss)}
+  #wmap .hit{opacity:0}
+  #wmap.st-imp .hit{opacity:1}
+  #wmap.st-mit .hit{opacity:.55}
+  #wmap.st-done .hit{opacity:.16}
+  #wmap.st-mit .hit circle{fill:#E9897E}
+  #wmap .o{fill:var(--v-miss);stroke:var(--bg2);stroke-width:.35}
+  #wmap .ring{fill:none;stroke:var(--v-miss);stroke-width:.3;opacity:0;transform-box:fill-box;transform-origin:center}
+  #wmap.st-done .o,#wmap.st-fine .o{fill:var(--tx3)}
+  @media (prefers-reduced-motion: no-preference){
+    #wmap .hit{transition:opacity .35s ease-out}
+    #wmap.st-imp .ring{animation:ring 2s cubic-bezier(.2,0,0,1) infinite}
+  }
+  @keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(5)}}
+  .wm-pin{position:absolute;translate:-50% calc(-100% - 9px);padding:2px 8px;border-radius:999px;background:var(--tx);color:var(--action-fg);
+    font-size:var(--fs-micro);line-height:1.5;white-space:nowrap;pointer-events:none}
+  .wm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:8px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.45}
+  .wm figcaption b{font-weight:500;color:var(--tx)}
+  .side{display:grid;align-content:start;align-items:start;gap:10px;min-width:0}
+  .card{--ring:oklch(0 0 0 / 0.06);padding:10px 12px 11px;border:1px solid transparent;border-radius:12px;background:var(--bg3);
+    box-shadow:0 0 0 1px var(--ring),0px 1px 2px -1px oklch(0 0 0 / 0.06),0px 2px 4px 0px oklch(0 0 0 / 0.04)}
+  .c-hd{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:var(--fs-caption);color:var(--tx3);line-height:1.4}
+  .c-hd span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sp-st{display:flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-ui);line-height:1.3}
+  .sp-st b{font-weight:500}
+  .sp-st .dot{width:10px;height:10px}
+  .sp-q{margin:4px 0 0;font-size:var(--fs-caption);color:var(--tx2);line-height:1.45;text-wrap:pretty}
+  .sp-dark{margin:8px 0 0;padding:3px 9px;display:inline-block;border-radius:999px;font-size:var(--fs-caption);font-weight:500;color:var(--v-miss);
+    background:repeating-linear-gradient(135deg,rgba(217,58,43,.14) 0 2px,rgba(217,58,43,.04) 2px 5px)}
+  .rt-v{margin:0;font-size:var(--fs-ui);line-height:1.35;color:var(--tx)}
+  .rt-v b{font-weight:500}
+  .rt.imp{--ring:rgba(217,58,43,.45);background:#FBF1EF}
+  .rt.imp .rt-v b{color:var(--v-miss)}
+  .rt.mit{--ring:#F0B8B0}
+  .dl{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
+  .dl li{padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:var(--fs-caption);line-height:1.5;color:var(--tx2)}
+  .dn.imp .dl li{border-color:rgba(217,58,43,.5);color:var(--v-miss);background:rgba(217,58,43,.06)}
+  .dn.mit .dl li{border-color:#F0B8B0;color:var(--tx)}
+  @media (prefers-reduced-motion: no-preference){ .dl li{transition:background-color .3s ease-out,border-color .3s ease-out,color .3s ease-out} .card{transition:background-color .3s ease-out,box-shadow .3s ease-out} }
+  @container (max-width:720px){
+    .scene{grid-template-columns:minmax(0,1fr)}
+    .side{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+    .side .dn{grid-column:1 / -1}
+  }
   #tl{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:ew-resize}
   #tl text{font-size:var(--fs-micro);font-variant-numeric:tabular-nums}
 
@@ -499,7 +535,7 @@
   .what p b{color:var(--tx);font-weight:500}
   .what .src{font-size:var(--fs-caption);color:var(--tx3)}
   .what a{color:var(--tx2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
-  .what a:hover{color:var(--tx);text-decoration-color:currentColor}
+  @media (hover:hover){ .what a:hover{color:var(--tx);text-decoration-color:currentColor} }
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
   .dot.ok{background:#6FC39C;box-shadow:inset 0 0 0 1px #0E9F5F} .dot.warn{background:var(--v-slip)}
   .dot.clear{background:var(--grn)} .dot.make{background:var(--v-make)} .dot.slip{background:var(--v-slip)} .dot.miss{background:var(--v-miss)}
@@ -511,7 +547,7 @@
   .lr .lt{align-self:start;display:flex;flex-direction:column;padding:0;margin:0;background:none;border:0;font:inherit;text-align:start;color:var(--tx);cursor:pointer}
   .lr .lt b{font-size:var(--fs-ui);font-weight:500}
   .lr .lt small{font-size:var(--fs-caption);color:var(--tx3)}
-  .lr .lt:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .lr .lt:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .lr .said{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;margin:0;font-size:var(--fs-small);color:var(--tx)}
   .lr .said .dot{transform:translateY(-1px)}
   .lr .tru{margin:0;font-size:var(--fs-small);color:var(--tx2);text-wrap:pretty}
@@ -531,7 +567,7 @@
   /* ---------- the ranking ---------- */
   .pl .pick{display:block;padding:0;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
   .pl .pick .nm::after{content:none}
-  .pl .pick:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  @media (hover:hover){ .pl .pick:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
   .pl .pick[aria-pressed="true"] .nm{color:var(--tx);font-weight:500}
   .pl tr.cur td{background:#E6E6E3}
   .pl .vt{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--tx2);font-size:var(--fs-caption)}
@@ -552,7 +588,7 @@
 
   @media print{
     :root{--bg:#fff;--bg2:#fff;--bg3:#fff;--line:#c7cdd5;--line2:#a8b1bc;--tx:#12161b;--tx2:#39424d;--tx3:#5b6470}
-    .top nav,.tbar .acts,.rail,.mini,.toast,.skip,.ref,.sec,.listw .pn-hd .r,.rulew .pn-hd .r,.player{display:none}
+    .top nav,.tbar .acts,.rail,.mini,.toast,.skip,.ref,.sec,.listw .pn-hd .r,.rulew .pn-hd .r,.rules .slo,.player{display:none}
     .dash{display:block;padding:0} .kpiw,.rulew,.vizw,.logw{margin-bottom:16px}
     .lr.future .said,.lr.future .tru,.lr.future .lt b{opacity:1}
     .print-url{display:block;margin-top:14px;font-family:var(--mono);font-size:11px;word-break:break-all}
@@ -560,7 +596,7 @@
   .print-url{display:none}
   svg{direction:ltr}
   .kpis:has(+ .alert:not([hidden])){border-end-start-radius:0;border-end-end-radius:0}
-  dialog.cf{border:0;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18)}
+  dialog.cf{border:1px solid transparent;border-radius:18px;box-shadow:0 24px 64px rgba(20,20,19,.18);overscroll-behavior:contain}
   dialog.cf::backdrop{background:rgba(20,20,19,.32)}
   dialog.cf input,dialog.cf textarea{border-radius:10px;background:var(--bg3)}
   dialog.cf .cf-send{border-radius:999px}
@@ -583,7 +619,7 @@
   <symbol id="g-mail" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5.5 8.5 12 13l6.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
   <symbol id="g-out" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 16 16 8M10 8h6v6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
   <symbol id="g-open" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
-  <symbol id="i-link" viewBox="0 0 14 14"><path d="M6 8a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 8 2.5l-.8.8M8 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 6 11.5l.8-.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 14 14"><path d="M6 8a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 8 2.5l-.8.8M8 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 6 11.5l.8-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-play" viewBox="0 0 14 14"><path d="M4 1.8v10.4L13 7z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></symbol>
 </svg>
@@ -619,21 +655,24 @@
 <section class="wrap dash" id="console" aria-label="Outage replay">
   <p class="sr-only" id="srStatus" role="status"></p>
 
-  <!-- the five figures -->
+  <!-- the three figures -->
   <div class="kpiw" id="answer">
     <dl class="kpis pn" id="kpis">
       <div class="kpi main" id="k0"><dt>The status page stayed green</dt><dd class="v"><b id="kv0"></b><small id="ku0">minutes</small></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
       <div class="kpi you" id="k1"><dt id="kt1"></dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd><dd class="s" id="ks1"></dd></div>
       <div class="kpi" id="k2"><dt>You would be first on</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd>
         <dd class="s"><span class="vbar" id="vbar" aria-hidden="true"></span><span id="ks2"></span></dd></div>
-      <div class="kpi" id="k3"><dt id="kt3">The median delay</dt><dd class="v"><b id="kv3"></b><small>minutes</small></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
-      <div class="kpi" id="k4"><dt id="kt4">To be first</dt><dd class="v"><b id="kv4"></b><small id="ku4">minutes</small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
     </dl>
     <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
   </div>
 
   <!-- inputs -->
   <div class="rail pn" role="group" aria-label="Your replay">
+    <div class="grp">
+      <div class="grp-h"><label for="incSel">Incident to replay</label></div>
+      <div class="sel"><select id="incSel"></select><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    </div>
+
     <div class="grp">
       <div class="grp-h"><label for="thr">Your monitoring pages at</label><output id="thrOut" for="thr"></output></div>
       <input type="range" id="thr" min="0" max="1000" step="1">
@@ -647,11 +686,8 @@
       <p class="hint">Pick the ones you run on and every figure counts only their incidents.</p>
     </fieldset>
 
-    <fieldset class="grp">
-      <legend>Incident to replay</legend>
-      <div class="incs" id="incs"></div>
-    </fieldset>
-
+    <details class="more" id="moreOpts">
+    <summary>Cost and shortcuts<span class="sv" id="moreSv"></span></summary>
     <div class="grp">
       <div class="grp-h"><label for="cost">A minute down costs you</label>
         <span class="nin"><span>$</span><input type="text" id="cost" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0"></span></div>
@@ -662,7 +698,7 @@
     </div>
 
     <div class="whatif" role="group" aria-labelledby="wiH">
-      <h2 id="wiH">What if</h2>
+      <h3 id="wiH">Try</h3>
       <div class="try">
         <button type="button" data-try="fast">Page within 5 minutes</button>
         <button type="button" data-try="slow">Page after an hour</button>
@@ -670,25 +706,7 @@
         <button type="button" data-try="reset">Start over</button>
       </div>
     </div>
-  </div>
-
-  <!-- the takeaway -->
-  <div class="rulew pn" id="rule">
-    <div class="pn-hd">
-      <h2>What to do about it<span class="meta" id="ruleMeta"></span></h2>
-      <div class="r">
-        <span class="lbl" id="sloL">Your availability target</span>
-        <div class="seg" role="group" aria-labelledby="sloL" id="sloSeg">
-          <button type="button" data-slo="99.5">99.5%</button><button type="button" data-slo="99.9">99.9%</button><button type="button" data-slo="99.95">99.95%</button><button type="button" data-slo="99.99">99.99%</button>
-        </div>
-        <button class="btn ghost" type="button" id="copyPolicy">Copy as a runbook policy</button>
-      </div>
-    </div>
-    <ol class="rules">
-      <li><h3 id="r1h"></h3><p id="r1"></p></li>
-      <li><h3 id="r2h"></h3><p id="r2"></p></li>
-      <li><h3 id="r3h"></h3><p id="r3"></p></li>
-    </ol>
+    </details>
   </div>
 
   <!-- the replay -->
@@ -701,9 +719,29 @@
           <li id="lgMit"><span class="sw mit" aria-hidden="true"></span>Recovering</li>
           <li><span class="sw ok" aria-hidden="true"></span>Page says operational</li>
           <li><span class="sw warn" aria-hidden="true"></span>Page admits a problem</li>
-          <li><span class="sw dark" aria-hidden="true"></span>The dark window</li>
-          <li><span class="sw you" aria-hidden="true"></span>You</li>
         </ul>
+      </div>
+      <div class="scene">
+        <figure class="wm">
+          <div class="wm-box"><svg id="wmap" viewBox="0 0 120 44" role="img" aria-labelledby="wmCap"></svg><div id="wmPins"></div></div>
+          <figcaption id="wmCap"></figcaption>
+        </figure>
+        <div class="side">
+          <div class="card sp" id="sp">
+            <div class="c-hd"><span>The status page said</span><span id="spT"></span></div>
+            <p class="sp-st"><span class="dot" id="spDot" aria-hidden="true"></span><b id="spS"></b></p>
+            <p class="sp-q" id="spQ"></p>
+            <p class="sp-dark" id="spDark" hidden></p>
+          </div>
+          <div class="card rt" id="rt">
+            <div class="c-hd"><span>What was true</span></div>
+            <p class="rt-v" id="rtV"></p>
+          </div>
+          <div class="card dn">
+            <div class="c-hd"><span>What went down</span></div>
+            <ul class="dl" id="downL"></ul>
+          </div>
+        </div>
       </div>
       <div class="tlbox">
         <svg id="tl" role="img"></svg>
@@ -727,6 +765,25 @@
     <ol class="log" id="log"></ol>
   </div>
 
+  <!-- the takeaway -->
+  <div class="rulew pn" id="rule">
+    <div class="pn-hd">
+      <h2>What to do about it<span class="meta" id="ruleMeta"></span></h2>
+      <div class="r">
+        <button class="btn ghost" type="button" id="copyPolicy">Copy as a runbook policy</button>
+      </div>
+    </div>
+    <ol class="rules">
+      <li><h3 id="r1h"></h3><p id="r1"></p></li>
+      <li><h3 id="r2h"></h3><p id="r2"></p></li>
+      <li><h3 id="r3h"></h3><p id="r3"></p>
+        <div class="slo"><span class="lbl" id="sloL">Your availability target</span>
+        <div class="seg" role="group" aria-labelledby="sloL" id="sloSeg">
+          <button type="button" data-slo="99.5">99.5%</button><button type="button" data-slo="99.9">99.9%</button><button type="button" data-slo="99.95">99.95%</button><button type="button" data-slo="99.99">99.99%</button>
+        </div></div></li>
+    </ol>
+  </div>
+
   <!-- the ranking -->
   <div class="listw pn">
     <div class="pn-hd">
@@ -737,7 +794,6 @@
           <button type="button" data-srt="len" aria-pressed="false">Length</button>
           <button type="button" data-srt="date" aria-pressed="false">Date</button>
         </div>
-        <button class="btn ghost" type="button" id="copySummary">Copy incident brief</button>
       </div>
     </div>
     <table class="pl">
@@ -895,6 +951,7 @@
       conf:"reported",
       cause:"A race between two DNS automation processes let a stale plan overwrite a newer one, and the cleanup job then deleted it, leaving the DynamoDB endpoint in us-east-1 with no records at all.",
       blast:"DynamoDB, then EC2 instance launches, Lambda, and network load balancer health checks, and then most of the consumer internet that sits on top of them.",
+      geo:{reach:"cascade", at:[[-77.5, 39.0]], where:"Northern Virginia, us-east-1"}, down:["DynamoDB", "EC2 launches", "Lambda", "Load balancer health checks", "Apps built on them"],
       src:"https://aws.amazon.com/message/101925/", srcName:"AWS post-event summary",
       posts:[
         {t:"2025-10-20T06:48Z", s:"ok",   said:"All services operating normally.", tru:"DynamoDB in us-east-1 begins returning elevated API error rates. The endpoint's DNS record set is empty, so nothing can even find the database."},
@@ -911,6 +968,7 @@
       conf:"primary",
       cause:"An automated capacity scaling action produced a surge of connections on the internal network. A latent defect in client back-off logic turned that surge into sustained congestion that would not clear itself.",
       blast:"EC2 control plane APIs, Route 53, the Management Console, STS, and the ability to open a support case, which was impaired for very nearly the whole event.",
+      geo:{reach:"region", at:[[-77.5, 39.0]], where:"Northern Virginia, us-east-1"}, down:["EC2 control plane", "Route 53", "Management Console", "STS", "Support cases"],
       src:"https://aws.amazon.com/message/12721/", srcName:"AWS service event summary",
       posts:[
         {t:"2021-12-07T15:30Z", s:"ok",   said:"All services operating normally.", tru:"Internal network congestion begins. Customer API calls start failing across the region. Support case creation is impaired from three minutes later."},
@@ -925,6 +983,7 @@
       conf:"primary",
       cause:"A configuration change produced corrupt metadata that passed the staged safety checks, then crashed Front Door's data plane as it spread across the fleet.",
       blast:"Azure Portal, Entra ID, App Service, Azure SQL, Container Registry, Sentinel, Purview, Virtual Desktop, and the Microsoft 365 surfaces sitting behind the same edge.",
+      geo:{reach:"edge", at:[], where:"Azure Front Door, every edge site"}, down:["Azure Portal", "Entra ID", "App Service", "Azure SQL", "Container Registry", "Sentinel", "Purview", "Virtual Desktop", "Microsoft 365"],
       src:"https://azure.status.microsoft/en-us/status/history/?trackingId=YKYN-BWZ", srcName:"Azure post incident review YKYN-BWZ",
       posts:[
         {t:"2025-10-29T15:41Z", s:"ok",   said:"All services operating normally.", tru:"Front Door nodes begin crashing on corrupt metadata introduced six minutes earlier. Anything fronted by it starts failing, including the portal customers would use to check."},
@@ -941,6 +1000,7 @@
       conf:"primary",
       cause:"A routine update to the storage allow list of VM host addresses was built from incomplete source files. Storage then rejected disk requests from the hosts left off it, and the rollout did not check for falling VM availability before it carried on.",
       blast:"Virtual machines in Central US and the services built on them, with SQL Database and SQL Managed Instance the last to be verified as recovered.",
+      geo:{reach:"region", at:[[-93.6, 41.6]], where:"Iowa, Central US"}, down:["Virtual machines", "Services built on them", "SQL Database", "SQL Managed Instance"],
       src:"https://azure.status.microsoft/en-us/status/history/?trackingId=1K80-N_8", srcName:"Azure post incident review 1K80-N_8",
       posts:[
         {t:"2024-07-18T21:40Z", s:"ok",   said:"All services operating normally.", tru:"Storage begins rejecting disk requests from VM hosts that were left off an updated allow list. Virtual machines across the region lose their disks."},
@@ -956,6 +1016,7 @@
       conf:"primary",
       cause:"After a DDoS attack had been absorbed, a network misconfiguration in the mitigation path caused congestion and packet loss at Front Door frontends. Microsoft said an error in its own defences amplified the impact rather than mitigating it.",
       blast:"Intermittent connection errors and timeouts for services behind Azure Front Door and Azure CDN, in multiple regions.",
+      geo:{reach:"edge", at:[], where:"Front Door and CDN, in multiple regions"}, down:["Azure Front Door", "Azure CDN", "Services behind them"],
       src:"https://azure.status.microsoft/en-us/status/history/?trackingId=KTY1-HW8", srcName:"Azure post incident review KTY1-HW8",
       posts:[
         {t:"2024-07-30T11:45Z", s:"ok",   said:"All services operating normally.", tru:"Route updates fail at one European site as DDoS protection disengages, and a latent misconfiguration sends traffic into congestion. Connections begin timing out."},
@@ -971,6 +1032,7 @@
       conf:"primary",
       cause:"A quota policy feature shipped without a feature flag hit a policy record with blank fields, and the unhandled null crashed the Service Control binary globally, taking IAM token issuance with it.",
       blast:"IAM, and therefore effectively everything: Cloud Storage, Cloud Shell, Memorystore, and every product that needs a token to serve a request.",
+      geo:{reach:"world", at:[], where:"Every Google Cloud region"}, down:["IAM", "Cloud Storage", "Cloud Shell", "Memorystore", "Anything that needs a token"],
       src:"https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW", srcName:"Google Cloud incident report, June 2025",
       posts:[
         {t:"2025-06-12T17:51Z", s:"ok",   said:"All services operating normally.", tru:"Service Control crash loops worldwide. IAM stops issuing tokens, so authenticated calls fail everywhere at once."},
@@ -984,6 +1046,7 @@
       conf:"primary",
       cause:"A bug in the pipeline that propagates customer configuration rules to Google's global load balancers.",
       blast:"Services served through Google Cloud's external load balancers, which put a long list of unrelated sites behind the same failure.",
+      geo:{reach:"edge", at:[], where:"Google Cloud external load balancers"}, down:["External load balancing", "Sites served through it"],
       src:"https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh", srcName:"Google Cloud incident report, November 2021",
       posts:[
         {t:"2021-11-16T17:34Z", s:"ok",   said:"All services operating normally.", tru:"The load balancer configuration pipeline starts shipping a faulty configuration. Requests to services behind it begin to fail."},
@@ -997,6 +1060,7 @@
       conf:"primary",
       cause:"A configuration change meant for a few servers in one region was applied across several neighbouring regions, which stopped using more than half of their network capacity. The congestion also slowed the tools engineers needed to fix it.",
       blast:"Google Cloud, G Suite and YouTube for users routed through the eastern United States.",
+      geo:{reach:"region", at:[[-80.0, 36.5]], where:"Eastern United States"}, down:["Google Cloud", "G Suite", "YouTube"],
       src:"https://status.cloud.google.com/incident/cloud-networking/19009", srcName:"Google Cloud networking incident 19009",
       src2:"https://status.cloud.google.com/incident/compute/19003", src2Name:"Compute Engine incident 19003",
       posts:[
@@ -1012,6 +1076,7 @@
       conf:"primary",
       cause:"A database permissions change made a query return duplicate rows, which doubled the size of a bot management feature file. The oversized file was distributed fleet-wide and the proxy rejected it.",
       blast:"Core CDN and security traffic, Workers KV, Access, the dashboard and the API. Roughly a fifth of the web sits behind it, so the failure looked like an internet outage.",
+      geo:{reach:"edge", at:[], where:"Cloudflare’s whole network"}, down:["CDN and security traffic", "Workers KV", "Access", "Dashboard", "API"],
       src:"https://blog.cloudflare.com/18-november-2025-outage/", srcName:"Cloudflare postmortem, 18 November 2025",
       src2:"https://www.cloudflarestatus.com/incidents/8gmgl950y3h7", src2Name:"Cloudflare status record",
       posts:[
@@ -1029,6 +1094,7 @@
       conf:"reported",
       cause:"A configuration change meant to switch off an internal rule-testing tool was pushed globally with no gradual rollout, and hit a latent bug in the older proxy's rules code.",
       blast:"HTTP 500 errors for customers on the older proxy who used the Cloudflare Managed Ruleset.",
+      geo:{reach:"edge", at:[], where:"Cloudflare’s older proxy, worldwide"}, down:["Sites on the older proxy with the Managed Ruleset"],
       src:"https://blog.cloudflare.com/5-december-2025-outage/", srcName:"Cloudflare postmortem, 5 December 2025",
       posts:[
         {t:"2025-12-05T08:47Z", s:"ok",   said:"All services operating normally.", tru:"The change is deployed and reaches the whole network within a minute. Affected customers start returning HTTP 500s."},
@@ -1043,6 +1109,7 @@
       conf:"primary",
       cause:"A valid customer configuration change tripped a latent bug in a software deployment from a month earlier, and 85 percent of the network began returning errors.",
       blast:"Most of Fastly's edge at once, which meant Reddit, Amazon, GitHub, the Guardian and a long tail of government sites went dark together.",
+      geo:{reach:"edge", at:[], where:"Most of Fastly’s edge"}, down:["Reddit", "Amazon", "GitHub", "The Guardian", "Government sites"],
       src:"https://www.fastly.com/blog/summary-of-june-8-outage", srcName:"Fastly outage summary",
       posts:[
         {t:"2021-06-08T09:47Z", s:"ok",   said:"All services operating normally.", tru:"Global disruption begins. 85 percent of the network starts returning errors."},
@@ -1058,6 +1125,7 @@
       conf:"primary",
       cause:"Routine replacement of failing network equipment cut the US East hub off from its primary data center for 43 seconds. Automated failover promoted databases on the other coast, leaving each site holding writes the other had never seen.",
       blast:"Stale and inconsistent data across GitHub.com, with webhooks and Pages builds paused for a day while the databases were restored and reconciled.",
+      geo:{reach:"region", at:[[-77.5, 39.0]], where:"US East Coast"}, down:["GitHub.com data", "Webhooks", "Pages builds"],
       src:"https://github.blog/2018-10-30-oct21-post-incident-analysis/", srcName:"GitHub post-incident analysis",
       posts:[
         {t:"2018-10-21T22:52Z", s:"ok",   said:"Status green.", tru:"A 43 second network partition during maintenance. Database clusters fail over to the West Coast, and the two sites now disagree about what was written."},
@@ -1074,6 +1142,7 @@
       conf:"primary",
       cause:"An automatic systemd update restarted the network service on a large share of the fleet within the same hour, which removed the routes the container network depended on and took nodes offline in every region at once.",
       blast:"The web app, data ingestion, monitors and alerting, across every Datadog region and cloud provider at the same time.",
+      geo:{reach:"multi", at:[[-77.5, 39.0], [-120.0, 46.0], [-95.9, 41.3], [3.8, 50.4]], where:"Every Datadog region"}, down:["Web app", "Data ingestion", "Monitors", "Alerting"],
       src:"https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/", srcName:"Datadog postmortem",
       src2:"https://www.datadoghq.com/blog/engineering/2023-03-08-deep-dive-into-incident-response/", src2Name:"Datadog incident response timeline",
       posts:[
@@ -1091,6 +1160,7 @@
       conf:"primary",
       cause:"An automated operating system update ran on production infrastructure where it should have been disabled. It restarted host networking, and a legacy script failed to reapply the routing rules.",
       blast:"Outbound connectivity for dynos on affected hosts, the Heroku Dashboard, and Heroku's own internal tools and status page, which ran on the same infrastructure.",
+      geo:{reach:"multi", at:[[-77.5, 39.0], [-6.3, 53.3], [-120.5, 45.6], [8.7, 50.1], [139.7, 35.7], [151.2, -33.9]], where:"Every Heroku region"}, down:["Dyno outbound connectivity", "Heroku Dashboard", "Internal tools", "Its own status page"],
       src:"https://www.heroku.com/blog/summary-of-june-10-outage/", srcName:"Heroku outage summary",
       src2:"https://status.heroku.com/incidents/2822", src2Name:"Heroku status record",
       posts:[
@@ -1106,6 +1176,7 @@
       conf:"primary",
       cause:"A new telemetry service generated enough Kubernetes API load on the largest clusters to overwhelm the control plane, which broke DNS-based service discovery.",
       blast:"ChatGPT, the API and Sora, degraded or unavailable for more than four hours.",
+      geo:{reach:"world", at:[], where:"Every region, users worldwide"}, down:["ChatGPT", "API", "Sora"],
       src:"https://status.openai.com/incidents/ctrsv3lwd797", srcName:"OpenAI postmortem and status record",
       posts:[
         {t:"2024-12-11T23:16Z", s:"ok",   said:"All systems operational.", tru:"Customer impact begins as the Kubernetes control plane on the largest clusters is overwhelmed."},
@@ -1272,9 +1343,9 @@
     el.innerHTML = text ? (dir ? '<i aria-hidden="true">' + (dir > 0 ? "▲" : "▼") + '</i>' : "") + text : "";
   }
 
-  /* ---------- the five figures, each saying how it moved ---------- */
+  /* ---------- the three figures, each saying how it moved ---------- */
   var kpiBase = null, lastR = null, dragging = false, lastShown = null, dragShown = null;
-  function vals(r){ return [r.cur.gap, r.cur.margin, r.first, r.med, r.safe === null ? 0 : r.safe]; }
+  function vals(r){ return [r.cur.gap, r.cur.margin, r.first]; }
   function renderKpis(r){
     var m = r.cur, x = m.x, v = vals(r), b = kpiBase;
 
@@ -1303,21 +1374,9 @@
     if(b && b[2] !== v[2]) chip("kd2", v[2] > b[2] ? 1 : -1, Math.abs(v[2] - b[2]) + (v[2] > b[2] ? " more" : " fewer"), v[2] > b[2] ? "good" : "bad");
     else chip("kd2", 0, "");
 
-    tweenText("kv3", r.med, function(n){ return fmt(n); });
-    $("kt3").textContent = r.mine ? "Your vendors\u2019 median delay" : "The median delay";
-    $("ks3").textContent = r.over30 ? "over half an hour on " + r.over30 + " of " + r.n : "never over half an hour";
-    if(b && b[3] !== v[3]) chip("kd3", 0, "was " + b[3] + NB + "min", ""); else chip("kd3", 0, "");
-
-    $("kt4").textContent = r.safe === null ? "To be first" : "To be first on " + (r.n === 1 ? "it" : r.safeN === r.n ? "all " + r.n : r.safeN + " of " + r.n);
-    setText("kv4", r.safe === null ? "No rule" : "\u2264" + NB + r.safe);
-    $("ku4").textContent = r.safe === null ? "" : "minutes";
-    $("ks4").textContent = r.quick.length ? r.quick.map(function(a){ return a.x.name; }).join(" and ") + " posted inside " + FLOOR + NB + "min"
-      : "the fastest first post took " + r.minGap + NB + "min";
-    if(b && b[4] && v[4] && b[4] !== v[4]) chip("kd4", 0, "was \u2264" + NB + b[4], ""); else chip("kd4", 0, "");
-
     // figures light up once when they land somewhere new; never on every tick of a drag
     var shown = v.map(String);
-    if(lastShown && !dragging){ for(var i = 0; i < 5; i++) if(lastShown[i] !== shown[i]) flash($("k" + i)); }
+    if(lastShown && !dragging){ for(var i = 0; i < shown.length; i++) if(lastShown[i] !== shown[i]) flash($("k" + i)); }
     lastShown = shown;
   }
 
@@ -1333,14 +1392,16 @@
   }
 
   /* ---------- the incident picker in the rail ---------- */
-  function buildIncs(){
-    $("incs").innerHTML = INCIDENTS.map(function(x){
-      var g = mins(x.t0, x.ack);
-      return '<label class="inc" data-id="' + x.id + '"><input type="radio" name="inc" value="' + x.id + '">' +
-        '<span class="nm">' + esc(x.name) + '</span><span class="g">' + dur(g) + '<span class="sr-only"> dark</span></span>' +
-        '<span class="dt">' + dayOf(x.t0) + " " + new Date(T(x.t0)).getUTCFullYear() + '</span>' +
-        '<span class="gb" aria-hidden="true"><i style="width:' + pct(g / MAXGAP) + '"></i><b class="th"></b></span></label>';
-    }).join("");
+  var incKey = "", MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function syncIncs(P){
+    var sel = $("incSel"), key = P.map(function(x){ return x.id; }).join();
+    if(key !== incKey){
+      incKey = key;
+      sel.innerHTML = P.slice().sort(function(a, b){ return T(b.t0) - T(a.t0); }).map(function(x){
+        return '<option value="' + x.id + '">' + esc(x.name) + " \u00B7 " + MON[new Date(T(x.t0)).getUTCMonth()] + " " + new Date(T(x.t0)).getUTCFullYear() + "</option>";
+      }).join("");
+    }
+    sel.value = state.inc;
   }
 
   function buildProvs(){
@@ -1383,6 +1444,77 @@
     if(t >= T(x.end)) return ["clear", "All clear", p];
     if(!p || T(p.t) < T(x.ack)) return ["ok", "Operational", p];
     return ["warn", p.s === "down" ? "Outage" : "Investigating", p];
+  }
+  /* ---------- the scene: a dot map of where it hit, the page, and the truth ----------
+     Land is Natural Earth (public domain), sampled every 3 degrees into a hex bit grid. */
+  var WM = { cols:120, rows:44, step:3, lat0:76, lon0:-170, hex:["0001fdfe07ffe000003c1fff63c000", "1c01ffffc3ffc000e021fffffffc00", "7ffffffdf3ff8007fffffffffffffe", "7ffffffff3f8700fffffffffffffff", "7fffffebe1e0003efffffffffffff9", "7fffffc3f06000beffffffffffff80", "3c0ffff1f800031ffffffffffe0e00", "000ffffffc0007ffffffffffff8c00", "0003fffffc0001ffffffffffff8000", "0001ffffe60001ffffffffffff8000", "0001fffff80002ffffffffffffa000", "0001ffff800007dffffffffff98000", "0001ffff00000797ffbffffff10000", "0000ffff000003f83fffffffbf0000", "00007ffe000007fd8fffffffe80000", "00003ffc000007ffffffffff880000", "00003f8400001fffffffffff800000", "00000f0c00001ffffff9ffffc00000", "080007b3c0001ffffff8fdfc000000", "000003f2c0001ffffff078fcc00000", "0000007808001fffffc07078c00000", "00000019d8001fffffc07078600000", "0000000ff8000fffffc03050600000", "00000001ff0007ffff8010e3200000", "00000003ff00000fff800077100000", "00000007ffc0001ffe000077dc0000", "00000007fff0000ffc00003fc7b000", "00000007fff8000ffc00000e07e800", "00000003fff80007fc000003e1e000", "00000001fff00007fc4000000c8000", "00000001fff0000fffc000003f8000", "020000007ff0000ff98000007fc080", "000000007fe00007f9800003ffe080", "000000007fc00007f9800003fff000", "000000007f800007f0000003fff000", "00000000ff000003e0000001fff000", "00000000fe000003c0000001e7f000", "00000000fc0000000000000003e030", "00000000f800000000000000004010", "00000000e000000000000000004060", "00000001e0000000000000000000c0", "00000001e000000000010000000000", "00000001c000000000000000000000", "00000000e008000000000000000000"] };
+  // big interconnection hubs, standing in for "everywhere" when a failure is global
+  var HUBS = [[-74,40.7],[-77.5,39],[-87.6,41.9],[-96.8,32.8],[-118.2,34],[-122.4,37.8],[-122.3,47.6],[-79.4,43.7],[-80.2,25.8],[-99.1,19.4],
+    [-46.6,-23.5],[-58.4,-34.6],[-74.1,4.7],[-70.6,-33.4],[-0.1,51.5],[2.35,48.9],[8.7,50.1],[4.9,52.4],[-3.7,40.4],[18.1,59.3],[21,52.2],[9.2,45.5],
+    [29,41],[55.3,25.3],[28,-26.2],[3.4,6.5],[36.8,-1.3],[72.9,19.1],[77.2,28.6],[103.8,1.35],[114.2,22.3],[139.7,35.7],[127,37.6],[151.2,-33.9],
+    [145,-37.8],[106.8,-6.2],[121,14.6],[121.5,25],[-6.3,53.3],[37.6,55.8]];
+  var REACH = { region:"One region", cascade:"One region, felt worldwide", edge:"The global edge, all at once", world:"Worldwide", multi:"Every region at once" };
+  var wmLand = null, sceneId = null;
+  function wmXY(lon, lat){ if(lon < WM.lon0) lon += 360; return [(lon - WM.lon0) / WM.step, (WM.lat0 - lat) / WM.step]; }
+  function isLand(r, c){ var h = WM.hex[r]; return !!h && (parseInt(h.charAt(c >> 2), 16) >> (3 - (c & 3)) & 1) === 1; }
+  function buildMap(){
+    var d = [];
+    for(var r = 0; r < WM.rows; r++) for(var c = 0; c < WM.cols; c++) if(isLand(r, c)) d.push("M" + (c + .5) + " " + (r + .5) + "h0");
+    wmLand = '<path class="land" d="' + d.join("") + '"/>';
+  }
+  function litCells(g){
+    var lit = {};
+    function spot(ll, rad, w){
+      var p = wmXY(ll[0], ll[1]);
+      for(var r = Math.max(0, Math.floor(p[1] - rad)); r <= Math.min(WM.rows - 1, Math.ceil(p[1] + rad)); r++)
+        for(var c = Math.max(0, Math.floor(p[0] - rad)); c <= Math.min(WM.cols - 1, Math.ceil(p[0] + rad)); c++){
+          var dd = Math.hypot(c + .5 - p[0], r + .5 - p[1]);
+          if(dd > rad || (!isLand(r, c) && dd > .8)) continue;
+          var v = w * (1 - .55 * dd / rad), k = r * WM.cols + c;
+          if(!lit[k] || lit[k] < v) lit[k] = v;
+        }
+    }
+    if(g.reach === "region") g.at.forEach(function(a){ spot(a, 5.5, 1); });
+    if(g.reach === "multi") g.at.forEach(function(a){ spot(a, 3, 1); });
+    if(g.reach === "cascade"){ HUBS.forEach(function(h){ spot(h, 1.6, .45); }); g.at.forEach(function(a){ spot(a, 5.5, 1); }); }
+    if(g.reach === "edge" || g.reach === "world") HUBS.forEach(function(h){ spot(h, g.reach === "world" ? 2.4 : 1.8, .9); });
+    return lit;
+  }
+  function buildScene(x){
+    if(!wmLand) buildMap();
+    var g = x.geo, lit = litCells(g), o = [wmLand, '<g class="hit">'];
+    for(var k in lit){ var r = Math.floor(k / WM.cols), c = k % WM.cols;
+      o.push('<circle cx="' + (c + .5) + '" cy="' + (r + .5) + '" r=".42" opacity="' + lit[k].toFixed(2) + '"/>'); }
+    o.push("</g>");
+    var pins = "";
+    g.at.forEach(function(a, i){
+      var p = wmXY(a[0], a[1]);
+      o.push('<circle class="ring" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r=".9"/><circle class="o" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r=".9"/>');
+      if(i === 0 && g.at.length === 1) pins = '<span class="wm-pin" style="left:' + (100 * p[0] / WM.cols).toFixed(2) + '%;top:' + (100 * p[1] / WM.rows).toFixed(2) + '%">' + esc(g.where.split(",")[0]) + '</span>';
+    });
+    $("wmap").innerHTML = o.join("");
+    $("wmPins").innerHTML = pins;
+    $("wmCap").innerHTML = "<b>" + REACH[g.reach] + "</b><span>" + esc(g.where) + "</span>";
+    $("wmap").setAttribute("aria-label", "Map: " + REACH[g.reach] + ". " + g.where + ".");
+    $("downL").innerHTML = x.down.map(function(d){ return "<li>" + esc(d) + "</li>"; }).join("");
+  }
+  function renderScene(){
+    var x = lastR.cur.x, d = domain(x);
+    if(sceneId !== x.id){ sceneId = x.id; buildScene(x); }
+    // before anyone has scrubbed, show the moment that matters: the minute before the first post
+    var idle = view.t === null, t = idle ? Math.max(T(x.t0), T(x.ack) - MIN) : view.t;
+    var tr = truthAt(x, t), pg = pageAt(x, t), p = pg[2], st = t < T(x.t0) ? "fine" : t >= T(x.end) ? "done" : tr[0];
+    $("wmap").setAttribute("class", "st-" + st);
+    $("spT").textContent = hhmm(new Date(t).toISOString()) + " UTC";
+    $("spDot").className = "dot " + pg[0];
+    $("spS").textContent = pg[0] === "ok" ? "All systems operational" : pg[1];
+    $("spQ").textContent = p && pg[0] !== "ok" ? (p.q ? "\u201C" + p.said + "\u201D" : p.said) : "No incidents reported.";
+    var dark = pg[0] === "ok" && st === "imp", into = Math.round((t - T(x.t0)) / MIN);
+    $("spDark").hidden = !dark;
+    if(dark) $("spDark").textContent = (idle ? "Still green " : "Green ") + dur(Math.max(1, into)) + " into the outage";
+    $("rt").className = "card rt " + st; q(document, ".dn").className = "card dn " + st;
+    $("rtV").innerHTML = st === "fine" ? "Nothing wrong yet" : st === "done" ? "<b>Recovered</b> after " + dur(mins(x.t0, x.end)) :
+      st === "mit" ? "<b>Recovering</b>, " + dur(into) + " in" : "Users failing for <b>" + dur(Math.max(1, into)) + "</b>";
   }
   function drawTimeline(){
     if(!lastR) return;
@@ -1488,7 +1620,7 @@
   function setView(t){
     var x = lastR.cur.x, d = domain(x);
     view.t = clamp(t, d[0], d[1]);
-    drawTimeline(); renderClock(); renderLogState();
+    drawTimeline(); renderClock(); renderLogState(); renderScene();
   }
   function renderClock(){
     var x = lastR.cur.x, d = domain(x), t = view.t === null ? d[1] : view.t, el = $("clock");
@@ -1707,19 +1839,8 @@
     setFill($("thr"));
     $("thrOut").textContent = state.thr + NB + pl(state.thr, "minute");
     $("thr").setAttribute("aria-valuetext", state.thr + " " + pl(state.thr, "minute") + " after users start failing");
-    var box = $("incs");
-    document.querySelectorAll("#incs .inc").forEach(function(l){
-      var id = l.getAttribute("data-id"), on = id === state.inc;
-      l.hidden = !inPool[id];
-      l.classList.toggle("on", on); q(l, "input").checked = on;
-    });
-    // keep the incident being replayed in view inside its own scrolling list, without moving the page
-    var cur = q(box, ".inc.on");
-    if(cur && box.scrollHeight > box.clientHeight){
-      var top = cur.offsetTop - box.offsetTop, bot = top + cur.offsetHeight;
-      if(top < box.scrollTop) box.scrollTop = top - 4;
-      else if(bot > box.scrollTop + box.clientHeight) box.scrollTop = bot - box.clientHeight + 4;
-    }
+    syncIncs(P);
+    $("moreSv").textContent = state.cost ? money(state.cost) + " a minute" : "";
     recue();
   }
   function isDefault(){ if(state.prov.length) return false; for(var k in DEFAULTS) if(state[k] !== DEFAULTS[k]) return false; return true; }
@@ -1749,6 +1870,7 @@
     drawTimeline();
     renderClock();
     renderLogState();
+    renderScene();
     renderList(r);
     renderWorked(r);
     renderTry();
@@ -1769,7 +1891,7 @@
   function endDrag(){
     if(!dragging) return;
     dragging = false;
-    if(dragShown && lastShown) for(var i = 0; i < 5; i++) if(dragShown[i] !== lastShown[i]) flash($("k" + i));
+    if(dragShown && lastShown) for(var i = 0; i < dragShown.length; i++) if(dragShown[i] !== lastShown[i]) flash($("k" + i));
     dragShown = null;
   }
 
@@ -1884,40 +2006,13 @@
     try{ document.execCommand("copy"); toast(msg); }catch(e){ toast("Copy failed"); }
     document.body.removeChild(ta);
   }
-  function summary(){
-    var r = run(), m = r.cur, x = m.x, L = [];
-    L.push(x.name + ", " + x.when + " (" + x.prov + ")");
-    L.push("");
-    L.push("Impact began      " + hhmm(x.t0) + " UTC");
-    L.push("First status post " + hhmm(x.ack) + " UTC");
-    L.push("All clear         " + hhmm(x.end) + " UTC");
-    L.push("Detection gap     " + dur(m.gap) + " of green dashboard");
-    L.push("Total impact      " + dur(m.total));
-    L.push("");
-    L.push("At a " + state.thr + " minute paging threshold you are " +
-      (m.margin > 0 ? dur(m.margin) + " ahead of the status page." : m.margin < 0 ? dur(-m.margin) + " behind it." : "level with it."));
-    if(state.cost) L.push("At " + money(state.cost) + " a minute, the dark window cost " + money(m.gap * state.cost) +
-      (m.margin > 0 ? "; your head start is worth " + money(m.margin * state.cost) + "." : "."));
-    L.push("");
-    L.push((r.mine ? "Your " : "All ") + plural(r.n, "incident") + " by dark window:");
-    r.all.slice().sort(function(a, b){ return b.gap - a.gap; }).forEach(function(a, i){
-      L.push((i + 1) + ". " + a.x.name + " (" + a.x.when + "): " + dur(a.gap) + " dark, " + dur(a.total) + " total");
-    });
-    L.push("");
-    L.push("Median gap across " + (r.mine ? "these " : "all ") + r.n + ": " + dur(r.med) + ".");
-    L.push("Your failover trigger belongs on your own error rates, not on their dashboard.");
-    L.push("");
-    L.push("Run your own: " + location.href);
-    return L.join("\n");
-  }
 
   /* ---------- wiring ---------- */
   document.addEventListener("DOMContentLoaded", function(){
     var shared = readUrl(), anchor = /^#(why|how|incidents|method)$/.test(location.hash) ? location.hash.slice(1) : null;
-    buildStatics(); buildIncs(); buildProvs(); buildList();
-    cue($("incs"), "more-below", true);
+    buildStatics(); buildProvs(); buildList();
 
-    $("incs").addEventListener("change", function(e){ change(function(){ state.inc = e.target.value; }); });
+    $("incSel").addEventListener("change", function(e){ change(function(){ state.inc = e.target.value; }); });
     $("provs").addEventListener("change", function(e){
       var k = e.target.value;
       change(function(){ var i = state.prov.indexOf(k); if(i > -1) state.prov.splice(i, 1); else state.prov.push(k); });
@@ -1982,7 +2077,6 @@
     });
 
     $("copyLink").addEventListener("click", function(){ copy(location.href, "Link copied"); });
-    $("copySummary").addEventListener("click", function(){ copy(summary(), "Incident brief copied"); });
     window.addEventListener("beforeprint", function(){ $("printUrl").textContent = "Reproduce this replay: " + location.href; });
 
     var tlist = document.querySelector("[role=tablist]");
