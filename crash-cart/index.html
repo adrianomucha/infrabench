@@ -1788,7 +1788,7 @@
     }
     // label boxes, so the batch names can step around each other and the chart's own words
     cvCtx = cvCtx || document.createElement("canvas").getContext("2d");
-    cvCtx.font = FS + "px Archivo, sans-serif";
+    cvCtx.font = FS + "px Geist, sans-serif";
     var taken = [], owner = null;
     function crossesCurve(b){
       for(var px = Math.max(L, b.x0); px <= Math.min(W - R, b.x1); px += 3){
