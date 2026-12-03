@@ -181,7 +181,13 @@
   details.more > summary:hover{color:var(--tx)}
   details.more .grp{padding-top:4px}
 
-  .whatif{padding:14px var(--pad) 16px;border-top:1px solid var(--line)}
+  .whatif{padding:4px var(--pad) 16px}
+  /* one compact picker; the ranked table under the replay is the full list */
+  .sel{position:relative}
+  .sel select{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;padding:8px 34px 8px 12px;padding-inline:12px 34px;font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:var(--bg3);border:1px solid var(--control-border);border-radius:10px;cursor:pointer;text-overflow:ellipsis}
+  .sel select:hover{border-color:var(--control-border-hover)}
+  .sel select:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+  .sel svg{position:absolute;top:50%;inset-inline-end:12px;width:12px;height:12px;margin-top:-6px;color:var(--tx2);pointer-events:none}
   /* a figure you can also type, as in Rack Budget */
   .nin{display:inline-flex;align-items:baseline;gap:4px;font-size:var(--fs-small);font-weight:500;color:var(--tx);white-space:nowrap}
   .nin input{width:9.5ch;padding:0 0 1px;margin:0;background:none;border:0;border-bottom:1px dashed var(--control-border-hover);border-radius:0;
@@ -192,14 +198,14 @@
   .nin input:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
   .nin span{font-weight:400;color:var(--tx2)}
   .rail .seg{display:flex} .rail .seg button{flex:1 1 0;padding-inline:6px}
-  .whatif h2{font-size:var(--fs-small);font-weight:500;margin:0 0 8px}
+  .whatif h3{font-size:var(--fs-small);font-weight:500;margin:0 0 8px}
   .whatif div{display:flex;flex-wrap:wrap;gap:8px}
   .whatif button{font:inherit;font-size:var(--fs-small);line-height:1.4;color:var(--tx);background:none;border:1px dashed var(--control-border-hover);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .whatif button:hover{border-style:solid;border-color:var(--tx)}
   .whatif button:disabled{color:var(--tx3);border-color:var(--line2);cursor:default;border-style:dashed}
 
   /* ---------- the five figures ---------- */
-  .kpis{overflow:hidden;display:grid;grid-template-columns:1.4fr 1.1fr 1fr 1fr 1fr;gap:1px;margin:0;background:var(--line)}
+  .kpis{overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;margin:0;background:var(--line)}
   /* each tile spans four rows of the strip, so labels, values, changes and notes line up across it */
   .kpi{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;margin:0;padding:14px var(--pad) 16px;background:var(--bg2);min-width:0}
   .kpi dt{font-size:var(--fs-small);color:var(--tx2);line-height:1.35}
@@ -224,11 +230,7 @@
   .alert{display:flex;align-items:center;gap:10px;margin:0;padding:10px var(--pad);background:var(--bg2);border-top:1px solid var(--line);border-radius:0 0 16px 16px;font-size:var(--fs-small);line-height:1.45;color:var(--tx);text-wrap:pretty}
   .alert .ic{width:10px;height:10px;flex:none}
   .alert.warn .ic{background:var(--v-slip)} .alert.bad .ic{background:var(--v-miss)} .alert.ok .ic{background:var(--grn)}
-  @container (max-width:860px){
-    .kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
-    .kpi{grid-column:span 2} .kpi.main,.kpi.you{grid-column:span 3}
-  }
-  @container (max-width:520px){
+  @container (max-width:560px){
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
     .kpi,.kpi.you{grid-column:span 1} .kpi.main{grid-column:1 / -1}
   }
@@ -419,12 +421,11 @@
     .btn:active:not(:disabled),.whatif button:active:not(:disabled),.chip input:active + span{scale:.96}
   }
   /* ---------- Outage replay's own parts ---------- */
-  /* the console grid carries two more panels: the takeaway sits under the figures, and the
-     log between the replay and the ranking */
-  .dash{grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"rail kpi" "rail rule" "rail viz" "rail log" "rail list" "rail ."}
+  /* the console reads top to bottom: the answer, the replay, its evidence, what to do, every incident */
+  .dash{grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"rail kpi" "rail viz" "rail log" "rail rule" "rail list" "rail ."}
   .logw{grid-area:log;min-width:0;container:log / inline-size}
   .rulew{grid-area:rule;min-width:0;container:rule / inline-size}
-  @media(max-width:900px){ .dash{grid-template-rows:none;grid-template-areas:"kpi" "rail" "rule" "viz" "log" "list"} }
+  @media(max-width:900px){ .dash{grid-template-rows:none;grid-template-areas:"kpi" "rail" "viz" "log" "rule" "list"} }
 
   /* ---------- what to do about it ---------- */
   .rulew .pn-hd{align-items:center;padding:12px var(--pad)}
@@ -439,28 +440,11 @@
   .rules p{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--tx2);text-wrap:pretty}
   .rules p b{color:var(--tx);font-weight:500}
   @container rule (max-width:760px){ .rules{grid-template-columns:minmax(0,1fr)} }
+  .rules .slo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+  .rules .slo .seg{display:flex;width:100%;max-width:22em}
+  .rules .slo .seg button{flex:1 1 0;padding-inline:4px}
 
-  /* the incidents, as radio rows that show their gap. The list scrolls inside the rail, so
-     the controls under it stay in reach however many incidents there are; the padding
-     and the negative margin leave room for a row's focus ring. */
-  .incs{display:grid;gap:5px;max-height:338px;overflow-y:auto;scrollbar-width:thin;padding:3px;margin:-3px}
-  .incs.more-below{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
-  .inc{position:relative;display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:center;
-    padding:6px 10px 8px;border:1px solid var(--control-border);border-radius:10px;font-size:var(--fs-ui);cursor:pointer}
-  .inc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-  .inc .nm{grid-column:1 / 3;font-size:var(--fs-small);color:var(--tx);line-height:1.35}
-  .inc .dt{grid-column:1;font-size:var(--fs-caption);color:var(--tx3);line-height:1.35;white-space:nowrap}
-  .inc .g{grid-column:3;font-size:var(--fs-small);font-weight:500;color:var(--tx2);white-space:nowrap}
-  .inc .gb{position:relative;grid-column:2 / 4;height:3px;background:var(--line2)}
-  .inc .gb i{display:block;height:100%;background:var(--tx3)}
-  .inc.on .gb i{background:var(--tx)}
-  /* your threshold, on the same scale as the dark window: a gap that passes the tick is one you beat */
   .th{position:absolute;top:-3px;bottom:-3px;width:2px;margin-inline-start:-1px;background:var(--tx);box-shadow:0 0 0 1px var(--bg2)}
-  .pl td.dark.sorted .bar i{background:var(--tx3)}
-  .inc:hover{border-color:var(--control-border-hover)}
-  .inc.on{border-color:var(--tx);background:var(--bg3)}
-  .inc:has(input:focus-visible){outline:2px solid var(--tx);outline-offset:2px}
-  @media (prefers-reduced-motion: no-preference){ .inc{transition:scale .15s ease-out} .inc:active{scale:.96} }
 
   /* ---------- the replay ---------- */
   .viz-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding:14px var(--pad) 4px}
@@ -552,7 +536,7 @@
 
   @media print{
     :root{--bg:#fff;--bg2:#fff;--bg3:#fff;--line:#c7cdd5;--line2:#a8b1bc;--tx:#12161b;--tx2:#39424d;--tx3:#5b6470}
-    .top nav,.tbar .acts,.rail,.mini,.toast,.skip,.ref,.sec,.listw .pn-hd .r,.rulew .pn-hd .r,.player{display:none}
+    .top nav,.tbar .acts,.rail,.mini,.toast,.skip,.ref,.sec,.listw .pn-hd .r,.rulew .pn-hd .r,.rules .slo,.player{display:none}
     .dash{display:block;padding:0} .kpiw,.rulew,.vizw,.logw{margin-bottom:16px}
     .lr.future .said,.lr.future .tru,.lr.future .lt b{opacity:1}
     .print-url{display:block;margin-top:14px;font-family:var(--mono);font-size:11px;word-break:break-all}
@@ -619,21 +603,24 @@
 <section class="wrap dash" id="console" aria-label="Outage replay">
   <p class="sr-only" id="srStatus" role="status"></p>
 
-  <!-- the five figures -->
+  <!-- the three figures -->
   <div class="kpiw" id="answer">
     <dl class="kpis pn" id="kpis">
       <div class="kpi main" id="k0"><dt>The status page stayed green</dt><dd class="v"><b id="kv0"></b><small id="ku0">minutes</small></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
       <div class="kpi you" id="k1"><dt id="kt1"></dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd><dd class="s" id="ks1"></dd></div>
       <div class="kpi" id="k2"><dt>You would be first on</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd>
         <dd class="s"><span class="vbar" id="vbar" aria-hidden="true"></span><span id="ks2"></span></dd></div>
-      <div class="kpi" id="k3"><dt id="kt3">The median delay</dt><dd class="v"><b id="kv3"></b><small>minutes</small></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
-      <div class="kpi" id="k4"><dt id="kt4">To be first</dt><dd class="v"><b id="kv4"></b><small id="ku4">minutes</small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
     </dl>
     <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
   </div>
 
   <!-- inputs -->
   <div class="rail pn" role="group" aria-label="Your replay">
+    <div class="grp">
+      <div class="grp-h"><label for="incSel">Incident to replay</label></div>
+      <div class="sel"><select id="incSel"></select><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    </div>
+
     <div class="grp">
       <div class="grp-h"><label for="thr">Your monitoring pages at</label><output id="thrOut" for="thr"></output></div>
       <input type="range" id="thr" min="0" max="1000" step="1">
@@ -647,11 +634,8 @@
       <p class="hint">Pick the ones you run on and every figure counts only their incidents.</p>
     </fieldset>
 
-    <fieldset class="grp">
-      <legend>Incident to replay</legend>
-      <div class="incs" id="incs"></div>
-    </fieldset>
-
+    <details class="more" id="moreOpts">
+    <summary>Cost and shortcuts<span class="sv" id="moreSv"></span></summary>
     <div class="grp">
       <div class="grp-h"><label for="cost">A minute down costs you</label>
         <span class="nin"><span>$</span><input type="text" id="cost" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0"></span></div>
@@ -662,7 +646,7 @@
     </div>
 
     <div class="whatif" role="group" aria-labelledby="wiH">
-      <h2 id="wiH">What if</h2>
+      <h3 id="wiH">Try</h3>
       <div class="try">
         <button type="button" data-try="fast">Page within 5 minutes</button>
         <button type="button" data-try="slow">Page after an hour</button>
@@ -670,25 +654,7 @@
         <button type="button" data-try="reset">Start over</button>
       </div>
     </div>
-  </div>
-
-  <!-- the takeaway -->
-  <div class="rulew pn" id="rule">
-    <div class="pn-hd">
-      <h2>What to do about it<span class="meta" id="ruleMeta"></span></h2>
-      <div class="r">
-        <span class="lbl" id="sloL">Your availability target</span>
-        <div class="seg" role="group" aria-labelledby="sloL" id="sloSeg">
-          <button type="button" data-slo="99.5">99.5%</button><button type="button" data-slo="99.9">99.9%</button><button type="button" data-slo="99.95">99.95%</button><button type="button" data-slo="99.99">99.99%</button>
-        </div>
-        <button class="btn ghost" type="button" id="copyPolicy">Copy as a runbook policy</button>
-      </div>
-    </div>
-    <ol class="rules">
-      <li><h3 id="r1h"></h3><p id="r1"></p></li>
-      <li><h3 id="r2h"></h3><p id="r2"></p></li>
-      <li><h3 id="r3h"></h3><p id="r3"></p></li>
-    </ol>
+    </details>
   </div>
 
   <!-- the replay -->
@@ -701,8 +667,6 @@
           <li id="lgMit"><span class="sw mit" aria-hidden="true"></span>Recovering</li>
           <li><span class="sw ok" aria-hidden="true"></span>Page says operational</li>
           <li><span class="sw warn" aria-hidden="true"></span>Page admits a problem</li>
-          <li><span class="sw dark" aria-hidden="true"></span>The dark window</li>
-          <li><span class="sw you" aria-hidden="true"></span>You</li>
         </ul>
       </div>
       <div class="tlbox">
@@ -727,6 +691,25 @@
     <ol class="log" id="log"></ol>
   </div>
 
+  <!-- the takeaway -->
+  <div class="rulew pn" id="rule">
+    <div class="pn-hd">
+      <h2>What to do about it<span class="meta" id="ruleMeta"></span></h2>
+      <div class="r">
+        <button class="btn ghost" type="button" id="copyPolicy">Copy as a runbook policy</button>
+      </div>
+    </div>
+    <ol class="rules">
+      <li><h3 id="r1h"></h3><p id="r1"></p></li>
+      <li><h3 id="r2h"></h3><p id="r2"></p></li>
+      <li><h3 id="r3h"></h3><p id="r3"></p>
+        <div class="slo"><span class="lbl" id="sloL">Your availability target</span>
+        <div class="seg" role="group" aria-labelledby="sloL" id="sloSeg">
+          <button type="button" data-slo="99.5">99.5%</button><button type="button" data-slo="99.9">99.9%</button><button type="button" data-slo="99.95">99.95%</button><button type="button" data-slo="99.99">99.99%</button>
+        </div></div></li>
+    </ol>
+  </div>
+
   <!-- the ranking -->
   <div class="listw pn">
     <div class="pn-hd">
@@ -737,7 +720,6 @@
           <button type="button" data-srt="len" aria-pressed="false">Length</button>
           <button type="button" data-srt="date" aria-pressed="false">Date</button>
         </div>
-        <button class="btn ghost" type="button" id="copySummary">Copy incident brief</button>
       </div>
     </div>
     <table class="pl">
@@ -1272,9 +1254,9 @@
     el.innerHTML = text ? (dir ? '<i aria-hidden="true">' + (dir > 0 ? "▲" : "▼") + '</i>' : "") + text : "";
   }
 
-  /* ---------- the five figures, each saying how it moved ---------- */
+  /* ---------- the three figures, each saying how it moved ---------- */
   var kpiBase = null, lastR = null, dragging = false, lastShown = null, dragShown = null;
-  function vals(r){ return [r.cur.gap, r.cur.margin, r.first, r.med, r.safe === null ? 0 : r.safe]; }
+  function vals(r){ return [r.cur.gap, r.cur.margin, r.first]; }
   function renderKpis(r){
     var m = r.cur, x = m.x, v = vals(r), b = kpiBase;
 
@@ -1303,21 +1285,9 @@
     if(b && b[2] !== v[2]) chip("kd2", v[2] > b[2] ? 1 : -1, Math.abs(v[2] - b[2]) + (v[2] > b[2] ? " more" : " fewer"), v[2] > b[2] ? "good" : "bad");
     else chip("kd2", 0, "");
 
-    tweenText("kv3", r.med, function(n){ return fmt(n); });
-    $("kt3").textContent = r.mine ? "Your vendors\u2019 median delay" : "The median delay";
-    $("ks3").textContent = r.over30 ? "over half an hour on " + r.over30 + " of " + r.n : "never over half an hour";
-    if(b && b[3] !== v[3]) chip("kd3", 0, "was " + b[3] + NB + "min", ""); else chip("kd3", 0, "");
-
-    $("kt4").textContent = r.safe === null ? "To be first" : "To be first on " + (r.n === 1 ? "it" : r.safeN === r.n ? "all " + r.n : r.safeN + " of " + r.n);
-    setText("kv4", r.safe === null ? "No rule" : "\u2264" + NB + r.safe);
-    $("ku4").textContent = r.safe === null ? "" : "minutes";
-    $("ks4").textContent = r.quick.length ? r.quick.map(function(a){ return a.x.name; }).join(" and ") + " posted inside " + FLOOR + NB + "min"
-      : "the fastest first post took " + r.minGap + NB + "min";
-    if(b && b[4] && v[4] && b[4] !== v[4]) chip("kd4", 0, "was \u2264" + NB + b[4], ""); else chip("kd4", 0, "");
-
     // figures light up once when they land somewhere new; never on every tick of a drag
     var shown = v.map(String);
-    if(lastShown && !dragging){ for(var i = 0; i < 5; i++) if(lastShown[i] !== shown[i]) flash($("k" + i)); }
+    if(lastShown && !dragging){ for(var i = 0; i < shown.length; i++) if(lastShown[i] !== shown[i]) flash($("k" + i)); }
     lastShown = shown;
   }
 
@@ -1333,14 +1303,16 @@
   }
 
   /* ---------- the incident picker in the rail ---------- */
-  function buildIncs(){
-    $("incs").innerHTML = INCIDENTS.map(function(x){
-      var g = mins(x.t0, x.ack);
-      return '<label class="inc" data-id="' + x.id + '"><input type="radio" name="inc" value="' + x.id + '">' +
-        '<span class="nm">' + esc(x.name) + '</span><span class="g">' + dur(g) + '<span class="sr-only"> dark</span></span>' +
-        '<span class="dt">' + dayOf(x.t0) + " " + new Date(T(x.t0)).getUTCFullYear() + '</span>' +
-        '<span class="gb" aria-hidden="true"><i style="width:' + pct(g / MAXGAP) + '"></i><b class="th"></b></span></label>';
-    }).join("");
+  var incKey = "", MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function syncIncs(P){
+    var sel = $("incSel"), key = P.map(function(x){ return x.id; }).join();
+    if(key !== incKey){
+      incKey = key;
+      sel.innerHTML = P.slice().sort(function(a, b){ return T(b.t0) - T(a.t0); }).map(function(x){
+        return '<option value="' + x.id + '">' + esc(x.name) + " \u00B7 " + MON[new Date(T(x.t0)).getUTCMonth()] + " " + new Date(T(x.t0)).getUTCFullYear() + "</option>";
+      }).join("");
+    }
+    sel.value = state.inc;
   }
 
   function buildProvs(){
@@ -1707,19 +1679,8 @@
     setFill($("thr"));
     $("thrOut").textContent = state.thr + NB + pl(state.thr, "minute");
     $("thr").setAttribute("aria-valuetext", state.thr + " " + pl(state.thr, "minute") + " after users start failing");
-    var box = $("incs");
-    document.querySelectorAll("#incs .inc").forEach(function(l){
-      var id = l.getAttribute("data-id"), on = id === state.inc;
-      l.hidden = !inPool[id];
-      l.classList.toggle("on", on); q(l, "input").checked = on;
-    });
-    // keep the incident being replayed in view inside its own scrolling list, without moving the page
-    var cur = q(box, ".inc.on");
-    if(cur && box.scrollHeight > box.clientHeight){
-      var top = cur.offsetTop - box.offsetTop, bot = top + cur.offsetHeight;
-      if(top < box.scrollTop) box.scrollTop = top - 4;
-      else if(bot > box.scrollTop + box.clientHeight) box.scrollTop = bot - box.clientHeight + 4;
-    }
+    syncIncs(P);
+    $("moreSv").textContent = state.cost ? money(state.cost) + " a minute" : "";
     recue();
   }
   function isDefault(){ if(state.prov.length) return false; for(var k in DEFAULTS) if(state[k] !== DEFAULTS[k]) return false; return true; }
@@ -1769,7 +1730,7 @@
   function endDrag(){
     if(!dragging) return;
     dragging = false;
-    if(dragShown && lastShown) for(var i = 0; i < 5; i++) if(dragShown[i] !== lastShown[i]) flash($("k" + i));
+    if(dragShown && lastShown) for(var i = 0; i < dragShown.length; i++) if(dragShown[i] !== lastShown[i]) flash($("k" + i));
     dragShown = null;
   }
 
@@ -1884,40 +1845,13 @@
     try{ document.execCommand("copy"); toast(msg); }catch(e){ toast("Copy failed"); }
     document.body.removeChild(ta);
   }
-  function summary(){
-    var r = run(), m = r.cur, x = m.x, L = [];
-    L.push(x.name + ", " + x.when + " (" + x.prov + ")");
-    L.push("");
-    L.push("Impact began      " + hhmm(x.t0) + " UTC");
-    L.push("First status post " + hhmm(x.ack) + " UTC");
-    L.push("All clear         " + hhmm(x.end) + " UTC");
-    L.push("Detection gap     " + dur(m.gap) + " of green dashboard");
-    L.push("Total impact      " + dur(m.total));
-    L.push("");
-    L.push("At a " + state.thr + " minute paging threshold you are " +
-      (m.margin > 0 ? dur(m.margin) + " ahead of the status page." : m.margin < 0 ? dur(-m.margin) + " behind it." : "level with it."));
-    if(state.cost) L.push("At " + money(state.cost) + " a minute, the dark window cost " + money(m.gap * state.cost) +
-      (m.margin > 0 ? "; your head start is worth " + money(m.margin * state.cost) + "." : "."));
-    L.push("");
-    L.push((r.mine ? "Your " : "All ") + plural(r.n, "incident") + " by dark window:");
-    r.all.slice().sort(function(a, b){ return b.gap - a.gap; }).forEach(function(a, i){
-      L.push((i + 1) + ". " + a.x.name + " (" + a.x.when + "): " + dur(a.gap) + " dark, " + dur(a.total) + " total");
-    });
-    L.push("");
-    L.push("Median gap across " + (r.mine ? "these " : "all ") + r.n + ": " + dur(r.med) + ".");
-    L.push("Your failover trigger belongs on your own error rates, not on their dashboard.");
-    L.push("");
-    L.push("Run your own: " + location.href);
-    return L.join("\n");
-  }
 
   /* ---------- wiring ---------- */
   document.addEventListener("DOMContentLoaded", function(){
     var shared = readUrl(), anchor = /^#(why|how|incidents|method)$/.test(location.hash) ? location.hash.slice(1) : null;
-    buildStatics(); buildIncs(); buildProvs(); buildList();
-    cue($("incs"), "more-below", true);
+    buildStatics(); buildProvs(); buildList();
 
-    $("incs").addEventListener("change", function(e){ change(function(){ state.inc = e.target.value; }); });
+    $("incSel").addEventListener("change", function(e){ change(function(){ state.inc = e.target.value; }); });
     $("provs").addEventListener("change", function(e){
       var k = e.target.value;
       change(function(){ var i = state.prov.indexOf(k); if(i > -1) state.prov.splice(i, 1); else state.prov.push(k); });
@@ -1982,7 +1916,6 @@
     });
 
     $("copyLink").addEventListener("click", function(){ copy(location.href, "Link copied"); });
-    $("copySummary").addEventListener("click", function(){ copy(summary(), "Incident brief copied"); });
     window.addEventListener("beforeprint", function(){ $("printUrl").textContent = "Reproduce this replay: " + location.href; });
 
     var tlist = document.querySelector("[role=tablist]");
