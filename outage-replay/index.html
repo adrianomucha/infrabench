@@ -282,6 +282,10 @@
   .ref-hd h2{display:flex;align-items:center;gap:12px;padding-bottom:14px}
   .ref-hd h2 .glyph{width:20px;height:20px}
   .tabs{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+  @media(max-width:400px){.tabs{gap:20px}}
+  /* a tab past the edge fades out, so the row reads as one that scrolls */
+  .tabs.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+  [dir="rtl"] .tabs.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
   .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:inherit;font-size:var(--fs-ui);color:var(--tx2);cursor:pointer;white-space:nowrap}
   .tabs button:hover{color:var(--tx)}
   .tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--tx)}
@@ -328,6 +332,7 @@
 
   .tscroll{overflow-x:auto}
   .tscroll.more-end{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+  [dir="rtl"] .tscroll.more-end{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent)}
   table.ref-t{width:100%;border-collapse:collapse;font-size:var(--fs-small);min-width:860px}
   .ref-t th{font-weight:400;color:var(--tx3);text-align:start;padding:8px 16px 10px 0;border-bottom:1px solid var(--line2);font-size:var(--fs-caption)}
   .ref-t td,.ref-t tbody th{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:start;font-weight:400;color:var(--tx2)}
@@ -471,12 +476,13 @@
   #tl{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:ew-resize}
   #tl text{font-size:var(--fs-micro);font-variant-numeric:tabular-nums}
 
-  .player{display:flex;align-items:center;gap:10px 16px;padding:10px var(--pad);border-top:1px solid var(--line)}
+  .player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px var(--pad);border-top:1px solid var(--line)}
   .player > *{flex:none}
   .player .btn{padding:7px 14px 7px 12px;min-width:98px;justify-content:center}
   .player input[type=range]{flex:1 1 0;width:auto;min-width:100px}
   .player output{font-size:var(--fs-small);font-weight:500;white-space:nowrap;min-width:9.5em}
-  .player .st{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-caption);color:var(--tx2);white-space:nowrap;min-width:15em}
+  /* the status keeps a steady width while it changes, and wraps rather than push the row wide */
+  .player .st{flex:0 1 auto;display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-caption);color:var(--tx2);min-width:min(15em,100%)}
   .pi{display:inline-grid;flex:none;width:14px;height:14px}
   .pi svg{grid-area:1 / 1;width:14px;height:14px}
   .pi .ia,#play.playing .pi .ip{opacity:0;scale:.25;filter:blur(4px)}
@@ -485,7 +491,6 @@
     .pi svg{transition:opacity .3s cubic-bezier(.2,0,0,1),scale .3s cubic-bezier(.2,0,0,1),filter .3s cubic-bezier(.2,0,0,1)}
   }
   @container (max-width:640px){
-    .player{flex-wrap:wrap}
     .player input[type=range]{flex-basis:100%}
     .player .st{min-width:0}
   }
@@ -614,6 +619,19 @@
 <section class="wrap dash" id="console" aria-label="Outage replay">
   <p class="sr-only" id="srStatus" role="status"></p>
 
+  <!-- the five figures -->
+  <div class="kpiw" id="answer">
+    <dl class="kpis pn" id="kpis">
+      <div class="kpi main" id="k0"><dt>The status page stayed green</dt><dd class="v"><b id="kv0"></b><small id="ku0">minutes</small></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
+      <div class="kpi you" id="k1"><dt id="kt1"></dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd><dd class="s" id="ks1"></dd></div>
+      <div class="kpi" id="k2"><dt>You would be first on</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd>
+        <dd class="s"><span class="vbar" id="vbar" aria-hidden="true"></span><span id="ks2"></span></dd></div>
+      <div class="kpi" id="k3"><dt id="kt3">The median delay</dt><dd class="v"><b id="kv3"></b><small>minutes</small></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
+      <div class="kpi" id="k4"><dt id="kt4">To be first</dt><dd class="v"><b id="kv4"></b><small id="ku4">minutes</small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
+    </dl>
+    <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
+  </div>
+
   <!-- inputs -->
   <div class="rail pn" role="group" aria-label="Your replay">
     <div class="grp">
@@ -652,19 +670,6 @@
         <button type="button" data-try="reset">Start over</button>
       </div>
     </div>
-  </div>
-
-  <!-- the five figures -->
-  <div class="kpiw" id="answer">
-    <dl class="kpis pn" id="kpis">
-      <div class="kpi main" id="k0"><dt>The status page stayed green</dt><dd class="v"><b id="kv0"></b><small id="ku0">minutes</small></dd><dd class="d" id="kd0"></dd><dd class="s" id="ks0"></dd></div>
-      <div class="kpi you" id="k1"><dt id="kt1"></dt><dd class="v"><b id="kv1"></b><small id="ku1"></small></dd><dd class="d" id="kd1"></dd><dd class="s" id="ks1"></dd></div>
-      <div class="kpi" id="k2"><dt>You would be first on</dt><dd class="v"><b id="kv2"></b><small id="ku2"></small></dd><dd class="d" id="kd2"></dd>
-        <dd class="s"><span class="vbar" id="vbar" aria-hidden="true"></span><span id="ks2"></span></dd></div>
-      <div class="kpi" id="k3"><dt id="kt3">The median delay</dt><dd class="v"><b id="kv3"></b><small>minutes</small></dd><dd class="d" id="kd3"></dd><dd class="s" id="ks3"></dd></div>
-      <div class="kpi" id="k4"><dt id="kt4">To be first</dt><dd class="v"><b id="kv4"></b><small id="ku4">minutes</small></dd><dd class="d" id="kd4"></dd><dd class="s" id="ks4"></dd></div>
-    </dl>
-    <p class="alert" id="alert" hidden><span class="ic" aria-hidden="true"></span><span id="alertT"></span></p>
   </div>
 
   <!-- the takeaway -->
@@ -1996,6 +2001,7 @@
     render(false);
     cue(document.querySelector(".rail"), "more-below", true);
     cue(document.querySelector(".tscroll"), "more-end", false);
+    cue(document.querySelector(".tabs"), "more-end", false);
 
     var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ drawTimeline(); recue(); }, 120); });
 
