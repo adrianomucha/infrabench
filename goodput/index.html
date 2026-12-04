@@ -471,6 +471,32 @@
   .handoff a{color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--link-underline)}
   @media (hover:hover){ .handoff a:hover{text-decoration-color:currentColor} }
 
+  /* ---------- the fleet: the same day, node by node ---------- */
+  .fleetbox{position:relative;padding:8px var(--pad) 0}
+  #fleet{display:block;width:100%;overflow:visible;touch-action:manipulation}
+  #fleet text{font-size:var(--fs-micro);font-variant-numeric:tabular-nums}
+  /* while the job is stopped every node waits on the one that failed, so the whole fleet steps back */
+  #fleet.stop :is(.base,.swp){opacity:.3}
+  .fleet-cap{margin:0;padding:6px var(--pad) 0;font-size:var(--fs-caption);color:var(--tx3);text-wrap:pretty}
+  .lg-row{padding:14px var(--pad) 0}
+  .sw.dot{width:8px;height:8px;border-radius:50%}
+  .sw.sp{background:#0E9F5F} .sw.rp{background:var(--v-miss)} .sw.rd{border:1.5px solid #0E9F5F}
+  /* the label beside the node that just failed */
+  .evl{position:absolute;z-index:4;pointer-events:none;padding:3px 10px;border-radius:999px;background:var(--tx);color:var(--bg);
+    font-size:var(--fs-caption);font-weight:500;line-height:1.4;white-space:nowrap;box-shadow:0 4px 14px rgba(20,20,19,.16)}
+  .evl span{font-weight:400;opacity:.75}
+  @keyframes evl{from{opacity:0;translate:0 4px}}
+  @media (prefers-reduced-motion: no-preference){
+    #fleet .base,#fleet .swp{transition:opacity .2s ease-out}
+    .evl{animation:evl .2s ease-out}
+  }
+  .player .clock{font-family:var(--mono);font-size:var(--fs-small);color:var(--tx);font-variant-numeric:tabular-nums}
+  .player .st{flex:1 1 18em;min-width:0}
+  /* the play button keeps the width of its longest label, so nothing beside it moves */
+  .lbls{display:inline-grid;text-align:start}
+  .lbls > span{grid-area:1 / 1;visibility:hidden}
+  .lbls > span.on{visibility:visible}
+
   /* ---------- the causes, scaled to your job ---------- */
   .pl .nm::after{content:none}
   .pl td.share{white-space:nowrap;color:var(--tx2)}
@@ -478,10 +504,30 @@
   .pl .ct{color:var(--tx);font-variant-numeric:tabular-nums}
   .pl tr.qr.more{display:none}
   .pl.all tr.qr.more{display:table-row}
+  /* a cause you can switch off, to see this job as if it never happened */
+  .pl th.fx,.pl td.fx{width:1%;text-align:end;white-space:nowrap}
+  .tg{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0;background:none;border:0;
+    font:inherit;font-size:var(--fs-caption);color:var(--tx2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tg i{position:relative;flex:none;width:32px;height:18px;border-radius:999px;background:var(--line2)}
+  .tg i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:#fff;
+    box-shadow:0 1px 2px rgba(20,20,19,.24)}
+  .tg[aria-checked="true"] i{background:var(--grn)}
+  .tg[aria-checked="true"] i::after{inset-inline-start:16px}
+  @media (hover:hover){ .tg:hover i{background:var(--control-border-hover)} }
+  @media (hover:hover){ .tg[aria-checked="true"]:hover i{background:var(--grn-tx)} }
+  .tg:focus-visible{outline:none}
+  .tg:focus-visible i{outline:2px solid var(--tx);outline-offset:2px}
+  .tg .fxt{display:none}
+  @media (prefers-reduced-motion: no-preference){ .tg i,.tg i::after{transition:background-color .15s ease-out,inset-inline-start .15s ease-out} }
+  .pl tr.qr.off .nm{color:var(--tx2)}
+  .pl tr.qr.off td.share,.pl tr.qr.off .ct,.pl tr.qr.off .lost{color:var(--tx3)}
+  .pl tr.qr.off .bar i{background:var(--grn)}
+  .lhint{margin:0;padding:0 var(--pad) 14px;max-width:80ch;font-size:var(--fs-small);color:var(--tx2);text-wrap:pretty}
+  .lhint b{color:var(--tx);font-weight:500}
   @container list (max-width:760px){
     .pl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .pl tr.qr{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:4px;
-      padding:12px var(--pad) 14px calc(var(--pad) + 2em);border-top:1px solid var(--line)}
+      padding-block:12px 14px;padding-inline:calc(var(--pad) + 2em) var(--pad);border-top:1px solid var(--line)}
     .pl tr.qr.more{display:none}
     .pl.all tr.qr.more{display:flex}
     .pl tr.qr td{border:0;padding:0;background:none}
@@ -490,6 +536,15 @@
     .pl td.n{text-align:start}
     .pl td.n .bar{display:none}
     .pl td.lost::after{content:" lost a day";color:var(--tx3)}
+    /* the switch sits at the row's top corner and carries its own label, since the header is hidden */
+    .pl tr.qr td.fx{position:absolute;top:8px;inset-inline-end:var(--pad);width:auto}
+    .pl tr.qr td.who{padding-inline-end:124px}
+    .tg .fxt{display:inline}
+  }
+  /* on the narrowest phones the corner is too tight; the switch closes the row instead */
+  @container list (max-width:340px){
+    .pl tr.qr td.fx{position:static;margin-inline-start:auto}
+    .pl tr.qr td.who{padding-inline-end:0}
   }
   .alert.info .ic{background:var(--tx3)}
   .ref-t + h3,.tscroll + h3{margin:48px 0 16px}
@@ -497,7 +552,7 @@
 
   @media print{
     :root{--bg:#fff;--bg2:#fff;--bg3:#fff;--line:#c7cdd5;--line2:#a8b1bc;--tx:#12161b;--tx2:#39424d;--tx3:#5b6470}
-    .top nav,.tbar .acts,.rail,.mini,.toast,.skip,.ref,.sec,.listw .pn-hd .r,.player{display:none}
+    .top nav,.tbar .acts,.rail,.mini,.toast,.skip,.ref,.sec,.listw .pn-hd .r,.player,.pl .fx{display:none}
     .dash{display:block;padding:0} .kpiw,.vizw{margin-bottom:16px}
     .pl tr.qr.more{display:table-row}
     .print-url{display:block;margin-top:14px;font-family:var(--mono);font-size:11px;word-break:break-all}
@@ -530,6 +585,8 @@
   <symbol id="g-open" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
   <symbol id="i-link" viewBox="0 0 14 14"><path d="M6 8a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 8 2.5l-.8.8M8 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 6 11.5l.8-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-dice" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="4.75" cy="4.75" r="1.1" fill="currentColor"/><circle cx="7" cy="7" r="1.1" fill="currentColor"/><circle cx="9.25" cy="9.25" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 14 14"><path d="M4 2.6v8.8a.6.6 0 0 0 .92.5l7-4.4a.6.6 0 0 0 0-1l-7-4.4a.6.6 0 0 0-.92.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 14 14"><rect x="3" y="2.5" width="3" height="9" rx=".8" fill="currentColor"/><rect x="8" y="2.5" width="3" height="9" rx=".8" fill="currentColor"/></symbol>
 </svg>
 
 <header class="wrap top">
@@ -643,6 +700,7 @@
         <button type="button" data-try="async">Checkpoint in 30 seconds</button>
         <button type="button" data-try="fast">Restart in 1 minute</button>
         <button type="button" data-try="big">Scale to 100,000 GPUs</button>
+        <button type="button" data-try="gpus">Fix every GPU fault</button>
         <button type="button" data-try="reset">Start over</button>
       </div>
     </div>
@@ -653,13 +711,24 @@
     <div class="viz pn">
       <div class="viz-hd">
         <h2 id="dayTitle"></h2>
-        <ul class="legend" aria-label="Key">
-          <li><span class="sw tr" aria-hidden="true"></span>Training kept</li>
-          <li><span class="sw ck" aria-hidden="true"></span>Checkpoint write</li>
-          <li><span class="sw lo" aria-hidden="true"></span>Rolled back</li>
-          <li><span class="sw rs" aria-hidden="true"></span>Restarting</li>
+        <ul class="legend" aria-label="Fleet key">
+          <li><span class="sw dot sp" aria-hidden="true"></span>Swapped for a spare today</li>
+          <li><span class="sw dot rp" aria-hidden="true"></span>In repair</li>
+          <li><span class="sw dot rd" aria-hidden="true"></span>Spare, ready</li>
         </ul>
       </div>
+      <div class="fleetbox" id="fleetBox">
+        <svg id="fleet" role="img"></svg>
+        <div class="evl" id="fleetEv" hidden aria-hidden="true"></div>
+        <div class="tip" id="fleetTip" hidden aria-hidden="true"></div>
+      </div>
+      <p class="fleet-cap" id="fleetCap"></p>
+      <ul class="legend lg-row" aria-label="Day key">
+        <li><span class="sw tr" aria-hidden="true"></span>Training kept</li>
+        <li><span class="sw ck" aria-hidden="true"></span>Checkpoint write</li>
+        <li><span class="sw lo" aria-hidden="true"></span>Rolled back</li>
+        <li><span class="sw rs" aria-hidden="true"></span>Restarting</li>
+      </ul>
       <div class="daybox">
         <svg id="day" role="img"></svg>
         <div class="tip" id="dayTip" hidden aria-hidden="true"></div>
@@ -669,7 +738,9 @@
         <dt>This day</dt><dd class="sb" id="sbD"></dd><dd class="v" id="svD"></dd>
       </dl>
       <div class="player">
+        <button class="btn" type="button" id="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lbls"><span data-l="play" class="on">Play the day</span><span data-l="pause">Pause</span><span data-l="resume">Resume</span><span data-l="again">Play it again</span></span></button>
         <button class="btn ghost" type="button" id="roll"><svg aria-hidden="true"><use href="#i-dice"/></svg>Roll another day</button>
+        <span class="clock" id="clock" hidden aria-hidden="true"></span>
         <span class="st" id="dayStat"></span>
       </div>
       <div class="viz-hd sub">
@@ -694,13 +765,15 @@
     <div class="pn-hd">
       <h2>What stops it, at your size <span class="meta" id="listMeta"></span></h2>
       <div class="r">
+        <button class="btn ghost" type="button" id="clearFix" hidden>Clear fixes</button>
         <button class="btn ghost" type="button" id="showAll" aria-controls="causeT" aria-expanded="false"></button>
         <button class="btn ghost" type="button" id="copySummary">Copy goodput brief</button>
       </div>
     </div>
+    <p class="lhint" id="fixHint"></p>
     <table class="pl" id="causeT">
       <caption class="sr-only">The published causes of job interruptions, ranked by how often they occurred, scaled to your job size and failure rate, with the job time each costs a day.</caption>
-      <thead><tr><th scope="col"><span class="sr-only">Rank</span></th><th scope="col">Cause</th><th scope="col">Share</th><th scope="col" class="n">At your size</th><th scope="col" class="n">Job time lost a day</th></tr></thead>
+      <thead><tr><th scope="col"><span class="sr-only">Rank</span></th><th scope="col">Cause</th><th scope="col">Share</th><th scope="col" class="n">At your size</th><th scope="col" class="n">Job time lost a day</th><th scope="col" class="fx">Never fails</th></tr></thead>
       <tbody id="causes"></tbody>
     </table>
     <div class="print-url" id="printUrl"></div>
@@ -875,10 +948,19 @@
     ["CPU", "Host", 2], ["System memory", "Host", 2]
   ].map(function(c){ return { name:c[0], cat:c[1], n:c[2], node:c[1] === "GPU" || c[1] === "Host" || c[1] === "Unplanned maintenance" }; });
   var NCAUSE = CAUSES.reduce(function(a, c){ return a + c.n; }, 0);
-  var NODE_SHARE = CAUSES.reduce(function(a, c){ return a + (c.node ? c.n : 0); }, 0) / NCAUSE;
+  var ALL = (1 << CAUSES.length) - 1;
+  var GPU_OFF = CAUSES.reduce(function(a, c, i){ return a | (c.cat === "GPU" ? 1 << i : 0); }, 0);
+  /* Fixing causes (off, one bit per cause) leaves the rest of the mix as it was: the share of
+     interruptions that still happen, and how many of those take a node out. */
+  function mix(off){
+    var on = 0, node = 0;
+    CAUSES.forEach(function(c, i){ if(!(off >> i & 1)){ on += c.n; if(c.node) node += c.n; } });
+    return { on:on / NCAUSE, node:on ? node / on : 0 };
+  }
+  function nFixed(off){ var n = 0; for(var i = 0; i < CAUSES.length; i++) if(off >> i & 1) n++; return n; }
 
   var DAY = 1440;   // minutes
-  var DEFAULTS = { g:16384, f:"llama3", w:5, u:5, cp:0, rd:3, cost:0, seed:1 };
+  var DEFAULTS = { g:16384, f:"llama3", w:5, u:5, cp:0, rd:3, cost:0, off:0, seed:1 };
   var state = {};
   for(var k0 in DEFAULTS) state[k0] = DEFAULTS[k0];
 
@@ -891,8 +973,8 @@
   }
 
   /* ---------- the model ---------- */
-  // job interruptions a minute, for a job of g GPUs on fleet p
-  function lam(g, p){ return g / GPN * p.rate / 1000 / DAY; }
+  // job interruptions a minute, for a job of g GPUs on fleet p, less any causes fixed
+  function lam(g, p, off){ return g / GPN * p.rate / 1000 / DAY * (off ? mix(off).on : 1); }
   // Young's first-order optimum
   function optTau(w, l){ return clamp(Math.sqrt(2 * w / l), 1, DAY); }
   /* Each paid minute, split four ways. Per interval of tau minutes of training the job also
@@ -915,12 +997,12 @@
     var s = {}, k;
     for(k in state) s[k] = state[k];
     if(over) for(k in over) s[k] = over[k];
-    var p = byId(s.f), l = lam(s.g, p), opt = optTau(s.w, l), tau = s.cp || opt;
+    var p = byId(s.f), mx = mix(s.off), l = lam(s.g, p, s.off), opt = optTau(s.w, l), tau = s.cp || opt;
     var sp = split(l, s.w, s.u, tau), spOpt = split(l, s.w, s.u, opt);
-    var perDay = l * DAY, inRepair = perDay * NODE_SHARE * s.rd;
+    var perDay = l * DAY, inRepair = perDay * mx.node * s.rd;
     return {
       s:s, p:p, lam:l, M:1 / l, opt:opt, tau:tau, sp:sp, E:sp.E, Eopt:spOpt.E,
-      perDay:perDay, perFail:s.u + tau / 2,
+      perDay:perDay, perDay0:lam(s.g, p) * DAY, live:mx.on, nodeShare:mx.node, perFail:s.u + tau / 2,
       gpuh:s.g * 24, lost:s.g * 24 * (1 - sp.E),
       inRepair:inRepair, spares:poisQ(inRepair, 0.99)
     };
@@ -938,12 +1020,17 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  // scrambles a small seed so that neighbouring seeds start their streams far apart
+  function seedHash(n){
+    n = n >>> 0; n = Math.imul(n ^ (n >>> 16), 0x85ebca6b); n = Math.imul(n ^ (n >>> 13), 0xc2b2ae35);
+    return (n ^ (n >>> 16)) >>> 0;
+  }
   function simDay(l, w, u, tau, seed){
     var r = rng(seed * 2654435761), segs = [], fails = [], pend = [], since = 0, t = 0;
     function next(){ return t - Math.log(1 - r()) / l; }
     var tf = next();
     function fail(){
-      pend.forEach(function(i){ segs[i].k = "lo"; });
+      pend.forEach(function(i){ segs[i].o = segs[i].k; segs[i].k = "lo"; segs[i].f = t; });
       pend = []; since = 0; fails.push(t);
       var e = Math.min(t + u, DAY);
       segs.push({ a:t, b:e, k:"rs" }); t = e; tf = next();
@@ -990,18 +1077,20 @@
   function price(c){ return "$" + (c % 1 ? c.toFixed(2) : c); }
   // a span of minutes as [number, unit]: 43 min, 3.1 hours, 2.3 days
   function span(m){
+    if(!isFinite(m)) return ["never", ""];
     if(m < 1) return [fmt(m * 60), "s"];
     if(m < 99.5) return [m < 9.95 ? f1(m).replace(/\.0$/, "") : fmt(m), "min"];
     if(m < 2880) return [f1(m / 60), "hours"];
     if(m < 365 * DAY) return [f1(m / DAY), "days"];
     return [f1(m / DAY / 365), "years"];
   }
-  function spanT(m){ var s = span(m); return s[0] + NB + s[1]; }
+  function spanT(m){ var s = span(m); return s[1] ? s[0] + NB + s[1] : s[0]; }
   function stallT(w){ return w < 1 ? fmt(w * 60) + NB + "s" : (w % 1 ? f1(w) : w) + NB + "min"; }
   function daysT(d){ return d === 0.5 ? "half a day" : (d % 1 ? f1(d) : d) + NB + pl(d, "day"); }
   function dayAdj(d){ return d === 0.5 ? "half-day" : (d % 1 ? f1(d) : d) + "-day"; }
   // how often, in words: 4.4 a day, every 3.2 days
   function often(perDay){
+    if(!(perDay > 0)) return "never";
     if(perDay >= 0.995) return f1(perDay).replace(/\.0$/, "") + " a day";
     var d = 1 / perDay;
     return d < 365 ? "every " + (d < 99.5 ? f1(d).replace(/\.0$/, "") : fmt(d)) + NB + "days" : "every " + f1(d / 365).replace(/\.0$/, "") + NB + "years";
@@ -1046,8 +1135,11 @@
     else chip("kd0", 0, "");
 
     sp = span(r.M);
-    setText("kv1", sp[0]); $("ku1").textContent = sp[1];
-    $("ks1").textContent = (r.perDay >= 0.995 ? f1(r.perDay).replace(/\.0$/, "") + " interruptions a day" : "one interruption " + often(r.perDay)) + " on " + fmt(r.s.g / GPN) + " nodes";
+    setText("kv1", isFinite(r.M) ? sp[0] : "Never"); $("ku1").textContent = sp[1];
+    var nf = nFixed(state.off);
+    $("ks1").textContent = !(r.perDay > 0) ? "with every cause fixed" :
+      (r.perDay >= 0.995 ? f1(r.perDay).replace(/\.0$/, "") + " interruptions a day" : "one interruption " + often(r.perDay)) + " on " + fmt(r.s.g / GPN) + " nodes" +
+      (nf ? ", " + nf + " " + pl(nf, "cause") + " fixed" : "");
     if(b && Math.abs(b[1] - v[1]) > 0.01) chip("kd1", v[1] > b[1] ? 1 : -1, "was " + spanT(b[1]), v[1] > b[1] ? "good" : "bad");
     else chip("kd1", 0, "");
 
@@ -1094,8 +1186,19 @@
   var INK = null;
   function ink(){
     if(!INK) INK = { tr:"#0E9F5F", ck:"#A8A8A3", rs:cssVar("--v-slip"), imp:cssVar("--v-miss"), tx:cssVar("--tx"), tx2:cssVar("--tx2"), tx3:cssVar("--tx3"),
-                     rule:cssVar("--line"), rule2:cssVar("--line2"), surf:cssVar("--bg2"), bg:cssVar("--bg") };
+                     rule:cssVar("--line"), rule2:cssVar("--line2"), surf:cssVar("--bg2"), bg:cssVar("--bg"), dot:"#C6C6C1" };
     return INK;
+  }
+  function hm(v, pad){ var hh = Math.floor(v / 60), mm = Math.floor(v % 60); return (pad && hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm; }
+  function tipHead(tip, s){ var b = document.createElement("b"); b.textContent = s; tip.appendChild(b); }
+  function tipRow(tip, a, b){
+    var d = document.createElement("div"), s1 = document.createElement("span"), s2 = document.createElement("span");
+    d.className = "row"; s1.textContent = a; s2.textContent = b; d.appendChild(s1); d.appendChild(s2); tip.appendChild(d);
+  }
+  function placeTip(tip, ev){
+    var box = tip.parentNode.getBoundingClientRect(), x = ev.clientX - box.left, y = ev.clientY - box.top, w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = clamp(x + 14, 0, Math.max(0, box.width - w)) + "px";
+    tip.style.top = (y - h - 12 < -30 ? y + 18 : y - h - 12) + "px";
   }
   function txt(x, y, s, anchor, fill, extra){
     return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="' + fill + '" font-size="12" font-family="Geist, sans-serif"' + (extra || "") + '>' + s + '</text>';
@@ -1119,11 +1222,24 @@
       var x0 = X(sg.a), w = Math.max(sg.k === "tr" ? 0 : 0.8, X(sg.b) - x0);
       if(w > 0) o.push('<rect x="' + x0.toFixed(2) + '" y="' + yB + '" width="' + w.toFixed(2) + '" height="' + bh + '" fill="' + col[sg.k] + '"/>');
     });
+    // for the replay: work that a later failure throws away still looks like work until it does
+    var pend = [];
+    s.segs.forEach(function(sg){
+      if(sg.k !== "lo") return;
+      var x0 = X(sg.a), w = Math.max(0.8, X(sg.b) - x0);
+      o.push('<rect class="pd" x="' + x0.toFixed(2) + '" y="' + yB + '" width="' + w.toFixed(2) + '" height="' + bh + '" fill="' + col[sg.o] + '" display="none"/>');
+      pend.push(sg.f);
+    });
     // each failure, as a red tick over the bar; past sixty they would only be a smear
     if(s.fails.length <= 60) s.fails.forEach(function(f){
       var x = X(f);
       o.push('<rect x="' + (x - 1).toFixed(1) + '" y="' + (yF - 8) + '" width="2" height="' + (bh + 12) + '" fill="' + K.imp + '"/>');
     });
+    // and a cover over the part of the day still to come, with the playhead at its edge
+    o.push('<rect id="dCv" x="0" y="' + (yF - 10) + '" width="0" height="' + (yB + bh + 2 - (yF - 10)) + '" fill="' + K.surf + '" display="none"/>');
+    o.push('<rect id="dTk" x="0" y="' + yB + '" width="0" height="' + bh + '" fill="' + K.rule + '" display="none"/>');
+    o.push('<g id="dPh" display="none"><line x1="0" y1="' + (yF - 12) + '" x2="0" y2="' + (yB + bh + 4) + '" stroke="' + K.tx + '" stroke-width="1.5"/>' +
+      '<circle cx="0" cy="' + (yF - 12) + '" r="3" fill="' + K.tx + '"/></g>');
     o.push('<line x1="' + L + '" y1="' + ax + '" x2="' + (L + pw) + '" y2="' + ax + '" stroke="' + K.rule2 + '"/>');
     var stepH = W < 520 ? 6 : 3;
     for(var h = 0; h <= 24; h += stepH){
@@ -1133,6 +1249,7 @@
     }
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H);
     svg.innerHTML = o.join("");
+    day.g.pend = pend; day.g.pds = svg.querySelectorAll(".pd"); day.g.cv = $("dCv"); day.g.tk = $("dTk"); day.g.ph = $("dPh");
     var t = s.tot;
     svg.setAttribute("aria-label", "A simulated day on " + fmt(state.g) + " GPUs: " + s.fails.length + " " + pl(s.fails.length, "failure") + ". " +
       spanT(t.tr) + " of training kept, " + spanT(t.ck) + " writing checkpoints, " + spanT(t.lo) + " rolled back and " + spanT(t.rs) + " restarting.");
@@ -1140,25 +1257,42 @@
   function dayTip(ev){
     var tip = $("dayTip"), G = day.g; if(!G || !day.sim) return;
     var rect = $("day").getBoundingClientRect(), sc = rect.width / G.W, px = (ev.clientX - rect.left) / sc, py = (ev.clientY - rect.top) / sc;
-    if(px < G.L || px > G.L + G.pw || py < G.yB - 14 || py > G.yB + G.bh + 4){ tip.hidden = true; return; }
-    var m = (px - G.L) / G.pw * DAY, sg = null;
-    day.sim.segs.forEach(function(x){ if(m >= x.a && m < x.b) sg = x; });
-    if(!sg){ tip.hidden = true; return; }
-    var NAME = { tr:"Training, kept", ck:"Writing a checkpoint", lo:"Training, rolled back", rs:"Restarting after a failure" };
-    function hm(v){ var hh = Math.floor(v / 60), mm = Math.floor(v % 60); return hh + ":" + (mm < 10 ? "0" : "") + mm; }
+    if(px < G.L - 4 || px > G.L + G.pw + 4 || py < G.yB - 18 || py > G.yB + G.bh + 4){ tip.hidden = true; return; }
+    var m = clamp((px - G.L) / G.pw * DAY, 0, DAY - 0.01), st = fleet.st || endOfDay(), now = st.stat ? DAY : st.T;
+    if(m > now){ tip.hidden = true; return; }
     tip.textContent = "";
-    var b = document.createElement("b"); b.textContent = NAME[sg.k]; tip.appendChild(b);
-    var d = document.createElement("div"); d.className = "row";
-    var s1 = document.createElement("span"); s1.textContent = hm(sg.a) + " to " + hm(sg.b);
-    var s2 = document.createElement("span"); s2.textContent = spanT(sg.b - sg.a);
-    d.appendChild(s1); d.appendChild(s2); tip.appendChild(d);
+    // on a failure's tick, the failure: what it was and what it cost
+    var near = null, best = 5 / G.pw * DAY;
+    fleet.ev.forEach(function(e){ var d = Math.abs(e.t - m); if(e.t <= now && d <= best){ best = d; near = e; } });
+    if(near){
+      tipHead(tip, hm(near.t) + " · " + CAUSES[near.c].name);
+      tipRow(tip, "Work thrown away", near.lost >= 1 ? spanT(near.lost) : "none");
+      tipRow(tip, "Restart", spanT(near.up - near.t));
+      tipRow(tip, "Node", near.node >= 0 ? fmt(near.node + 1) + ", swapped for a spare" : "none lost");
+    } else {
+      var sg = null;
+      day.sim.segs.forEach(function(x){ if(m >= x.a && m < x.b) sg = x; });
+      if(!sg){ tip.hidden = true; return; }
+      var NAME = { tr:"Training, kept", ck:"Writing a checkpoint", lo:"Training, rolled back", rs:"Restarting after a failure" };
+      // mid-replay, work a later failure will throw away is still just work
+      var k = !st.stat && sg.k === "lo" && sg.f > now ? (sg.o === "tr" ? "Training" : "Writing a checkpoint") : NAME[sg.k];
+      tipHead(tip, k);
+      var b = Math.min(sg.b, now);
+      tipRow(tip, hm(sg.a) + " to " + hm(b), spanT(b - sg.a));
+    }
     tip.hidden = false;
-    var box = tip.parentNode.getBoundingClientRect(), x = ev.clientX - box.left, y = ev.clientY - box.top, w = tip.offsetWidth, h = tip.offsetHeight;
-    tip.style.left = clamp(x + 14, 0, Math.max(0, box.width - w)) + "px";
-    tip.style.top = (y - h - 12 < -30 ? y + 18 : y - h - 12) + "px";
+    placeTip(tip, ev);
   }
   function sb(el, parts){
     el.innerHTML = parts.map(function(p){ return '<i class="' + p[0] + '" style="flex:0 0 ' + pct(p[1]) + '"></i>'; }).join("");
+  }
+  function dayStatText(r){
+    var s = day.sim, t = s.tot, n = s.fails.length, nn = 0;
+    fleet.ev.forEach(function(e){ if(e.node >= 0) nn++; });
+    $("dayStat").textContent = n ? "Expected " + f1(r.perDay).replace(/\.0$/, "") + " a day. This one lost " + spanT(t.lo) + " to rework and " + spanT(t.rs) + " to restarts" +
+        (nn ? ", and swapped " + nn + " " + pl(nn, "node") + " for spares." : ".") :
+      r.perDay > 0 ? "No failures today. At this size expect one " + often(r.perDay) + "." :
+      "With every cause fixed, nothing stops the job. It still pauses to write checkpoints.";
   }
   function renderDay(r){
     var s = day.sim, t = s.tot, n = s.fails.length;
@@ -1167,16 +1301,289 @@
     sb($("sbD"), [["tr", t.tr / DAY], ["ck", t.ck / DAY], ["lo", t.lo / DAY], ["rs", t.rs / DAY]]);
     $("svE").innerHTML = f1(r.E * 100) + "% <small>kept</small>";
     $("svD").innerHTML = f1(t.tr / DAY * 100) + "% <small>kept</small>";
-    $("dayStat").textContent = n ? "Expected " + f1(r.perDay).replace(/\.0$/, "") + " a day. This one lost " + spanT(t.lo) + " to rework and " + spanT(t.rs) + " to restarts." :
-      "No failures today. At this size expect one " + often(r.perDay) + ".";
     drawDay();
+    drawFleet();
+    $("fleetTip").hidden = true; $("fleetEv").hidden = true; fleet.cal = -1;
+    showAt(endOfDay());
+    dayStatText(r);
+    describeFleet();
+  }
+
+  /* ---------- the fleet: the same day, node by node ---------- */
+  /* Which node each failure hit, and what it was, are the only new draws: the cause from the
+     published mix less any you fixed, the node at random. Each has its own seeded stream, so the
+     day above is untouched. The nodes already out at midnight are the node failures of the last
+     few days whose repair has not finished; each holds a spare's place until it is back. */
+  var fleet = { ev:[], back:[], nodes:0, per:1, held:0, geo:null, els:[], sh:[], st:null, rep:-1, cal:-1, said:-1, until:-1 };
+  function pickCause(u, off){
+    var tot = 0, i, x;
+    for(i = 0; i < CAUSES.length; i++) if(!(off >> i & 1)) tot += CAUSES[i].n;
+    x = u * tot;
+    for(i = 0; i < CAUSES.length; i++){ if(off >> i & 1) continue; x -= CAUSES[i].n; if(x < 0) return i; }
+    for(i = CAUSES.length - 1; i > 0 && (off >> i & 1); i--);
+    return i;
+  }
+  function runFleet(r){
+    var s = day.sim, nodes = Math.max(1, Math.round(state.g / GPN)), rdM = state.rd * DAY, per = 1, back = [], t;
+    while(nodes / per > 2048) per *= 2;
+    var R1 = rng(seedHash(state.seed ^ 0x5bd1e995)), R2 = rng(seedHash(state.seed ^ 0x27d4eb2f)), nodeRate = r.lam * r.nodeShare;
+    if(nodeRate > 0) for(t = -rdM; ; ){ t -= Math.log(1 - R2()) / nodeRate; if(t >= 0) break; back.push(t + rdM); }
+    fleet.ev = s.fails.map(function(tf){
+      var c = pickCause(R1(), state.off), node = CAUSES[c].node ? Math.floor(R1() * nodes) : -1, lost = 0, from = tf;
+      s.segs.forEach(function(sg){ if(sg.f === tf){ lost += sg.b - sg.a; if(sg.a < from) from = sg.a; } });
+      return { t:tf, c:c, node:node, lost:lost, from:from, up:Math.min(tf + state.u, DAY), back:tf + rdM };
+    });
+    fleet.back = back; fleet.nodes = nodes; fleet.per = per; fleet.held = r.spares;
+  }
+  function endOfDay(){ return { T:DAY, done:fleet.ev.length, hot:-1, k:0, stat:true }; }
+  // a failed node is swapped for a spare once its moment has played out
+  function swapped(i, st){ return st.stat || i < st.done || (i === st.hot && st.k >= .95); }
+  function repAt(st){
+    var n = 0, T = st.T;
+    fleet.back.forEach(function(b){ if(b > T) n++; });
+    fleet.ev.forEach(function(e, i){ if(e.node >= 0 && swapped(i, st) && e.back > T) n++; });
+    return n;
+  }
+  function dotName(i){
+    var a = i * fleet.per + 1, b = Math.min(fleet.nodes, (i + 1) * fleet.per);
+    return a === b ? "Node " + fmt(a) : "Nodes " + fmt(a) + "–" + fmt(b);
+  }
+  function drawFleet(){
+    if(!lastR || !day.sim) return;
+    var svg = $("fleet"), K = ink(), W = boxW(svg), per = fleet.per, nd = Math.ceil(fleet.nodes / per), p, cols, o = [], i, d = [];
+    // the largest dot that keeps the fleet within about 150px
+    for(p = 22; p > 5; p--){ cols = Math.floor(W / p); if(Math.ceil(nd / cols) * p <= 150) break; }
+    cols = Math.max(1, Math.min(nd, Math.floor(W / p)));
+    var rows = Math.ceil(nd / cols), dr = Math.max(1.6, p * .34), gh = rows * p;
+    var ps = Math.max(p, 10), held = fleet.held, sper = 1;
+    while(Math.ceil(held / sper) * ps > W) sper *= 2;
+    var ns = Math.ceil(held / sper), below = ns * ps + 190 > W, ys = gh + 12 + ps / 2, H = Math.ceil(ys + ps / 2 + (below ? 22 : 2));
+    function sx(k){ return (k % cols) * p + p / 2; }
+    function sy(k){ return Math.floor(k / cols) * p + p / 2; }
+    fleet.geo = { W:W, H:H, p:p, cols:cols, rows:rows, nd:nd, dr:dr, ps:ps, ns:ns, sper:sper, ys:ys, x:sx, y:sy };
+    for(i = 0; i < nd; i++) d.push("M" + sx(i).toFixed(1) + " " + sy(i).toFixed(1) + "h0");
+    o.push('<path class="base" d="' + d.join("") + '" fill="none" stroke="' + K.dot + '" stroke-width="' + (2 * dr).toFixed(2) + '" stroke-linecap="round"/>');
+    fleet.ev.forEach(function(e, j){
+      if(e.node < 0) return;
+      var k = Math.floor(e.node / per);
+      // a touch larger than a node, with a ring of the panel, so a swap is easy to spot in two thousand dots
+      o.push('<circle class="swp" data-i="' + j + '" cx="' + sx(k).toFixed(1) + '" cy="' + sy(k).toFixed(1) + '" r="' + Math.max(dr * 1.4, 2.8).toFixed(2) + '" fill="' + K.tr + '" stroke="' + K.surf + '" stroke-width="1"/>');
+    });
+    // the spares, in a row of their own under the fleet
+    for(i = 0; i < ns; i++) o.push('<circle class="sh" cx="' + (i * ps + ps / 2).toFixed(1) + '" cy="' + ys.toFixed(1) + '" r="' + (ps * .3).toFixed(2) + '"/>');
+    o.push(txt(below ? 0 : ns * ps + (ns ? 8 : 0), below ? ys + ps / 2 + 16 : ys + 4, "", "start", K.tx2, ' id="fShT"'));
+    // a failure's moment: the node goes red, a ring goes out, and it trades places with a spare
+    o.push('<circle id="fRing" r="' + dr.toFixed(2) + '" fill="none" stroke="' + K.imp + '" stroke-width="1.5" display="none"/>');
+    o.push('<circle id="fHot" r="' + (dr * 1.3).toFixed(2) + '" fill="' + K.imp + '" display="none"/>');
+    o.push('<circle id="fDn" r="' + dr.toFixed(2) + '" fill="' + K.imp + '" display="none"/>');
+    o.push('<circle id="fUp" r="' + dr.toFixed(2) + '" fill="' + K.tr + '" display="none"/>');
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H);
+    svg.innerHTML = o.join("");
+    fleet.els = [];
+    svg.querySelectorAll(".swp").forEach(function(c){ fleet.els[+c.getAttribute("data-i")] = c; });
+    fleet.sh = svg.querySelectorAll(".sh"); fleet.rep = -1;
+  }
+  function shelfAt(rep){
+    if(rep === fleet.rep) return;
+    fleet.rep = rep;
+    var K = ink(), used = Math.ceil(rep / fleet.geo.sper), held = fleet.held;
+    fleet.sh.forEach(function(c, i){
+      var on = i < used;
+      c.setAttribute("fill", on ? K.imp : K.surf); c.setAttribute("stroke", K.tr); c.setAttribute("stroke-width", on ? 0 : 1.5);
+    });
+    $("fShT").textContent = !held && !rep ? "No spares needed" :
+      (held ? fmt(held) + " " + pl(held, "spare") : "No spares") + " · " + fmt(rep) + " in repair" + (rep > held ? ", " + fmt(rep - held) + " short" : "");
+  }
+  function fleetAt(st){
+    var G = fleet.geo; if(!G) return;
+    fleet.st = st;
+    fleet.ev.forEach(function(e, i){ var c = fleet.els[i]; if(c) c.setAttribute("display", swapped(i, st) ? "inline" : "none"); });
+    var hot = st.hot >= 0 ? fleet.ev[st.hot] : null, k = st.k, ring = $("fRing"), dot = $("fHot"), up = $("fUp"), dn = $("fDn");
+    // where the spare comes from: the first one still ready, before this swap is counted
+    shelfAt(repAt(st));
+    $("fleet").classList.toggle("stop", !!hot);
+    [ring, dot, up, dn].forEach(function(c){ c.setAttribute("display", "none"); });
+    if(!hot || hot.node < 0 || k >= .95) return;
+    var n = Math.floor(hot.node / fleet.per), x = G.x(n), y = G.y(n);
+    var j = Math.min(Math.floor(fleet.rep / G.sper), Math.max(0, G.ns - 1)), hx = j * G.ps + G.ps / 2, hy = G.ys;
+    if(reduce.matches || k < .45){ dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("display", "inline"); }
+    if(reduce.matches) return;
+    if(k < .45){
+      var f = k / .45;
+      ring.setAttribute("cx", x); ring.setAttribute("cy", y); ring.setAttribute("r", (G.dr * (1.3 + f * 3)).toFixed(2));
+      ring.setAttribute("opacity", (1 - f).toFixed(2)); ring.setAttribute("display", "inline");
+    } else {
+      var e = ease((k - .45) / .5);
+      up.setAttribute("cx", (hx + (x - hx) * e).toFixed(1)); up.setAttribute("cy", (hy + (y - hy) * e).toFixed(1)); up.setAttribute("display", "inline");
+      dn.setAttribute("cx", (x + (hx - x) * e).toFixed(1)); dn.setAttribute("cy", (y + (hy - y) * e).toFixed(1)); dn.setAttribute("display", "inline");
+    }
+  }
+  function dayAt(st){
+    var G = day.g; if(!G || !G.cv) return;
+    var live = !st.stat, x = G.L + clamp(st.T / DAY, 0, 1) * G.pw, w = Math.max(0, G.L + G.pw - x), D = live ? "inline" : "none";
+    [G.cv, G.tk, G.ph].forEach(function(el){ el.setAttribute("display", D); });
+    if(live){
+      G.cv.setAttribute("x", x.toFixed(2)); G.cv.setAttribute("width", (w + 2).toFixed(2));
+      G.tk.setAttribute("x", x.toFixed(2)); G.tk.setAttribute("width", w.toFixed(2));
+      G.ph.setAttribute("transform", "translate(" + x.toFixed(2) + " 0)");
+    }
+    // a third of the way into a failure's moment, the work it throws away turns to rework
+    var rew = st.hot >= 0 && st.k >= .35;
+    G.pds.forEach(function(el, i){ var f = G.pend[i]; el.setAttribute("display", live && (f > st.T || (f === st.T && !rew)) ? "inline" : "none"); });
+  }
+  function placeEv(e){
+    var el = $("fleetEv"), G = fleet.geo, svg = $("fleet"), box = el.parentNode;
+    el.innerHTML = esc(CAUSES[e.c].name) + " <span>" + hm(e.t) + (e.node < 0 ? " · no node lost" : "") + "</span>";
+    el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    var sr = svg.getBoundingClientRect(), br = box.getBoundingClientRect(), sc = sr.width / G.W, x, y, w = el.offsetWidth, h = el.offsetHeight;
+    if(e.node >= 0){ var n = Math.floor(e.node / fleet.per); x = G.x(n) * sc; y = G.y(n) * sc; }
+    else { x = G.cols * G.p * sc / 2; y = G.rows * G.p * sc / 2 + h / 2 + 8; }
+    x += sr.left - br.left; y += sr.top - br.top;
+    el.style.left = clamp(x - w / 2, 0, Math.max(0, br.width - w)) + "px";
+    el.style.top = (y - h - 10 < 0 ? y + 10 : y - h - 10) + "px";
+  }
+  function evText(e){
+    var lost = e.lost >= 1 ? "the work since " + hm(e.from) + " (" + spanT(e.lost) + ") is thrown away" : "almost nothing is lost, it had just checkpointed";
+    return hm(e.t) + " · " + CAUSES[e.c].name + (e.node >= 0 ? " on node " + fmt(e.node + 1) : "") + ". The whole job stops, " + lost +
+      (e.node >= 0 ? ", and a spare takes the node’s place." : ". No node is lost.");
+  }
+  function progText(st){
+    var T = st.T, kept = 0, risk = 0, ph = "tr", NAME = { tr:"Training", ck:"Writing a checkpoint", rs:"Restarting" };
+    day.sim.segs.forEach(function(sg){
+      if(sg.a >= T) return;
+      var o = sg.o || sg.k, e = Math.min(sg.b, T);
+      if(o === "tr") risk += e - sg.a;
+      else if(o === "ck"){ if(sg.k === "ck" && sg.b <= T){ kept += risk; risk = 0; } }
+      else risk = 0;
+      if(sg.b > T) ph = o;
+    });
+    return NAME[ph] + ". " + (kept >= 1 ? spanT(kept) + " of training saved so far" : "Nothing saved yet") +
+      (risk >= 1 ? ", " + spanT(risk) + " not yet in a checkpoint." : ".");
+  }
+  function narrate(st){
+    var ev = fleet.ev, t;
+    if(st.hot >= 0){
+      if(fleet.said === st.hot) return;
+      fleet.said = st.hot; fleet.until = ev[st.hot].t + 60;
+      t = evText(ev[st.hot]);
+      if(ev.length <= 24) $("srStatus").textContent = t;
+    } else if(st.T < fleet.until) return;
+    else t = progText(st);
+    if($("dayStat").textContent !== t) $("dayStat").textContent = t;
+  }
+  function showAt(st){
+    fleetAt(st); dayAt(st);
+    var ev = fleet.ev, box = $("fleetEv");
+    if(st.stat){ box.hidden = true; fleet.cal = -1; $("clock").hidden = true; return; }
+    if(st.hot >= 0 && fleet.cal !== st.hot){ fleet.cal = st.hot; placeEv(ev[st.hot]); }
+    else if(st.hot < 0 && fleet.cal >= 0 && st.T > ev[fleet.cal].t + 45){ box.hidden = true; fleet.cal = -1; }
+    $("clock").hidden = false; $("clock").textContent = hm(st.T, true);
+    narrate(st);
+  }
+  function describeFleet(){
+    var st = endOfDay(), nodeEv = fleet.ev.filter(function(e){ return e.node >= 0; }), other = fleet.ev.length - nodeEv.length, rep = repAt(st);
+    $("fleetCap").textContent = fmt(fleet.nodes) + " " + pl(fleet.nodes, "node") + (fleet.per > 1 ? ", " + fleet.per + " to a dot" : ", one dot each") +
+      ". Point at one for its day; Play runs the day as a clock.";
+    $("fleet").setAttribute("aria-label", fmt(fleet.nodes) + " nodes" + (fleet.per > 1 ? ", " + fleet.per + " to a dot" : "") + ". " +
+      (nodeEv.length ? nodeEv.length + " failed today and " + (nodeEv.length === 1 ? "was" : "were") + " swapped for spares: " +
+        nodeEv.slice(0, 10).map(function(e){ return CAUSES[e.c].name + " at " + hm(e.t); }).join(", ") + (nodeEv.length > 10 ? ", and " + (nodeEv.length - 10) + " more" : "") + ". " : "No node failed today. ") +
+      (other ? other + " more " + pl(other, "failure") + " stopped the job without losing a node. " : "") +
+      "Spares: " + fleet.held + " held, " + rep + " in repair at the end of the day.");
+  }
+  function fleetHit(ev){
+    var G = fleet.geo; if(!G) return null;
+    var rect = $("fleet").getBoundingClientRect(), sc = rect.width / G.W, x = (ev.clientX - rect.left) / sc, y = (ev.clientY - rect.top) / sc;
+    if(y >= 0 && y < G.rows * G.p && x >= 0 && x < G.cols * G.p){
+      var i = Math.floor(y / G.p) * G.cols + Math.floor(x / G.p);
+      return i < G.nd ? { dot:i } : null;
+    }
+    return y >= G.ys - G.ps && y <= G.H + 4 ? { shelf:true } : null;
+  }
+  function fleetTip(ev){
+    var tip = $("fleetTip"), h = fleetHit(ev), st = fleet.st || endOfDay();
+    if(!h){ tip.hidden = true; return; }
+    tip.textContent = "";
+    if(h.shelf){
+      var rep = repAt(st), today = 0;
+      fleet.ev.forEach(function(e, i){ if(e.node >= 0 && swapped(i, st) && e.back > st.T) today++; });
+      tipHead(tip, fleet.held ? fmt(fleet.held) + " spare " + pl(fleet.held, "node") + " held" : "No spare nodes held");
+      tipRow(tip, "In repair now", fmt(rep));
+      tipRow(tip, "Failed today", fmt(today));
+      tipRow(tip, "Failed on earlier days", fmt(rep - today));
+      tipRow(tip, "Ready", fmt(Math.max(0, fleet.held - rep)));
+      tipRow(tip, "A repair takes", daysT(state.rd));
+    } else {
+      var hits = [];
+      fleet.ev.forEach(function(e, i){ if(e.node >= 0 && Math.floor(e.node / fleet.per) === h.dot && swapped(i, st)) hits.push(e); });
+      tipHead(tip, dotName(h.dot));
+      if(!hits.length) tipRow(tip, st.stat ? "Trained all day" : "Training", st.stat ? "no faults" : "no faults so far");
+      hits.slice(0, 2).forEach(function(e){
+        var k = document.createElement("div"), sw = document.createElement("span"), nm = document.createElement("span");
+        k.className = "k"; sw.className = "sw dot rp"; nm.textContent = CAUSES[e.c].name + (fleet.per > 1 ? " · node " + fmt(e.node + 1) : "");
+        k.appendChild(sw); k.appendChild(nm); tip.appendChild(k);
+        tipRow(tip, "Failed at", hm(e.t));
+        tipRow(tip, "Work thrown away", e.lost >= 1 ? spanT(e.lost) : "none");
+        tipRow(tip, "A spare took its place", "by " + hm(e.up));
+        tipRow(tip, "Repaired", e.back <= DAY ? "by " + hm(e.back) : daysT(state.rd) + " later");
+      });
+      if(hits.length > 2) tipRow(tip, "And", (hits.length - 2) + " more " + pl(hits.length - 2, "failure"));
+    }
+    tip.hidden = false;
+    placeTip(tip, ev);
+  }
+
+  /* ---------- the day, played as a clock ---------- */
+  /* Twenty-four hours in fifteen seconds, with the clock held at each failure long enough to see
+     the job stop, the work since the checkpoint turn to rework, and the swap with a spare. */
+  var play = { on:false, paused:false, ms:0, last:0, raf:0 };
+  var DAY_MS = 15000;
+  function holdMs(){ return clamp(9000 / Math.max(1, fleet.ev.length), 240, 1300); }
+  function playAt(ms){
+    var v = DAY / DAY_MS, H = holdMs(), t0 = 0, m0 = 0, ev = fleet.ev;
+    for(var i = 0; i < ev.length; i++){
+      var me = m0 + (ev[i].t - t0) / v;
+      if(ms < me) return { T:t0 + (ms - m0) * v, done:i, hot:-1, k:0 };
+      if(ms < me + H) return { T:ev[i].t, done:i, hot:i, k:(ms - me) / H };
+      m0 = me + H; t0 = ev[i].t;
+    }
+    var T = t0 + (ms - m0) * v;
+    return { T:Math.min(T, DAY), done:ev.length, hot:-1, k:0, end:T >= DAY };
+  }
+  function setPlayBtn(which){
+    var b = $("play");
+    b.querySelectorAll(".lbls > span").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-l") === which); });
+    q(b, "use").setAttribute("href", which === "pause" ? "#i-pause" : "#i-play");
+  }
+  function frame(ts){
+    var dt = play.last ? Math.min(ts - play.last, 64) : 16;
+    play.last = ts; play.ms += dt;
+    var st = playAt(play.ms);
+    showAt(st);
+    if(st.end){ endPlay(true); return; }
+    play.raf = requestAnimationFrame(frame);
+  }
+  function startPlay(){
+    if(!play.paused){ play.ms = 0; fleet.said = -1; fleet.until = -1; fleet.cal = -1; }
+    play.on = true; play.paused = false; play.last = 0;
+    setPlayBtn("pause");
+    $("fleetTip").hidden = true;
+    var top = $("fleetBox").getBoundingClientRect().top;
+    if(top < 0) $("fleetBox").scrollIntoView({ block:"start", behavior:reduce.matches ? "auto" : "smooth" });
+    play.raf = requestAnimationFrame(frame);
+  }
+  function pausePlay(){ cancelAnimationFrame(play.raf); play.on = false; play.paused = true; setPlayBtn("resume"); }
+  function endPlay(done){
+    cancelAnimationFrame(play.raf); play.on = false; play.paused = false; play.ms = 0;
+    setPlayBtn(done ? "again" : "play");
+    showAt(endOfDay());
+    if(lastR) dayStatText(lastR);
   }
 
   /* ---------- goodput against job size ---------- */
   var cv = { g:null, down:false };
   var GMIN = 128, GMAX = 131072;
   function curveGeo(){ var W = boxW($("curve")); return { W:W, H:220, L:40, R:W < 520 ? 10 : 16, T:14, B:30 }; }
-  function goodAt(g, p){ var l = lam(g, p), tau = state.cp || optTau(state.w, l); return split(l, state.w, state.u, tau).E; }
+  function goodAt(g, p){ var l = lam(g, p, state.off), tau = state.cp || optTau(state.w, l); return split(l, state.w, state.u, tau).E; }
   function drawCurve(){
     if(!lastR) return;
     var svg = $("curve"), K = ink(), G = curveGeo(), pw = G.W - G.L - G.R, ph = G.H - G.T - G.B, o = [];
@@ -1238,23 +1645,41 @@
   function buildCauses(){
     var max = CAUSES[0].n;
     $("causes").innerHTML = CAUSES.map(function(c, i){
-      return '<tr class="qr' + (i >= 8 ? " more" : "") + '"><td class="rk">' + (i + 1) + '</td>' +
+      return '<tr class="qr' + (i >= 8 ? " more" : "") + '" data-i="' + i + '"><td class="rk">' + (i + 1) + '</td>' +
         '<td class="who"><span class="nm">' + esc(c.name) + '</span><span class="ar">' + esc(c.cat) + (c.node ? " · takes a node out" : "") + '</span></td>' +
         '<td class="share"><span class="bar" aria-hidden="true"><i style="width:' + pct(c.n / max) + '"></i></span>' + f1(100 * c.n / NCAUSE) + '%</td>' +
-        '<td class="n ct"></td><td class="n lost"></td></tr>';
+        '<td class="n ct"></td><td class="n lost"></td>' +
+        '<td class="fx"><button type="button" class="tg" role="switch" aria-checked="false" aria-label="' + esc(c.name) + ' never fails">' +
+        '<span class="fxt">Never fails</span><i aria-hidden="true"></i></button></td></tr>';
     }).join("");
   }
   function renderCauses(r){
     var rows = $("causes").children;
     CAUSES.forEach(function(c, i){
-      var pd = r.perDay * c.n / NCAUSE;
-      q(rows[i], ".ct").textContent = often(pd);
-      q(rows[i], ".lost").textContent = r.sp.dead ? "all of it" : spanT(pd * r.perFail);
+      // a cause keeps its own rate when others are fixed; only the checkpoint interval moves
+      var pd = r.perDay0 * c.n / NCAUSE, off = !!(state.off >> i & 1);
+      rows[i].classList.toggle("off", off);
+      q(rows[i], ".tg").setAttribute("aria-checked", off ? "true" : "false");
+      q(rows[i], ".ct").textContent = off ? "never" : often(pd);
+      q(rows[i], ".lost").textContent = off ? "none" : r.sp.dead ? "all of it" : spanT(pd * r.perFail);
     });
+    $("clearFix").hidden = !state.off;
+    renderFixHint(r);
     $("listMeta").textContent = " · Llama 3’s cause mix at the " + (state.f === "llama3" ? "Llama 3" : byId(state.f).name.replace("Meta research cluster ", "")) + " rate";
     $("causeT").classList.toggle("all", showAll);
     $("showAll").textContent = showAll ? "Show the top 8" : "Show all " + CAUSES.length;
     $("showAll").setAttribute("aria-expanded", showAll ? "true" : "false");
+  }
+
+  function names(list){ return list.length <= 2 ? list.join(" and ") : list.slice(0, 2).join(", ") + " and " + (list.length - 2) + " more"; }
+  function fixedNames(){ var a = []; CAUSES.forEach(function(c, i){ if(state.off >> i & 1) a.push(c.name); }); return a; }
+  function renderFixHint(r){
+    var el = $("fixHint"), off = fixedNames();
+    if(!off.length){ el.textContent = "Switch on Never fails for any cause to see this job without it. The figures, the day and the fleet above all follow."; return; }
+    var b = compute({ off:0 });
+    el.innerHTML = "With <b>" + (off.length === CAUSES.length ? "every cause" : esc(names(off))) + "</b> fixed, " +
+      (isFinite(r.M) ? "the job stops every <b>" + spanT(r.M) + "</b> instead of every " + spanT(b.M) + ", and" : "nothing stops the job, and") +
+      " <b>" + f1(r.E * 100) + "%</b> of every paid GPU-hour reaches a checkpoint instead of " + f1(b.E * 100) + "%.";
   }
 
   /* ---------- the decision, in words ---------- */
@@ -1297,7 +1722,15 @@
     var s = r.s, L = [], nodes = s.g / GPN;
     $("wxQ").textContent = "How much of a " + fmt(s.g) + "-GPU job trains, at the " + r.p.name + " failure rate?";
     L.push(fmt(s.g) + " GPUs ÷ 8 = <b>" + fmt(nodes) + " nodes</b>");
-    L.push(fmt(nodes) + " × " + r.p.rate.toFixed(2) + " per thousand node-days = <b>" + f1(r.perDay) + " interruptions a day</b>, one every " + spanT(r.M));
+    L.push(fmt(nodes) + " × " + r.p.rate.toFixed(2) + " per thousand node-days" + (state.off ? " × " + f1(r.live * 100) + "% still happening" : "") +
+      " = <b>" + f1(r.perDay) + " interruptions a day</b>" + (isFinite(r.M) ? ", one every " + spanT(r.M) : ""));
+    if(!(r.perDay > 0)){
+      L.push("nothing fails, so the only cost is the stall: checkpoint every <b>" + spanT(r.tau) + "</b>");
+      L.push("1 ÷ (1 + " + stallT(s.w).replace(NB + "min", "") + " ÷ " + fmt(r.tau) + ") = <b>" + f1(r.E * 100) + "% goodput</b>");
+      $("wx").innerHTML = L.map(function(t){ return "<li><span>" + t + "</span></li>"; }).join("");
+      $("wxOut").textContent = "Of " + fmt(r.gpuh) + " GPU-hours paid for each day, " + fmt(r.lost) + " go to writing checkpoints.";
+      return;
+    }
     L.push(state.cp ? "checkpoint every <b>" + spanT(r.tau) + "</b>, set by hand (the optimum is " + spanT(r.opt) + ")"
                     : "√(2 × " + stallT(s.w) + " × " + fmt(r.M) + " min) = checkpoint every <b>" + spanT(r.tau) + "</b>");
     L.push("each failure costs " + stallT(s.u) + " restarting + " + spanT(r.tau / 2) + " rolled back = <b>" + spanT(r.perFail) + "</b>");
@@ -1346,27 +1779,31 @@
     document.querySelectorAll("#profs .prof").forEach(function(l){
       var p = byId(l.getAttribute("data-id")), on = p.id === state.f;
       l.classList.toggle("on", on); q(l, "input").checked = on;
-      q(l, ".g").textContent = spanT(1 / lam(state.g, p));
+      q(l, ".g").textContent = spanT(1 / lam(state.g, p, state.off));
     });
   }
   function isDefault(){ for(var k in DEFAULTS) if(k !== "seed" && state[k] !== DEFAULTS[k]) return false; return true; }
   function renderTry(){
     document.querySelectorAll(".try button").forEach(function(b){
       var t = b.getAttribute("data-try");
-      b.disabled = (t === "async" && state.w === 0.5) || (t === "fast" && state.u === 1) || (t === "big" && state.g === 100000) || (t === "reset" && isDefault());
+      b.disabled = (t === "async" && state.w === 0.5) || (t === "fast" && state.u === 1) || (t === "big" && state.g === 100000) || (t === "gpus" && state.off === GPU_OFF) || (t === "reset" && isDefault());
     });
   }
 
   function render(){
     var r = compute();
     lastR = r;
+    if(play.on || play.paused){ cancelAnimationFrame(play.raf); play.on = play.paused = false; play.ms = 0; }
+    setPlayBtn("play");
     runDay(r);
+    runFleet(r);
     syncControls(r);
     renderKpis(r);
     renderAlert(r);
     renderDay(r);
     drawCurve();
-    $("lgCur").textContent = byId(state.f).name;
+    var nfx = nFixed(state.off);
+    $("lgCur").textContent = byId(state.f).name + (nfx ? ", " + nfx + " " + pl(nfx, "cause") + " fixed" : "");
     renderCauses(r);
     renderWhat(r);
     renderHandoff();
@@ -1395,13 +1832,15 @@
 
   function renderMini(r){
     $("miniN").textContent = f1(r.E * 100) + "% goodput";
-    $("miniW").textContent = "Breaks every " + spanT(r.M);
+    $("miniW").textContent = isFinite(r.M) ? "Breaks every " + spanT(r.M) : "Never breaks";
   }
   var srTimer;
   function announce(r){
     clearTimeout(srTimer);
     srTimer = setTimeout(function(){
-      $("srStatus").textContent = fmt(state.g) + " GPUs at the " + r.p.name + " rate stop every " + spanT(r.M) + ". Checkpointing every " + spanT(r.tau) +
+      var nf = nFixed(state.off);
+      $("srStatus").textContent = fmt(state.g) + " GPUs at the " + r.p.name + " rate" + (nf ? ", with " + nf + " " + pl(nf, "cause") + " fixed," : "") +
+        (isFinite(r.M) ? " stop every " + spanT(r.M) : " never stop") + ". Checkpointing every " + spanT(r.tau) +
         ", goodput is " + f1(r.E * 100) + " percent, and " + compact(r.lost) + " GPU-hours a day never reach a checkpoint.";
     }, 500);
   }
@@ -1459,6 +1898,7 @@
     if(state.cp) u.set("cp", state.cp);
     if(state.rd !== DEFAULTS.rd) u.set("rd", state.rd);
     if(state.cost) u.set("c", state.cost);
+    if(state.off) u.set("x", state.off);
     if(state.seed !== 1) u.set("d", state.seed);
     if(RB) u.set("rb", RB);
     try{ history.replaceState(null, "", "#" + u.toString()); }
@@ -1478,6 +1918,7 @@
     if((v = num(u, "rd", 0.5, 60)) !== null) state.rd = v;
     if((v = num(u, "c", 0, 1000)) !== null) state.cost = Math.round(v * 100) / 100;
     if((v = num(u, "d", 1, 1e6)) !== null) state.seed = Math.round(v);
+    if((v = num(u, "x", 0, ALL)) !== null) state.off = Math.round(v) & ALL;
     var rb = u.get("rb");
     if(rb && /^[A-Za-z0-9=&._%+-]{1,600}$/.test(rb)){ RB = rb; RB_G = state.g; }
     return true;
@@ -1500,18 +1941,20 @@
     L.push("Goodput for a " + fmt(state.g) + "-GPU job at the " + r.p.name + " failure rate");
     L.push("");
     L.push("Failure rate        " + r.p.rate.toFixed(2) + " per thousand node-days");
-    L.push("Something breaks    every " + spanT(r.M) + ", " + often(r.perDay));
+    L.push("Something breaks    " + (isFinite(r.M) ? "every " + spanT(r.M) + ", " + often(r.perDay) : "never, with every cause fixed"));
     L.push("Checkpoint every    " + spanT(r.tau) + (state.cp ? " (fixed; optimum " + spanT(r.opt) + ")" : " (Young's optimum)"));
     L.push("Checkpoint stall    " + stallT(state.w) + ", restart " + stallT(state.u));
     L.push("Goodput             " + f1(r.E * 100) + "%");
     L.push("GPU-hours lost      " + compact(r.lost) + " a day of " + compact(r.gpuh) + (state.cost ? " (" + money(r.lost * state.cost) + " a day)" : ""));
     L.push("Spare nodes         " + r.spares + ", for 99 days in 100 at a " + dayAdj(state.rd) + " repair");
+    if(state.off) L.push("Fixed, never fail   " + fixedNames().join(", "));
     L.push("");
     L.push("Where each paid hour goes: " + f1(sp.E * 100) + "% training kept, " + f1(sp.ck * 100) + "% writing checkpoints, " +
       f1(sp.rw * 100) + "% rolled back, " + f1(sp.rs * 100) + "% restarting.");
     L.push("");
-    L.push("Top causes at this size (Llama 3 mix):");
-    CAUSES.slice(0, 5).forEach(function(c, i){ L.push((i + 1) + ". " + c.name + ", " + often(r.perDay * c.n / NCAUSE)); });
+    var left = CAUSES.filter(function(c, i){ return !(state.off >> i & 1); });
+    if(left.length) L.push("Top causes at this size (Llama 3 mix" + (state.off ? ", less the fixed ones" : "") + "):");
+    left.slice(0, 5).forEach(function(c, i){ L.push((i + 1) + ". " + c.name + ", " + often(r.perDay0 * c.n / NCAUSE)); });
     L.push("");
     L.push("Run your own: " + location.href);
     return L.join("\n");
@@ -1550,10 +1993,23 @@
         if(t === "async") state.w = 0.5;
         if(t === "fast") state.u = 1;
         if(t === "big") state.g = 100000;
+        if(t === "gpus") state.off = GPU_OFF;
         if(t === "reset") for(var k in DEFAULTS) state[k] = DEFAULTS[k];
       });
     });
     $("roll").addEventListener("click", function(){ state.seed++; render(); });
+    $("play").addEventListener("click", function(){ if(play.on) pausePlay(); else startPlay(); });
+    var fl = $("fleet");
+    fl.addEventListener("pointermove", function(e){ if(e.pointerType === "mouse") fleetTip(e); });
+    fl.addEventListener("pointerleave", function(e){ if(e.pointerType === "mouse") $("fleetTip").hidden = true; });
+    fl.addEventListener("pointerdown", function(e){ if(e.pointerType !== "mouse") fleetTip(e); });
+    document.addEventListener("pointerdown", function(e){ if(e.pointerType !== "mouse" && !fl.contains(e.target)) $("fleetTip").hidden = true; });
+    $("causes").addEventListener("click", function(e){
+      var b = e.target.closest(".tg"); if(!b) return;
+      var i = +b.closest("tr").getAttribute("data-i");
+      change(function(){ state.off ^= 1 << i; });
+    });
+    $("clearFix").addEventListener("click", function(){ change(function(){ state.off = 0; }); $("showAll").focus(); });
     $("day").addEventListener("pointermove", dayTip);
     $("day").addEventListener("pointerleave", function(){ $("dayTip").hidden = true; });
 
@@ -1597,7 +2053,11 @@
     cue(document.querySelector(".tabs"), "more-end", false);
     document.querySelectorAll("details.more").forEach(function(d){ d.addEventListener("toggle", recue); });
 
-    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ drawDay(); drawCurve(); recue(); }, 120); });
+    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){
+      var st = fleet.st || endOfDay();
+      drawDay(); drawFleet(); drawCurve();
+      $("fleetEv").hidden = true; fleet.cal = -1; showAt(st); recue();
+    }, 120); });
 
     if("IntersectionObserver" in window){
       var ansVis = true, conVis = false;
